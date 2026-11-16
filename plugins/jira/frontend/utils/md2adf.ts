@@ -35,7 +35,32 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
       return convertChildren(node, originalMarkdown, true);
 
     case 'paragraph':
-      return { type: 'paragraph', content: convertChildren(node, originalMarkdown, false) };
+      // Images are block nodes (mediaSingle) in ADF and cannot live inside a paragraph.
+      // Split the paragraph around them.
+      return groupInlineNodes(convertChildren(node, originalMarkdown, false), { keepEmpty: true });
+
+    case 'image': {
+      const url: string = node.url || '';
+      if (!isSysreptorImageUrl(url) && !/^https?:\/\//i.test(url)) {
+        // Relative URLs that are not SysReptor uploads cannot be resolved: keep markdown text
+        return { type: 'text', text: getNodeText(node, originalMarkdown) };
+      }
+      const caption = (getPlainText(node) || node.alt || '').trim();
+      const nodes: ADFNode[] = [{
+        type: 'mediaSingle',
+        attrs: { layout: 'center' },
+        content: [{
+          type: 'media',
+          // SysReptor images (/images/name/...) are placeholders. The backend uploads them
+          // as Jira attachments and replaces them with {type: 'file', id: <media-id>, collection: ''}.
+          attrs: { type: 'external', url, ...(caption ? { alt: caption } : {}) },
+        }],
+      }];
+      if (caption) {
+        nodes.push({ type: 'paragraph', content: [{ type: 'text', text: caption, marks: [{ type: 'em' }] }] });
+      }
+      return nodes;
+    }
 
     case 'text': {
       const text = node.value || '';
@@ -43,12 +68,17 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
       return text ? { type: 'text', text } : [];
     }
 
-    case 'heading':
-      return {
-        type: 'heading',
-        attrs: { level: Math.min(Math.max(node.depth || 1, 1), 6) },
-        content: convertChildren(node, originalMarkdown, false),
-      };
+    case 'heading': {
+      const children = convertChildren(node, originalMarkdown, false);
+      return [
+        {
+          type: 'heading',
+          attrs: { level: Math.min(Math.max(node.depth || 1, 1), 6) },
+          content: children.filter(n => !BLOCK_NODE_TYPES.has(n.type)),
+        },
+        ...children.filter(n => BLOCK_NODE_TYPES.has(n.type)),
+      ];
+    }
 
     case 'strong':
       return applyMark(convertChildren(node, originalMarkdown, false), { type: 'strong' });
@@ -91,7 +121,7 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
       };
 
     case 'listItem': {
-      const listItemBlockTypes = new Set(['paragraph', 'bulletList', 'orderedList', 'codeBlock']);
+      const listItemBlockTypes = new Set(['paragraph', 'bulletList', 'orderedList', 'codeBlock', 'mediaSingle']);
       const content = convertChildren(node, originalMarkdown, true).map((child: ADFNode) => {
         // Wrap non-paragraph content in paragraphs
         if (!listItemBlockTypes.has(child.type)) {
@@ -126,13 +156,11 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
 
     case 'tableCell': {
       const rawCellContent = convertChildren(node, originalMarkdown, true);
-      // Wrap non-paragraph content in paragraphs
-      const tableCellBlockTypes = new Set(['paragraph', 'bulletList', 'orderedList', 'codeBlock', 'heading']);
-      const wrappedContent = rawCellContent.length === 0
+      // Wrap inline content in paragraphs, keep block nodes (paragraphs, images, code, headings, lists)
+      const groupedContent = groupInlineNodes(rawCellContent);
+      const wrappedContent = groupedContent.length === 0
         ? [{ type: 'paragraph', content: [] }]
-        : rawCellContent.map((n: ADFNode) => (
-          tableCellBlockTypes.has(n.type) ? n : { type: 'paragraph', content: [n] }
-        ));
+        : groupedContent;
 
       return {
         type: 'tableCell',
@@ -157,6 +185,65 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
       return { type: 'text', text };
     }
   }
+}
+
+const BLOCK_NODE_TYPES = new Set([
+  'paragraph', 'heading', 'mediaSingle', 'codeBlock', 'bulletList', 'orderedList', 'table',
+]);
+
+export function isSysreptorImageUrl(url: string): boolean {
+  return url.startsWith('/images/name/');
+}
+
+function getPlainText(node: any): string {
+  if (typeof node?.value === 'string') {
+    return node.value;
+  }
+  return (node?.children || []).map(getPlainText).join('');
+}
+
+function trimEdgeWhitespace(nodes: ADFNode[]): ADFNode[] {
+  const result = [...nodes];
+  while (result.length > 0 && result[0]!.type === 'hardBreak') result.shift();
+  while (result.length > 0 && result[result.length - 1]!.type === 'hardBreak') result.pop();
+  if (result[0]?.type === 'text') {
+    result[0] = { ...result[0], text: (result[0].text || '').replace(/^\s+/, '') };
+  }
+  const last = result.length - 1;
+  if (result[last]?.type === 'text') {
+    result[last] = { ...result[last], text: (result[last].text || '').replace(/\s+$/, '') };
+  }
+  return result.filter(n => n.type !== 'text' || n.text);
+}
+
+/**
+ * Wrap runs of inline nodes in paragraphs and keep block nodes (e.g. mediaSingle) as they are.
+ * Without block nodes in the input, the result is a single paragraph (unchanged behaviour).
+ */
+function groupInlineNodes(nodes: ADFNode[], options: { keepEmpty?: boolean } = {}): ADFNode[] {
+  if (!nodes.some(n => BLOCK_NODE_TYPES.has(n.type))) {
+    return (nodes.length > 0 || options.keepEmpty) ? [{ type: 'paragraph', content: nodes }] : [];
+  }
+
+  const result: ADFNode[] = [];
+  let inline: ADFNode[] = [];
+  const flush = () => {
+    const content = trimEdgeWhitespace(inline);
+    if (content.length > 0) {
+      result.push({ type: 'paragraph', content });
+    }
+    inline = [];
+  };
+  for (const n of nodes) {
+    if (BLOCK_NODE_TYPES.has(n.type)) {
+      flush();
+      result.push(n);
+    } else {
+      inline.push(n);
+    }
+  }
+  flush();
+  return result;
 }
 
 function getNodeText(node: any, originalMarkdown?: string): string {

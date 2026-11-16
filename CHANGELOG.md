@@ -1,5 +1,9 @@
 # Changelog
 
+## Upcoming
+* Plugin `jira`: Embed images inline in Jira issue descriptions instead of rendering markdown image syntax as text
+
+
 ## v2026.118 - 2026-12-09
 * Fix WebSocket origin validation behind reverse proxies
 * Plugin `scanimport`: add product field to openvas notes
