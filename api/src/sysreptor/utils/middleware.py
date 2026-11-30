@@ -4,11 +4,14 @@ from urllib.parse import urlparse
 from channels.security.websocket import OriginValidator, WebsocketDenier
 from django.conf import settings
 from django.core.exceptions import DisallowedHost
+from django.http import Http404
 from django.middleware.csrf import CsrfViewMiddleware
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
+from whitenoise.middleware import WhiteNoiseMiddleware
 
 from sysreptor.utils import license
+from sysreptor.utils.static_files import get_static_file_plugin, is_html_file
 
 
 class CustomCsrfMiddleware(CsrfViewMiddleware):
@@ -82,28 +85,53 @@ class AdminSessionMiddleware(deprecation.MiddlewareMixin):
 
 class CacheControlMiddleware(deprecation.MiddlewareMixin):
     def process_response(self, request, response):
-        if response.has_header('Cache-Control'):
-            return response
-
-        # Cache static files
-        if request.path.startswith(settings.STATIC_URL) and response.status_code == 200 and not settings.DEBUG:
-            if '/_nuxt/' in request.path and not any(request.path.endswith(e) for e in ['.html', '.json']):
-                # Chunk files with unique names. Can be cached for a long time
-                cache.patch_cache_control(response, public=True, max_age=7 * 24 * 60 * 60)
-            else:
-                # Do not cache for long
-                cache.patch_cache_control(response, public=True, max_age=1 * 60)
-        else:
-            # Do not cache API responses and django views
+        # Do not cache API responses and django views
+        # Cache headers of static files are set by StaticFilesMiddleware
+        if not response.has_header('Cache-Control'):
             cache.add_never_cache_headers(response)
-
         return response
 
 
 class PermissionsPolicyMiddleware(deprecation.MiddlewareMixin):
+    def __init__(self, get_response):
+        super().__init__(get_response)
+        # Settings do not change at runtime: build the header value once
+        self.permissions_policy = ', '.join(f"{k}={v or '()'}" for k, v in settings.PERMISSIONS_POLICY.items())
+
     def process_response(self, request, response):
-        response.headers['Permissions-Policy'] = ', '.join(map(lambda t: f"{t[0]}={t[1] or '()'}", settings.PERMISSIONS_POLICY.items()))
+        response.headers.setdefault('Permissions-Policy', self.permissions_policy)
         return response
+
+
+class StaticFilesMiddleware(WhiteNoiseMiddleware):
+    """
+    Serve static files (core and plugins) via whitenoise.
+    """
+
+    def __call__(self, request):
+        if self.autorefresh:
+            static_file = self.find_file(request.path_info)
+        else:
+            static_file = self.files.get(request.path_info)
+        if static_file is None:
+            return self.get_response(request)
+
+        path = request.path_info[len(self.static_prefix):]
+        plugin, plugin_path = get_static_file_plugin(path)
+        if plugin_path is not None and not plugin:
+            # files of disabled or unknown plugin
+            raise Http404()
+
+        if is_html_file(path):
+            request.static_file = static_file
+            return self.get_response(request)
+        else:
+            return self.serve(static_file, request)
+
+    def add_mime_headers(self, headers, path, url):
+        super().add_mime_headers(headers, path, url)
+        if settings.SECURE_CONTENT_TYPE_NOSNIFF:
+            headers['X-Content-Type-Options'] = 'nosniff'
 
 
 class WebsocketOriginValidatorMiddleware(OriginValidator):

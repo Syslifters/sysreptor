@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.core.management import call_command
 from django.db import ProgrammingError
+from django.middleware.csp import get_nonce
 from django.test import override_settings
 from django.urls import reverse
 
@@ -22,6 +23,7 @@ from sysreptor.utils.utils import omit_keys
 
 DEMOPLUGIN_ID = 'db365aa0-ed36-4e90-93b6-a28effc4ed47'
 DEMOPLUGIN_APPLABEL = 'plugin_db365aa0ed364e9093b6a28effc4ed47'
+DISABLED_PLUGIN_ID = '00000000-0000-0000-0000-000000000000'
 
 
 @contextmanager
@@ -95,13 +97,18 @@ class TestPluginLoading:
         # Static files
         # Create dummy file when the frontend was not built yet
         from sysreptor_plugins import demoplugin  # noqa: I001
-        pluginjs_path = (Path(demoplugin.__path__[0]) / 'static' / 'plugin.js').resolve()
-        if not pluginjs_path.exists():
-            pluginjs_path.parent.mkdir(parents=True, exist_ok=True)
-            pluginjs_path.touch()
+        static_dir = (Path(demoplugin.__path__[0]) / 'static').resolve()
+        for name, content in [('plugin.js', ''), ('index.html', '<html><head><script></script></head></html>')]:
+            if not (static_dir / name).exists():
+                static_dir.mkdir(parents=True, exist_ok=True)
+                (static_dir / name).write_text(content)
         finders.get_finder.cache_clear()
 
-        res = finders.find(f'plugins/{DEMOPLUGIN_ID}/plugin.js') is not None
+        assert api_client().get(f'/static/plugins/{DEMOPLUGIN_ID}/plugin.js').status_code == 200
+        res = api_client().get(f'/static/plugins/{DEMOPLUGIN_ID}/index.html', headers={'Sec-Fetch-Dest': 'iframe', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'same-origin'})
+        assert res.status_code == 200
+        assert 'Content-Security-Policy' in res.headers
+        assert f'<script nonce="{get_nonce(res.wsgi_request)}"' in res.content.decode()
 
         # URLs registered
         assert api_client().get(reverse(f'{DEMOPLUGIN_APPLABEL}:helloworld')).status_code == 200

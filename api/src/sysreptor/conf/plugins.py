@@ -26,6 +26,7 @@ from django.utils.module_loading import module_has_submodule
 from sysreptor.utils import license
 from sysreptor.utils.configuration import Configuration
 from sysreptor.utils.fielddefinition.types import FieldDefinition, ListField, StringField
+from sysreptor.utils.static_files import get_static_html_response
 
 available_plugins = []
 enabled_plugins = []
@@ -118,6 +119,13 @@ class PluginConfig(AppConfig):
         except ValueError:
             pass
         return None
+
+    def get_static_html_response(self, request):
+        """
+        Serve an HTML file from the plugin's static directory (`/static/plugins/<plugin_id>/<path>`).
+        Only called for HTML files. Other static files (JS, CSS, images, ...) are served directly by whitenoise.
+        """
+        return get_static_html_response(request)
 
     def get_frontend_settings(self, request) -> dict:
         """
