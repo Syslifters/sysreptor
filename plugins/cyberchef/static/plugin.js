@@ -1,5 +1,3 @@
-const CYBERCHEF_VERSION = 'v11.6.0';
-
 export default function(options) {
   const routeConfig = {
     route: {
@@ -12,7 +10,7 @@ export default function(options) {
         localStorage.setItem('options', JSON.stringify(cyberchefOptions));
 
         return {
-          src: `cyberchef/CyberChef_${CYBERCHEF_VERSION}.html`
+          src: `cyberchef/CyberChef.html`
         };
       }),
     },

@@ -13,6 +13,7 @@ if [ ! -f "${CYBERCHEF_HTML}" ]; then
   curl -L "${CYBERCHEF_URL}" -o cyberchef.zip
   unzip cyberchef.zip -d static/cyberchef
   rm cyberchef.zip
+  cp static/cyberchef/CyberChef_${CYBERCHEF_VERSION}.html static/cyberchef/CyberChef.html
 else
   echo "CyberChef already exists. Skipping download."
 fi
