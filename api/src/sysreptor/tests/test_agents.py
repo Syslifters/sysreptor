@@ -340,6 +340,8 @@ class TestProjectAgent:
         def assert_injected_message(msg):
             assert msg.type == 'human'
             assert str(self.project.id) in msg.content
+            assert f'user: @{self.user.username} ({self.user.name})' in msg.content
+            assert f'date: {timezone.localdate().isoformat()}' in msg.content
             assert '/project/reporting/sections/executive_summary.yaml' in msg.content
             assert yaml_indent(self.project.sections.get(section_id='executive_summary').data['executive_summary']) in msg.content
 
@@ -379,6 +381,8 @@ class TestProjectAgent:
         assert [m.type for m in model.message_log[3]['messages']] == ['system', 'human', 'ai', 'tool', 'ai', 'human', 'ai', 'human']
         finding_message = model.message_log[3]['messages'][7]
         assert f'<navigation file="/project/reporting/findings/{finding.finding_id}.yaml">' in finding_message.content
+        assert f'user: @{self.user.username} ({self.user.name})' in finding_message.content
+        assert f'date: {timezone.localdate().isoformat()}' in finding_message.content
         assert finding.title in finding_message.content
         assert yaml_indent(finding.data['description']) in finding_message.content
         assert user_messages[2] in finding_message.content
@@ -1733,12 +1737,12 @@ def create_agents_md_only(project):
     create_projectnotebookpage(project=project, title='AGENTS.md', parent=agents, order=1, text='Prefer short titles.', checked=None)
 
 
-def get_agent_system_prompt(project, user):
+def get_agent_system_prompt(project, user, agent='project_ask'):
     """Run a chat request and return the system prompt handed to the model."""
     model = FakeChatModel(messages=iter([AIMessage(content='ok')]))
     with mock_llm_response(model=model):
         res, _events = post_chat(api_client(user=user), {
-            'agent': 'project_ask',
+            'agent': agent,
             'project': project.id,
             'messages': ['Hello'],
             'context': {},
@@ -1964,7 +1968,6 @@ class TestNotesAgentDirAgent:
         else:
             assert memory_text not in content
             assert '(No memory loaded)' in content
-
 
 
 @pytest.mark.django_db(transaction=True)
