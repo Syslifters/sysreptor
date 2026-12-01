@@ -54,8 +54,27 @@
               activator="parent"
               location="bottom end"
               :close-on-content-click="true"
+              @update:model-value="historySearch = $event ? '' : historySearch"
             >
-              <v-list density="compact" min-width="260" max-width="320">
+              <v-list density="compact" min-width="260" max-width="320" class="pa-0 agent-history-list">
+                <div class="agent-history-list-header">
+                  <v-list-subheader>Agent history</v-list-subheader>
+                  <v-list-subheader>
+                    <s-text-field
+                      v-model="historySearch"
+                      placeholder="Search..."
+                      density="compact"
+                      variant="underlined"
+                      prepend-inner-icon="mdi-magnify"
+                      clearable
+                      autofocus
+                      autocomplete="off"
+                      spellcheck="false"
+                      @click.stop
+                      class="agent-history-list-search"
+                    />
+                  </v-list-subheader>
+                </div>
                 <v-list-item v-if="historyLoading">
                   <template #prepend>
                     <v-progress-circular indeterminate size="16" width="2" class="mr-2" />
@@ -64,7 +83,7 @@
                 </v-list-item>
                 <template v-else>
                   <v-list-item
-                    v-for="thread in historyThreads"
+                    v-for="thread in historyThreadResults"
                     :key="thread.id"
                     @click="chatTabs.open({ threadId: thread.id, title: thread.title || '' })"
                   >
@@ -91,8 +110,10 @@
                       />
                     </template>
                   </v-list-item>
-                  <v-list-item v-if="historyThreads.length === 0" disabled>
-                    <v-list-item-title class="text-disabled">No previous agents</v-list-item-title>
+                  <v-list-item v-if="historyThreadResults.length === 0" disabled>
+                    <v-list-item-title class="text-disabled">
+                      {{ historyThreads.length === 0 ? 'No previous agents' : 'No agents found' }}
+                    </v-list-item-title>
                   </v-list-item>
                 </template>
               </v-list>
@@ -209,6 +230,15 @@ useKeyboardShortcut('ctrl+l', newChat);
 const historyMenuOpen = ref(false);
 const historyLoading = ref(false);
 const historyThreads = ref<HistoryThread[]>([]);
+const historySearch = ref('');
+const historyThreadResults = computed(() => {
+  if (!historySearch.value) {
+    return historyThreads.value;
+  }
+  return historyThreads.value.filter(
+    thread => searchField(thread, historySearch.value, 'title').length > 0,
+  );
+});
 async function refreshHistoryList() {
   historyLoading.value = true;
   try {
@@ -311,5 +341,23 @@ onBeforeUnmount(() => {
 .chat-tab-label {
   max-width: 7rem;
   display: inline-block;
+}
+
+.agent-history-list {
+  max-height: 70vh;
+
+  &-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: rgb(var(--v-theme-surface));
+  }
+  &-search {
+    --v-input-padding-top: 0;
+    --v-field-padding-top: 0;
+  }
+  :deep(.v-list-subheader__text) {
+    width: 100%;
+  }
 }
 </style>
