@@ -605,6 +605,7 @@ SIMPLE_HISTORY_CLEANUP_TIMEFRAME = timedelta(hours=2)
 SHARING_MAX_FAILED_PASSWORD_ATTEMPTS = 100
 AUTOMATICALLY_RESET_STALE_ARCHIVE_RESTORES_AFTER = timedelta(days=3)
 REGEX_VALIDATION_TIMEOUT = timedelta(milliseconds=500)
+JSONSCHEMA_VALIDATION_TIMEOUT = timedelta(milliseconds=500)
 # MAX_LOCK_TIME should not be less than 1.30min, because some browsers (Chromium) triggers timers only once per minute if the browser tab is inactive
 MAX_LOCK_TIME = timedelta(seconds=90)
 

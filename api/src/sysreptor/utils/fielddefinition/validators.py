@@ -1,5 +1,6 @@
 import functools
 import json
+import time
 from pathlib import Path
 
 import jsonschema
@@ -25,11 +26,82 @@ def get_field_definition_schema():
     return jsonschema.Draft202012Validator(schema=json.loads((Path(__file__).parent / 'fielddefinition.schema.json').read_text()))
 
 
-def validate_json_schema(instance, schema):
+class JsonSchemaTimeout(jsonschema.ValidationError):
+    pass
+
+
+def validate_json_schema(instance, schema, timeout: float|None = None):
+    if timeout is None:
+        timeout = settings.JSONSCHEMA_VALIDATION_TIMEOUT.total_seconds()
+    deadline = time.monotonic() + timeout
+
+    def check_deadline():
+        if time.monotonic() >= deadline:
+            raise JsonSchemaTimeout('JSON schema evaluation timed out')
+    check_deadline()
+
+    def regex_search(pattern, string):
+        timeout = deadline - time.monotonic()
+        if timeout <= 0:
+            check_deadline()
+        try:
+            return regex.search(pattern, string, timeout=timeout)
+        except TimeoutError as ex:
+            raise JsonSchemaTimeout(f'Regex evaluation timed out for {pattern!r}') from ex
+        except regex.error as ex:
+            raise jsonschema.SchemaError(f'Invalid regex pattern: {ex}') from ex
+
+    def pattern(validator, patrn, instance, schema):
+        if validator.is_type(instance, 'string') and not regex_search(patrn, instance):
+            yield jsonschema.ValidationError(f'{instance!r} does not match {patrn!r}')
+
+    def pattern_properties(validator, pattern_properties, instance, schema):
+        if not validator.is_type(instance, 'object'):
+            return
+        for expr, subschema in pattern_properties.items():
+            for key, value in instance.items():
+                if regex_search(expr, key):
+                    yield from validator.descend(value, subschema, path=key, schema_path=expr)
+
+    validator_cls = jsonschema.validators.extend(jsonschema.validators.validator_for(schema), {
+        'pattern': pattern,
+        'patternProperties': pattern_properties,
+    })
+
+    iter_errors = validator_cls.iter_errors
+    descend = validator_cls.descend
+    is_valid = validator_cls.is_valid
+    evolve = validator_cls.evolve
+
+    def iter_errors_with_deadline(self, instance, _schema=None):
+        check_deadline()
+        yield from iter_errors(self, instance, _schema)
+
+    def descend_with_deadline(self, instance, schema, path=None, schema_path=None, resolver=None):
+        check_deadline()
+        yield from descend(self, instance, schema, path=path, schema_path=schema_path, resolver=resolver)
+
+    def is_valid_with_deadline(self, instance, _schema=None):
+        check_deadline()
+        return is_valid(self, instance, _schema)
+
+    def evolve_without_dialect_switch(self, **changes):
+        # A nested "$schema" makes evolve() switch to the stock validator, which
+        # would drop both this deadline and the regex keyword overrides.
+        schema = changes.get('schema')
+        if isinstance(schema, dict) and '$schema' in schema:
+            changes['schema'] = {k: v for k, v in schema.items() if k != '$schema'}
+        return evolve(self, **changes)
+
+    validator_cls.iter_errors = iter_errors_with_deadline
+    validator_cls.descend = descend_with_deadline
+    validator_cls.is_valid = is_valid_with_deadline
+    validator_cls.evolve = evolve_without_dialect_switch
     return jsonschema.validate(
         instance=instance,
         schema=schema,
         registry=Registry(),
+        cls=validator_cls,
     )
 
 
