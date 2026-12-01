@@ -21,6 +21,16 @@ export function computedThrottled<T>(fn: () => T, options: { throttle: number })
   return valueThrottled;
 }
 
+export function computedDebounced<T>(fn: () => T, options: { debounce: number }) {
+  const computedOriginal = computed<T>(fn);
+  const valueDebounced = ref<T>(computedOriginal.value) as Ref<T>;
+  watchDebounced(computedOriginal, () => {
+    const val = cloneDeep(toRaw(computedOriginal.value));
+    valueDebounced.value = val;
+  }, { deep: true, immediate: true, debounce: options.debounce });
+  return valueDebounced;
+}
+
 export function computedCached<T>(fn: () => T) {
   return computed<T>((oldValue) => {
     const newValue = fn();

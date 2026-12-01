@@ -438,10 +438,13 @@ async function sortFindings(event: any, group: FindingGroup) {
 
 
 // Search
+const MAX_MATCHES_PER_ITEM = 10;
 const isInSearchMode = computed(() => search.value !== undefined && search.value !== null);
-const showSearchResults = computed(() => isInSearchMode.value && (search.value || '').length >= 3)
-const searchResultsSections = computed(() => searchSections(props.sections, props.projectType, search.value));
-const searchResultsFindings = computed(() => searchFindings(findingGroups.value.flatMap(g => g.findings), props.projectType, search.value));
+const showSearchResults = computed(() => isInSearchMode.value && (search.value || '').length >= 3);
+const searchDebounced = computedDebounced(() => search.value ?? null, { debounce: 300 });
+const searchResultsSections = computed(() => searchSections(toRaw(props.sections), toRaw(props.projectType), searchDebounced.value, MAX_MATCHES_PER_ITEM));
+const searchResultsFindings = computed(() => searchFindings(findingGroups.value.flatMap(g => g.findings).map(f => toRaw(f)), toRaw(props.projectType), searchDebounced.value, MAX_MATCHES_PER_ITEM));
+
 function showSearch() {
   search.value = '';
 }
