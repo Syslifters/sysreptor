@@ -251,10 +251,9 @@ const restrictedPermissions = computed(() => {
 });
 
 const projectRestrictedPermissions = computed(() => {
-  return rolePermissions.value.filter(p =>
+  return rolePermissions.value.filter(p => 
     p.startsWith('project.')
-    && p !== UserPermission.PROJECT_CREATE
-    && p !== UserPermission.PROJECT_RESTORE
+    && ![UserPermission.PROJECT_CREATE, UserPermission.PROJECT_RESTORE, UserPermission.PROJECT_IMPORT].includes(p)
   );
 });
 

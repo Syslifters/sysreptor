@@ -46,7 +46,7 @@ export type User = UserShortInfo & BaseModel & {
   is_system_user: boolean;
   roles: string[];
   readonly is_admin: boolean;
-  readonly effective_permissions: string[];
+  readonly effective_permissions: UserPermission[];
 };
 
 export enum UserPermission {
@@ -84,7 +84,7 @@ export type RoleDefinition = {
   readonly id: string;
   readonly name: string;
   readonly description?: string|null;
-  readonly permissions: string[];
+  readonly permissions: UserPermission[];
   readonly is_predefined: boolean;
 };
 

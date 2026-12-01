@@ -1,4 +1,5 @@
 import json
+import time
 from datetime import timedelta
 from uuid import uuid4
 
@@ -342,6 +343,18 @@ def test_check_json_field(schema, value, message):
         assertContainsCheckResults(check_res, [msg])
     else:
         assertNotContainsCheckResults(check_res, [msg])
+
+
+@override_settings(JSONSCHEMA_VALIDATION_TIMEOUT=timedelta(milliseconds=0.000001))
+def test_json_schema_timeout():
+    project = create_project(project_type=create_project_type(finding_fields=serialize_field_definition(FINDING_FIELDS_CORE | FieldDefinition(fields=[
+        JsonField(id='field_json', schema={'type': 'integer'}),
+    ]))), findings_kwargs=[])
+    finding = create_finding(project=project, data={'field_json': json.dumps(1)})
+    assertContainsCheckResults(project.perform_checks(), [
+        ErrorMessage(level=MessageLevel.ERROR, message='JSON schema timeout', location=MessageLocationInfo(
+            type=MessageLocationType.FINDING, id=finding.finding_id, path='field_json')),
+    ])
 
 
 @pytest.mark.parametrize(('username', 'expected'), [
