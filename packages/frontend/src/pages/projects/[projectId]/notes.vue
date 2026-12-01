@@ -29,9 +29,10 @@
           :to-prefix="`/projects/${route.params.projectId}/notes/`"
           :collab="notesCollab.collabProps.value"
         />
-        <template #search>
+        <template #search="{ search }">
           <notes-search-result-tree
-            :model-value="noteSearchResults"
+            :notes="projectStore.notes(project.id)"
+            :search="search"
             :to-prefix="`/projects/${route.params.projectId}/notes/`"
           />
         </template>
@@ -74,7 +75,6 @@ useHead({
 const project = await useAsyncDataE(async () => await projectStore.getById(route.params.projectId as string));
 const notesCollab = projectStore.useNotesCollab({ project: project.value });
 const noteGroups = computed(() => projectStore.noteGroups(project.value.id));
-const noteSearchResults = computed(() => searchNotes(projectStore.notes(project.value.id), notesCollab.collabProps.value.search));
 
 const noteTreeRef = useTemplateRef('noteTreeRef');
 

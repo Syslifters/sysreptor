@@ -14,10 +14,11 @@
           :to-prefix="`/shared/${route.params.shareInfoId}/notes/`"
           :collab="notesCollab.collabProps.value"
         />
-        <template #search>
+        <template #search="{ search }">
           <notes-search-result-tree
-            :model-value="noteSearchResults"
-            :to-prefix="`/shared/${route.params.projectId}/notes/`"
+            :notes="shareInfoStore.notes"
+            :search="search"
+            :to-prefix="`/shared/${route.params.shareInfoId}/notes/`"
           />
         </template>
       </notes-menu>
@@ -72,7 +73,6 @@ const shareInfo = await useAsyncDataE(async () => {
 
 const notesCollab = shareInfo.value ? shareInfoStore.useNotesCollab({ shareInfo: shareInfo.value }) : null;
 const noteGroups = computed(() => shareInfoStore.noteGroups);
-const noteSearchResults = computed(() => searchNotes(shareInfoStore.notes, notesCollab?.collabProps.value.search));
 
 onMounted(async () => {
   await notesCollab?.connect();
