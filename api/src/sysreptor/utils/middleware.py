@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 from channels.security.websocket import OriginValidator, WebsocketDenier
 from django.conf import settings
 from django.core.exceptions import DisallowedHost
-from django.http import Http404
+from django.http import HttpResponseNotFound
 from django.middleware.csrf import CsrfViewMiddleware
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
@@ -120,7 +120,7 @@ class StaticFilesMiddleware(WhiteNoiseMiddleware):
         plugin, plugin_path = get_static_file_plugin(path)
         if plugin_path is not None and not plugin:
             # files of disabled or unknown plugin
-            raise Http404()
+            return HttpResponseNotFound()
 
         if is_html_file(path):
             request.static_file = static_file

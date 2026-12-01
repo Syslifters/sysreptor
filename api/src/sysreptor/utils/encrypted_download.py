@@ -140,7 +140,7 @@ def cache_control_plaintext(**kwargs):
         @wraps(view_func)
         def _wrapped_view(request, *args, **view_kwargs):
             response = view_func(request, *args, **view_kwargs)
-            if not getattr(response, 'is_encrypted_download', False):
+            if response.status_code == 200 and not getattr(response, 'is_encrypted_download', False):
                 patch_cache_control(response, **kwargs)
             return response
         return _wrapped_view

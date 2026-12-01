@@ -2,7 +2,7 @@ from functools import wraps
 from pathlib import Path
 
 from asgiref.sync import iscoroutinefunction
-from django.http import Http404, HttpResponse, HttpResponseForbidden
+from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound
 from django.middleware.csp import get_nonce
 from django.utils.cache import add_never_cache_headers, patch_vary_headers
 from django.views.decorators.http import require_safe
@@ -66,7 +66,7 @@ def get_static_html_response(request, path: Path | str | None = None) -> HttpRes
         with request.static_file.get_response('GET', {}).file as f:
             html = f.read().decode()
     else:
-        raise Http404()
+        return HttpResponseNotFound()
     response = HttpResponse(inject_csp_nonce(html, str(get_nonce(request))), content_type='text/html; charset=utf-8')
     add_never_cache_headers(response)
     return response
@@ -76,11 +76,12 @@ def get_static_html_response(request, path: Path | str | None = None) -> HttpRes
 @require_same_origin_iframe
 def static_html_file(request, path: str):
     if not getattr(request, 'static_file', None) or not is_html_file(path):
-        raise Http404()
+        return HttpResponseNotFound()
     plugin, plugin_path = get_static_file_plugin(path)
     if plugin_path is not None:
         if not plugin:
-            raise Http404()  # disabled or unknown plugin
+            # disabled or unknown plugin
+            return HttpResponseNotFound()
         return plugin.get_static_html_response(request)
     else:
         return get_static_html_response(request)
