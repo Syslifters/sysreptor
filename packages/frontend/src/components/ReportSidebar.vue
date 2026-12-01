@@ -441,7 +441,7 @@ async function sortFindings(event: any, group: FindingGroup) {
 const isInSearchMode = computed(() => search.value !== undefined && search.value !== null);
 const showSearchResults = computed(() => isInSearchMode.value && (search.value || '').length >= 3)
 const searchResultsSections = computed(() => searchSections(props.sections, props.projectType, search.value));
-const searchResultsFindings = computed(() => searchFindings(props.findings, props.projectType, search.value));
+const searchResultsFindings = computed(() => searchFindings(findingGroups.value.flatMap(g => g.findings), props.projectType, search.value));
 function showSearch() {
   search.value = '';
 }
