@@ -603,10 +603,10 @@ class APITokenCreateSerializer(APITokenSerializer):
 
             perm_set = expand_permissions(permissions or [])
             if projects is not None:
-                # Project-restricted: only project.* except create/restore
+                # Project-restricted: only project.* except create/restore/import
                 allowed = {
                     p for p in Permission
-                    if p.value.startswith('project.') and p not in {Permission.PROJECT_CREATE, Permission.PROJECT_RESTORE}
+                    if p.value.startswith('project.') and p not in {Permission.PROJECT_CREATE, Permission.PROJECT_RESTORE, Permission.PROJECT_IMPORT}
                 }
                 if invalid := sorted(p.value for p in perm_set - allowed):
                     raise serializers.ValidationError({'permissions': f'Not allowed for project-restricted tokens: {", ".join(invalid)}.'})
