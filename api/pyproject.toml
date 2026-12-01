@@ -19,7 +19,7 @@ dependencies = [
 
   "psycopg[binary,pool] (~=3.1)",
   "gunicorn (~=27.0)",
-  "uvicorn[standard] (~=0.54)",
+  "uvicorn[standard] (~=0.55)",
   "uvicorn-worker (~=0.4)",
   "whitenoise (~=6.4)",
   "channels[daphne] (~=4.2)",
@@ -27,7 +27,7 @@ dependencies = [
   "redis (~=8.2)",
 
   "requests (~=2.28)",
-  "httpx (~=0.28)",
+  "httpx (~=0.29)",
   "tenacity (~=9.0)",
   "regex (~=2026.1)",
   "jsonschema (~=4.17)",
@@ -61,9 +61,6 @@ dependencies = [
   "pytest-asyncio (~=1.2)",
   "pytest-xdist (~=3.2)",
   "pytest-cov (~=7.0)",
-
-  # Temporary version lock
-  "fonttools (==4.68.0)",
 
   "pip-licenses-cli (~=4.0)",
   "ruff (~=0.17)",
