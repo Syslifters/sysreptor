@@ -99,6 +99,27 @@ describe('Test markdown to ADF', () => {
         ]},
         { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Item 2' }] } ]}
     ]},
+    '1. Intro\n\n    ```http\n    POST /example\n    ```\n\n2. Next': {
+      type: 'orderedList',
+      content: [
+        { type: 'listItem', content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'Intro' }] },
+          { type: 'codeBlock', attrs: { language: 'http' }, content: [{ type: 'text', text: 'POST /api/v1/pentestusers/' }] },
+        ]},
+        { type: 'listItem', content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'Next' }] },
+        ]},
+      ],
+    },
+    '* Item with code\n\n    ```\n    code here\n    ```': {
+      type: 'bulletList',
+      content: [
+        { type: 'listItem', content: [
+          { type: 'paragraph', content: [{ type: 'text', text: 'Item with code' }] },
+          { type: 'codeBlock', attrs: {}, content: [{ type: 'text', text: 'code here' }] },
+        ]},
+      ],
+    },
     // Blockquotes
     '> blockquote': { type: 'paragraph', content: [{ type: 'text', text: 'blockquote' }] },
     '> **text**\n> line2\n>\n>> blockquote': [

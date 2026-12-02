@@ -117,11 +117,13 @@ export function processFieldValue(value: any, definition: FieldDefinition, level
     case FieldDataType.NUMBER:
     case FieldDataType.BOOLEAN:
     case FieldDataType.USER:
-    default:
+    default: {
+      const text = String(value);
       return [{
         type: 'paragraph',
-        content: [{ type: 'text', text: String(value) }],
+        content: text ? [{ type: 'text', text }] : [],
       }];
+    }
   }
 }
 
