@@ -1,15 +1,18 @@
 # Changelog
 
-## Upcoming
+## v2026.113 - 2026-12-02
+* This is a security release: fix multiple vulnerabilities and implement hardening measures
+* Breaking change: drop support for postgres 14
 * Rework permission system to role-based user permissions (https://docs.sysreptor.com/users/user-permissions)
 * Configure custom roles via `CUSTOM_USER_ROLES` (https://docs.sysreptor.com/setup/configuration#roles)
 * Breaking change: replaced user permission flags (`is_guest`, `is_designer`, `is_template_editor`, `is_user_manager`, `is_project_admin`, `is_global_archiver`) with `roles` and `effective_permissions` in the user API
 * Removed `GUEST_USERS_CAN_*` and `PROJECT_MEMBERS_CAN_ARCHIVE_PROJECTS` settings (migrated to roles)
 * Restrict template and design access via permissions
 * Restrict API token permission and projects (https://docs.sysreptor.com/python-library/api-tokens)
-* Breaking change: drop support for postgres 14
 * Fix design default notes not saved after changes
-* Set HTTP security headers in static HTML file responses
+* Set HTTP security headers for static HTML file responses
+* AI agent: allow updating fields outside data (e.g. finding status)
+* AI agent: improve system prompt
 * UI: Fix note title scrolling on overflow
 
 
