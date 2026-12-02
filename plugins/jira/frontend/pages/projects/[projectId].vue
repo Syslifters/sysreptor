@@ -11,26 +11,20 @@
 
     <v-row>
       <v-col cols="12" md="6">
-        <s-select
+        <s-autocomplete
           v-model="selectedJiraProject"
           label="Jira Project"
           :items="jiraProjects"
           item-title="name"
           item-value="id"
+          :item-props="(project: JiraProject) => ({ subtitle: project.key })"
           :loading="loadingProjects"
           :disabled="loadingProjects"
           @update:model-value="onJiraProjectChange"
           hint="Select the Jira project to export findings to"
           persistent-hint
-        >
-          <template #item="{ item, props }">
-            <v-list-item 
-              :title="item.name" 
-              :subtitle="item.key" 
-              v-bind="props"
-            />
-          </template>
-        </s-select>
+          spellcheck="off"
+        />
       </v-col>
 
       <v-col cols="12" md="6">
@@ -310,7 +304,9 @@ async function loadJiraProjects() {
       `/api/plugins/${appConfig.pluginId}/api/projects/${project.value.id}/jira/projects/`,
       { method: 'GET' }
     );
-    jiraProjects.value = response.projects;
+    jiraProjects.value = response.projects
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
   } catch (error: any) {
     errorToast(`Failed to load Jira projects: ${error.message || error}`);
   } finally {
@@ -321,6 +317,16 @@ async function loadJiraProjects() {
     selectedJiraProject.value = jiraProjects.value[0]!.id;
     await onJiraProjectChange();
   }
+}
+
+function filterJiraProject(value: string, query: string, item?: { raw?: JiraProject }) {
+  const project = item?.raw;
+  if (!project) {
+    return false;
+  }
+  const q = query.toLocaleLowerCase();
+  return project.name.toLocaleLowerCase().includes(q)
+    || project.key.toLocaleLowerCase().includes(q);
 }
 
 async function onJiraProjectChange() {
@@ -341,12 +347,13 @@ async function onJiraProjectChange() {
         },
       }
     );
+    const previousIssueTypeName = issueTypes.value.find(t => t.id === selectedIssueType.value)?.name;
     issueTypes.value = response.issueTypes;
-    
-    // Auto-select first issue type if available
-    if (issueTypes.value.length > 0) {
-      selectedIssueType.value = issueTypes.value[0]!.id;
-    }
+
+    const matchingIssueType = previousIssueTypeName
+      ? issueTypes.value.find(t => t.name === previousIssueTypeName)
+      : undefined;
+    selectedIssueType.value = matchingIssueType?.id ?? issueTypes.value[0]?.id ?? '';
   } catch (error: any) {
     errorToast(`Failed to load issue types: ${error.message || error}`);
   } finally {
