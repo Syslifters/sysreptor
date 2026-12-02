@@ -1,5 +1,6 @@
 import base64
 import itertools
+import logging
 
 import httpx
 from asgiref.sync import sync_to_async
@@ -68,11 +69,16 @@ async def jira_request(client: httpx.AsyncClient, method: str, endpoint: str, **
                 'Authorization': f"Basic {base64.b64encode(f"{username}:{api_token}".encode()).decode()}",
                 **kwargs.pop('headers', {}),
             }, 
-            timeout=10,
+            timeout=httpx.Timeout(60.0, connect=10.0),
             **kwargs,
         )
         response.raise_for_status()
         return None if response.status_code in [204] else response.json()
+    except httpx.TimeoutException as e:
+        raise ValidationError(
+            'Jira API request timed out. The Jira server took too long to respond. '
+            'Try exporting fewer issues at once, or check that the Jira server is reachable and responsive.'
+        ) from e
     except httpx.HTTPStatusError as e:
         try:
             body = e.response.json()
@@ -80,6 +86,7 @@ async def jira_request(client: httpx.AsyncClient, method: str, endpoint: str, **
             body = None
         raise ValidationError(format_jira_errors(body) or f'Jira API request failed: {e}') from e
     except httpx.HTTPError as e:
+        logging.exception(f'Jira API request failed: {e}')
         raise ValidationError(f'Jira API request failed: {e}') from e
 
 
