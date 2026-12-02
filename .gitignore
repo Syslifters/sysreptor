@@ -11,3 +11,6 @@ dev/.env
 !.vscode/launch.json
 
 .cursor
+.claude
+.agents
+AGENTS.md
