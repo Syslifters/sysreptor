@@ -37,8 +37,11 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
     case 'paragraph':
       return { type: 'paragraph', content: convertChildren(node, originalMarkdown, false) };
 
-    case 'text':
-      return { type: 'text', text: node.value || '' };
+    case 'text': {
+      const text = node.value || '';
+      // ADF text nodes must be non-empty
+      return text ? { type: 'text', text } : [];
+    }
 
     case 'heading':
       return {
@@ -58,19 +61,21 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
 
     case 'inlineCode':
     case 'inlineMath':
-      return { type: 'text', text: node.value || '', marks: [{ type: 'code' }] };
+      return node.value
+        ? { type: 'text', text: node.value, marks: [{ type: 'code' }] }
+        : [];
 
     case 'code':
       return {
         type: 'codeBlock',
         attrs: node.lang ? { language: node.lang } : {},
-        content: [{ type: 'text', text: node.value || '' }],
+        content: node.value ? [{ type: 'text', text: node.value }] : [],
       };
     case 'math':
       return {
         type: 'codeBlock',
         attrs: { language: 'math' },
-        content: [{ type: 'text', text: node.value || '' }],
+        content: node.value ? [{ type: 'text', text: node.value }] : [],
       };
 
     case 'link':
@@ -85,17 +90,20 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
         content: convertChildren(node, originalMarkdown, true),
       };
 
-    case 'listItem':
+    case 'listItem': {
+      const listItemBlockTypes = new Set(['paragraph', 'bulletList', 'orderedList', 'codeBlock']);
+      const content = convertChildren(node, originalMarkdown, true).map((child: ADFNode) => {
+        // Wrap non-paragraph content in paragraphs
+        if (!listItemBlockTypes.has(child.type)) {
+          return { type: 'paragraph', content: [child] };
+        }
+        return child;
+      });
       return {
         type: 'listItem',
-        content: convertChildren(node, originalMarkdown, true).map((child: ADFNode) => {
-          // Wrap non-paragraph content in paragraphs
-          if (child.type !== 'paragraph' && child.type !== 'bulletList' && child.type !== 'orderedList') {
-            return { type: 'paragraph', content: [child] };
-          }
-          return child;
-        }),
+        content: content.length > 0 ? content : [{ type: 'paragraph', content: [] }],
       };
+    }
 
     case 'blockquote':
       // Blockquotes are only supported at top level in ADF
@@ -118,13 +126,14 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
 
     case 'tableCell': {
       const rawCellContent = convertChildren(node, originalMarkdown, true);
-      // Wrap content in paragraph if not already
-      const wrappedContent = rawCellContent.length === 0 
+      // Wrap non-paragraph content in paragraphs
+      const tableCellBlockTypes = new Set(['paragraph', 'bulletList', 'orderedList', 'codeBlock', 'heading']);
+      const wrappedContent = rawCellContent.length === 0
         ? [{ type: 'paragraph', content: [] }]
-        : rawCellContent.every((n: ADFNode) => n.type === 'paragraph')
-          ? rawCellContent
-          : [{ type: 'paragraph', content: rawCellContent }];
-      
+        : rawCellContent.map((n: ADFNode) => (
+          tableCellBlockTypes.has(n.type) ? n : { type: 'paragraph', content: [n] }
+        ));
+
       return {
         type: 'tableCell',
         attrs: {},
@@ -139,6 +148,9 @@ function convertNode(node: any, originalMarkdown?: string, blockContext: boolean
     default: {
       // For unsupported node types, use position-based slicing if available
       const text = getNodeText(node, originalMarkdown);
+      if (!text) {
+        return [];
+      }
       if (blockContext) {
         return { type: 'paragraph', content: [{ type: 'text', text }] };
       }
@@ -234,7 +246,7 @@ export function markdownToADF(markdown: string): ADFDocument {
       type: 'doc',
       content: [{
         type: 'paragraph',
-        content: [{ type: 'text', text: markdown }],
+        content: markdown ? [{ type: 'text', text: markdown }] : [],
       }],
     };
   }
