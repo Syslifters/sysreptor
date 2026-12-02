@@ -51,7 +51,30 @@
     <v-row class="mt-4">
       <v-col cols="12">
         <v-card>
-          <v-card-title>Select Findings to Export</v-card-title>
+          <v-card-title class="d-flex align-center ga-2">
+            <v-badge
+              :content="selectedFindings.length"
+              :model-value="selectedFindings.length > 0"
+              floating
+              location="top left"
+              :offset-x="8"
+              :offset-y="16"
+            >
+              <s-checkbox
+                :model-value="allFindingsSelected"
+                @update:model-value="$event ? selectAllFindings() : clearFindingSelection()"
+                :indeterminate="someFindingsSelected && !allFindingsSelected"
+                :disabled="findings.length === 0"
+                density="comfortable"
+                class="select-all-checkbox"
+              />
+              <v-tooltip activator="parent" location="top">
+                <span v-if="selectedFindings.length === 0">Select all</span>
+                <span v-else>{{ selectedFindings.length }} selected</span>
+              </v-tooltip>
+            </v-badge>
+            Select Findings to Export
+          </v-card-title>
           <v-card-text>
             <v-list
               v-model:selected="selectedFindings"
@@ -254,6 +277,11 @@ const exportResults = ref<ExportResults>({
   failed: [],
 });
 
+const allFindingsSelected = computed(() =>
+  findings.value.length > 0 && selectedFindings.value.length === findings.value.length
+);
+const someFindingsSelected = computed(() => selectedFindings.value.length > 0);
+
 const canExport = computed(() => 
   auth.hasPermission(UserPermission.PROJECT_EXPORT) &&
   selectedJiraProject.value &&
@@ -261,6 +289,14 @@ const canExport = computed(() =>
   selectedFindings.value.length > 0 &&
   !exporting.value
 );
+
+function selectAllFindings() {
+  selectedFindings.value = [...findings.value];
+}
+
+function clearFindingSelection() {
+  selectedFindings.value = [];
+}
 
 // Load Jira projects on mount
 onMounted(async () => {
@@ -405,5 +441,9 @@ function getStatusColor(status: string): string {
 .finding-list {
   max-height: 500px;
   overflow-y: auto;
+}
+
+.select-all-checkbox:deep(.v-icon) {
+  opacity: 1;
 }
 </style>
