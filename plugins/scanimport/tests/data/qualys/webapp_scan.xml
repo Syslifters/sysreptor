@@ -2014,12 +2014,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Server Information Retrieval</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[<P>The following is a list of supported SSL ciphers.<P>
-Note: If a cipher is included in this list it means that it was possible to establish a SSL connection using that cipher. There are some web servers setups that allow connections to be established using a LOW grade cipher, only to provide a web page stating that the URL is accessible only through a non-LOW grade cipher. In this case even though LOW grade cipher will be listed here QID 38140 will not be reported.
-<P>
-]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38291</QID>
@@ -2027,11 +2024,9 @@ Note: If a cipher is included in this list it means that it was possible to esta
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Session Caching Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[SSL session is a collection of security parameters that are negotiated by the SSL client and server for each SSL connection. SSL session caching is targeted to reduce the overhead of negotiations in recurring SSL connections. SSL sessions can be reused to resume an earlier connection or to establish multiple simultaneous connections. The client suggests an SSL session to be reused by identifying the session with a Session-ID during SSL handshake. If the server finds it appropriate to reuse the session,  then they both proceed to secure communication with already known security parameters.
-<P>
-This test determines if SSL session caching is enabled on the host.]]></DESCRIPTION>
-                <IMPACT>SSL session caching is part of the SSL and TLS protocols and is not a security threat. The result of this test is for informational purposes only.</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38597</QID>
@@ -2039,9 +2034,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Secure Sockets Layer/Transport Layer Security (SSL/TLS) Invalid Protocol Version Tolerance</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>SSL/TLS protocols have different version that can be supported by both the client and the server. This test attempts to send invalid protocol versions to the target in order to find out what is the target's behavior. The results section contains a table that indicates what was the target's response to each of our tests.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38600</QID>
@@ -2049,9 +2044,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Certificate will expire within next six months</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Certificates are used for authentication purposes in different protocols such as SSL/TLS. Each certificate has a validity period outside of which it is supposed to be considered invalid. This QID is reported to inform that a certificate will expire within next six months. The advance notice can be helpful since obtaining a certificate can take some time.</DESCRIPTION>
-                <IMPACT>Expired certificates can cause connection disruptions or compromise the integrity and privacy of the connections being protected by the certificates.</IMPACT>
-                <SOLUTION>Contact the certificate authority that signed your certificate to arrange for a renewal.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38704</QID>
@@ -2059,9 +2054,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Secure Sockets Layer/Transport Layer Security (SSL/TLS) Key Exchange Methods</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The following is a list of SSL/TLS key exchange methods supported by the server, along with their respective key sizes, strengths and ciphers.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38706</QID>
@@ -2069,16 +2064,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Secure Sockets Layer/Transport Layer Security (SSL/TLS) Protocol Properties</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The following is a list of detected SSL/TLS protocol properties.</DESCRIPTION>
-                <IMPACT><![CDATA[ Items include:<P><UL>
-<LI>Extended Master Secret: indicates whether the extended_master_secret extension is supported or required by the server. This extension enhances security and is recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Encrypt Then MAC: indicates whether the encrypt_then_mac extension is supported or required by the server. This extension enhances the security of non-AEAD ciphers and is recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Heartbeat: indicates whether the heartbeat extension is supported. It is not recommended to enable this, except for DTLS. Applicable to TLSv1, TLSv1.1, TLSv1.2, TLSv1.3, DTLSv1, DTLSv1.2</LI>
-<LI>Truncated HMAC: indicates whether the truncated_hmac extension is supported. This can degrade security and is not recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Cipher priority: indicates whether client, server or both determine the priority of ciphers. Having the server determine the priority is recommended. Applicable to SSLv3, TLSv1, TLSv1.1, TLSv1.2, TLSv1.3, DTLSv1, DTLSv1.2</LI>
-</UL>
-]]></IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>38718</QID>
@@ -2086,11 +2074,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Secure Sockets Layer (SSL) Certificate Transparency Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[<P>SSL Certificate Transparency is an industry effort to improve visibility into the process of how certificate authorities issue certificates. It is designed to allow the owners of domain names to find all certificates that have been issued for their domains, and which certificate authorities have issued them. This is done by requiring certificate authorities to publish all issued certificates in public logs. TLS servers can then provide cryptographic evidence to TLS clients that the server certificate has been registered in public logs, thus providing some degree of confidence that the certificate is legitimate. Such cryptographic evidence is referred to as an "SCT Log Proof".
-<P>The information below lists all validated SCT Log Proofs for server certificates along with information about the public log, where available.
-]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>42350</QID>
@@ -2098,9 +2084,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>TLS Secure Renegotiation Extension Support Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Secure Socket Layer (SSL) and Transport Layer Security (TLS) renegotiation are vulnerable to an attack in which the attacker forms a TLS connection with the target server, injects content of his choice, and then splices in a new TLS connection from a client. The server treats the client's initial TLS handshake as a renegotiation and thus believes that the initial data transmitted by the attacker is from the same entity as the subsequent client data. TLS protocol was extended to cryptographically tierenegotiations to the TLS connections they are being performed over. This is referred to as TLS secure renegotiation extension. This detection determines whether the TLS secure renegotiation extension is supported by the server or not.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>45038</QID>
@@ -2108,12 +2094,9 @@ This test determines if SSL session caching is enabled on the host.]]></DESCRIPT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Host Scan Time - Scanner</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[The Host Scan Time is the period of time it takes the scanning engine to perform the vulnerability assessment of a single target host. The Host Scan Time for this host is reported in the Result section below. 
-<P>
-The Host Scan Time does not have a direct correlation to the Duration time as displayed in the Report Summary section of a scan results report. The Duration is the period of time it takes the service to perform a scan task. The Duration includes the time it takes the service to scan all hosts, which may involve parallel scanning. It also includes the time it takes for a scanner appliance to pick up the scan task and transfer the results back to the service's Secure Operating Center. Further, when a scan task is distributed across multiple scanners, the Duration includes the time it takes to perform parallel host scanning on all scanners.
-<P>]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>86002</QID>
@@ -2121,9 +2104,9 @@ The Host Scan Time does not have a direct correlation to the Duration time as di
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Certificate - Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>SSL certificate information is provided in the Results section.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150009</QID>
@@ -2131,14 +2114,9 @@ The Host Scan Time does not have a direct correlation to the Duration time as di
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[The list of unique links crawled and HTML forms submitted by the scanner appear in the Results section. This list may contain fewer links than the maximum threshold defined. 
-<P>NOTE: This list also includes:<BR>
-- All the unique links that are reported in QID 150140 (Redundant links/URL paths crawled and not crawled)<BR>
-- All the forms reported in QID 150152 (Forms Crawled)<BR> 
-- All the forms in QID 150115 (Authentication Form Found)<BR>
-- Certain requests from QID 150172 (Requests Crawled)]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150010</QID>
@@ -2146,9 +2124,9 @@ The Host Scan Time does not have a direct correlation to the Duration time as di
                 <SEVERITY>1</SEVERITY>
                 <TITLE>External Links Discovered</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>External links discovered during the scan are listed in the Results section. These links were out of scope for the scan and were not crawled.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150018</QID>
@@ -2156,17 +2134,9 @@ The Host Scan Time does not have a direct correlation to the Duration time as di
                 <SEVERITY>2</SEVERITY>
                 <TITLE>Connection Error Occurred During Web Application Scan</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[The following are some of the possible reasons for the timeouts or connection errors:
-<OL>
-<LI> A disturbance in network connectivity between the scanner and the web application occurred.</LI>
-<LI> The web server or application server hosting the application was taken down in the midst of a scan.</LI>
-<LI> The web application experienced an overload, possibly due to load generated by the scan.</LI>
-<LI> An error occurred in the SSL/TLS handshake (applies to HTTPS web applications only).</LI>
-<LI> A security device, such as an IDS/IPS or web application firewall (WAF), began to drop or reject the HTTP connections from the scanner.</LI>
-<LI> Very large files like PDFs, videos, etc. are present on the site and caused timeouts when accessed by the scanner.</LI>
-</OL>]]></DESCRIPTION>
-                <IMPACT>Some of the resources were not accessible. Results may be incomplete or incorrect.</IMPACT>
-                <SOLUTION>First, confirm that the server was not taken down in the midst of the scan.  After that, investigate the root cause by reviewing the listed links and examining web server logs, application server logs, or IDS/IPS/WAF logs. If the errors are caused due to load generated by the scanner then try reducing the scan intensity (this could increase the scan duration). If the errors are due to specific URLs being tested by the scanner or due to specific form data sent by the scanner, then configure exclude lists in the scan configuration as needed to avoid such requests. If timeouts or connection errors are a persistent issue but you want the scan to run to completion, change the Behavior Settings in the option profile to increase the error thresholds or disable the error checks entirely.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150020</QID>
@@ -2174,15 +2144,9 @@ The Host Scan Time does not have a direct correlation to the Duration time as di
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links Rejected By Crawl Scope or Exclusion List</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[One or more links were not crawled because of an explicit rule to exclude them. This also occurs if a link is malformed.
-<P>
-Exclude list and Include list entries can cause links to be rejected. If a scan is limited to a specific starting directory, then links outside that directory will neither be crawled or tested.
-<P>
-Links that contain a host name or IP address different from the target application are considered external links and not crawled by default; those types of links are not listed here. This often happens when the scope of a scan is limited to the directory of the starting URL. The scope can be changed in the Web Application Record.
-<P>
-During the test phase, some path-based tests may be rejected if the scan is limited to the directory of the starting URL and the test would fall outside that directory. In these cases, the number of rejected links may be too high to list in the Results section.]]></DESCRIPTION>
-                <IMPACT>Links listed here were neither crawled or tested by the Web application scanning engine.</IMPACT>
-                <SOLUTION>A link might have been intentionally matched by a exclude or include list entry. Verify that no links in this list were unintentionally rejected.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150021</QID>
@@ -2190,9 +2154,9 @@ During the test phase, some path-based tests may be rejected if the scan is limi
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Scan Diagnostics</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>This check provides various details of the scan's performance and behavior. In some cases, this check can be used to identify problems that the scanner encountered when crawling the target Web application.</DESCRIPTION>
-                <IMPACT>The scan diagnostics data provides technical details about the crawler's performance and behavior. This information does not necessarily imply problems with the Web application.</IMPACT>
-                <SOLUTION>No action is required.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150026</QID>
@@ -2200,9 +2164,9 @@ During the test phase, some path-based tests may be rejected if the scan is limi
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Maximum Number of Links Reached During Crawl</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The maximum number of links specified for this scan has been reached. The links crawled to reach this threshold can include requests made via HTML form submissions and links requested in anonymous and authenticated states. Consequently, the list of links crawled (QID 150009) may reflect a lower number than the combination of links and forms requested during the crawl.</DESCRIPTION>
-                <IMPACT>Some links that lead to different areas of the site's functionality may have been missed.</IMPACT>
-                <SOLUTION>Increase the maximum number of links in order to ensure broader coverage of the Web application. It is important to note that increasing the number of links crawled can dramatically increase the time required to test the Web application.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150028</QID>
@@ -2210,11 +2174,9 @@ During the test phase, some path-based tests may be rejected if the scan is limi
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Cookies Collected</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The cookies listed in the Results section were set by the web application during the crawl phase.</DESCRIPTION>
-                <IMPACT><![CDATA[Cookies may potentially contain sensitive information about the user.<P>
-
-Note: Long scan duration can occur if a web application sets a large number of cookies (e.g., 25 cookies or more) and QIDs 150002, 150046, 150047, and 150048 are enabled.]]></IMPACT>
-                <SOLUTION>Review cookie values to ensure they do not include sensitive information. If scan duration is excessive due to a large number of cookies, consider excluding QIDs 150002, 150046, 150047, and 150048.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150041</QID>
@@ -2222,9 +2184,9 @@ Note: Long scan duration can occur if a web application sets a large number of c
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links Rejected</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>This has an informative nature. The links listed below were not crawled by the Web application scanning engine because they were intentionally prohibited by a blacklist or whitelist configuration setting. The list is provided to verify that links have been correctly blocked by blacklist and whitelist filters.</DESCRIPTION>
-                <IMPACT>Links listed here were neither crawled or tested by the Web application scanning engine, and that should be in sync with the intended behavior.</IMPACT>
-                <SOLUTION>No action is required.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150060</QID>
@@ -2242,9 +2204,9 @@ Note: Long scan duration can occur if a web application sets a large number of c
                     <TEMPORAL>5.2</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>HTTP Response Splitting attacks occur when  the server-side application embeds user-supplied data in HTTP response headers. Examples are an application that embeds user-supplied data in the Location header of a redirection response and an application that embeds user-supplied data in a cookie value.</DESCRIPTION>
-                <IMPACT>As a result of an HTTP Response Splitting attack, user-supplied data becomes part of the HTTP response headers, and can facilitate several attacks including HTML injection, cross-site scripting, web cache poisoning, hijacking pages with user-specific information, and browser cache poisoning.</IMPACT>
-                <SOLUTION>Any data from the client side should be URL-encoded before inclusion into HTTP headers such as Location or Set-Cookie.  Carriage return and line feed characters should be rejected as well.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150082</QID>
@@ -2252,9 +2214,9 @@ Note: Long scan duration can occur if a web application sets a large number of c
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Protection against Clickjacking</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The URLs listed have protection against Clickjacking. The protection is implemented via the X-Frame-Options response header.</DESCRIPTION>
-                <IMPACT>X-Frame-Options header is used to prevent framing of the page. </IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150084</QID>
@@ -2272,9 +2234,9 @@ Note: Long scan duration can occur if a web application sets a large number of c
                     <TEMPORAL>2.6</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>The web application reflects potentially dangerous characters such as single quotes, double quotes, and angle brackets. These characters are commonly used for HTML injection attacks such as cross-site scripting (XSS).</DESCRIPTION>
-                <IMPACT>No exploit was determined for these reflected characters. The input parameter should be manually analyzed to verify that no other characters can be injected that would lead to an HTML injection (XSS) vulnerability.</IMPACT>
-                <SOLUTION>Review the reflected characters to ensure that they are properly handled as defined by the web application's coding practice. Typical solutions are to apply HTML encoding or percent encoding to the characters depending on where they are placed in the HTML. For example, a double quote might be encoded as " when displayed in a text node, but as %22 when placed in the value of an href attribute.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150112</QID>
@@ -2290,16 +2252,9 @@ Note: Long scan duration can occur if a web application sets a large number of c
                     <TEMPORAL>3.6</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION><![CDATA[An HTML form that collects sensitive information does not prevent the browser from prompting the user to save the populated values for later reuse. 
-Autocomplete should be turned off for any input that takes sensitive information such as credit card number, CVV2/CVC code, U.S. social security number, etc.]]></DESCRIPTION>
-                <IMPACT>If the browser is used in a shared computing environment where more than one person may use the browser, then "autocomplete" values may be submitted by an unauthorized user. </IMPACT>
-                <SOLUTION><![CDATA[Add the following attribute to the form or input element: autocomplete="off" 
-This attribute prevents the browser from prompting the user to save the populated form values for later reuse. 
-Most browsers no longer honor autocomplete="off" for password input fields. 
-These browsers include  
-Chrome, Firefox, Microsoft Edge, IE, Opera
-However, there is still an ability to turn off autocomplete through the browser and that is recommended for a shared computing environment.
-Since the ability to turn autocomplete off for password inputs fields is controlled by the user it is highly recommended for application to enforce strong password rules.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150122</QID>
@@ -2317,10 +2272,9 @@ Since the ability to turn autocomplete off for password inputs fields is control
                     <TEMPORAL>4.1</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION><![CDATA[The cookie does not contain the "secure" attribute.
-]]></DESCRIPTION>
-                <IMPACT>Cookies with the "secure" attribute are only permitted to be sent via HTTPS. Cookies sent via HTTP expose an unsuspecting user to sniffing attacks that could lead to user impersonation or compromise of the application account.</IMPACT>
-                <SOLUTION>If the associated risk of a compromised account is high, apply the "secure" attribute to cookies and force all sensitive requests to be sent via HTTPS.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150123</QID>
@@ -2336,9 +2290,9 @@ Since the ability to turn autocomplete off for password inputs fields is control
                     <TEMPORAL>4.1</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>The cookie does not contain the "HTTPOnly" attribute.</DESCRIPTION>
-                <IMPACT>Cookies without the "HTTPOnly" attribute are permitted to be accessed via JavaScript. Cross-site scripting attacks can steal cookies which could lead to user impersonation or compromise of the application account.</IMPACT>
-                <SOLUTION>If the associated risk of a compromised account is high, apply the "HTTPOnly" attribute to cookies.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150126</QID>
@@ -2346,13 +2300,9 @@ Since the ability to turn autocomplete off for password inputs fields is control
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links With High Resource Consumption</TITLE>
                 <GROUP>WEAK</GROUP>
-                <DESCRIPTION><![CDATA[The list of links with lowest bytes/sec which are assumed to be resources with  highest resource consumption.  The links in the list have slower transfer times speeds to an average resource on the server.  This may indicate that the links are more CPU or DB intensive than majority of links.<P>
-The latency of the network and file size have no effect on calculations.
-]]></DESCRIPTION>
-                <IMPACT><![CDATA[The links with high resource consumption could be used to perform DOS on the server  by just performing GET Flooding. Attackers could more easily take the server down if there are huge resource hogs on it, performing less request.
-]]></IMPACT>
-                <SOLUTION><![CDATA[Find the root cause of resources slow download speed.<P>
-If the cause is a real CPU strain or complex DB queries performed, there may be a need for re-engineering of the web application or defense measures should be in place.  Examples of defense against DOS that is targeted towards high resource consumption links are Load Balancers and Rate Limiters.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150135</QID>
@@ -2362,9 +2312,9 @@ If the cause is a real CPU strain or complex DB queries performed, there may be 
                 <GROUP>WEAK</GROUP>
                 <OWASP>A5</OWASP>
                 <CWE>CWE-523</CWE>
-                <DESCRIPTION>HTTP Strict Transport Security (HSTS) header was found to be missing or misconfigured. The HSTS header instructs browsers that all subsequent connections to the website, for a configurable amount of time, should be performed over a secure (HTTPS) connection only. Additionally, it instructs browsers that users should not be permitted to bypass SSL/TLS certificate errors, in the event of an expired or otherwise untrusted certificate for example. </DESCRIPTION>
-                <IMPACT>If HSTS header is not set, users are potentially vulnerable to man-in-the-middle (MITM) attacks, SSL stripping, and passive eavesdropper attacks.</IMPACT>
-                <SOLUTION><![CDATA[For information about how to implement the HSTS header properly, refer to the <A HREF="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html" TARGET="_blank">OWASP HTTP Strict Transport Security Cheat Sheet</A>.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150148</QID>
@@ -2372,9 +2322,9 @@ If the cause is a real CPU strain or complex DB queries performed, there may be 
                 <SEVERITY>1</SEVERITY>
                 <TITLE>AJAX Links Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The list of unique AJAX links crawled by the scanner appears in the Results section. The link may be either a URL with fragment (#) or a Selenium script. To open a URL with fragment, open it in browser. To open a Selenium script, use Qualys Browser Recorder Chrome extension. The number of AJAX links reported is limited to 1000.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150152</QID>
@@ -2382,13 +2332,9 @@ If the cause is a real CPU strain or complex DB queries performed, there may be 
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Forms Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[The Results section lists the unique forms that were identified and submitted by the scanner. The forms listed in this QID do not include authentication forms (i.e. login forms), which are reported separately under QID 150115.<P>
-
-The scanner does a redundancy check on forms by inspecting the form fields. Forms determined to be the redundant based on identical form fields will not be tested. If desired, you can enable 'Include form action URI in form uniqueness calculation' in the WAS option profile to have the scanner also consider the form's action attribute in the redundancy check.<P>
-
-NOTE: Any regular expression specified under 'Redundant Links' are not applied to forms. Forms (unique or redundant) are not reported under QID 150140.]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150158</QID>
@@ -2406,10 +2352,9 @@ NOTE: Any regular expression specified under 'Redundant Links' are not applied t
                     <TEMPORAL>5.4</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Client Side Template Injection (CSTI) vulnerability occurs when client-side template framework dynamically embed user input in web pages. When a web page is rendered, the framework will execute template-expressions found on the page. An attacker can supply malicious template expression that can launch a cross site scripting (XSS) attack.</DESCRIPTION>
-                <IMPACT>Client Side Template Injection poses a significant threat to a Web Application, its users and user data. Client Side Template Injection targets users of a Web Application rather than the Web Application itself.  An exploit can lead to theft of the user's credentials and personal or financial information, installation of malware, performing arbitrary actions on the victim's behalf, and logging their keystrokes, just to name a few. Complex exploits and attack scenarios are possible via Client Side Template Injection because it enables an attacker to execute arbitrary dynamic code in the victim's browser.</IMPACT>
-                <SOLUTION><![CDATA[Avoid using server-side code to dynamically embed user input into client-side templates. If this is not practical, then filter out template expression syntax from user input prior to embedding it within client-side templates.<BR>
-Note that HTML-encoding is not sufficient to prevent client-side template injection attacks, because frameworks perform HTML-decode of relevant content prior to locating and executing template expressions.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150162</QID>
@@ -2426,9 +2371,9 @@ Note that HTML-encoding is not sufficient to prevent client-side template inject
                     <TEMPORAL>5.6</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>The web application is using a JavaScript library that is known to contain at least one vulnerability.</DESCRIPTION>
-                <IMPACT>Attackers could potentially exploit the vulnerability in the JavaScript library. The impact of a successful exploit depends on the nature of the vulnerability and how the web application makes use of the library.</IMPACT>
-                <SOLUTION>Please refer to the information provided in the response section.  Also check the vendor's security advisories related to the vulnerable version of the library.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150172</QID>
@@ -2436,9 +2381,9 @@ Note that HTML-encoding is not sufficient to prevent client-side template inject
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Requests Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>The QID reports list of requests crawled by the Web application scanner appear in the Results section.</DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>N/A</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150176</QID>
@@ -2447,11 +2392,9 @@ Note that HTML-encoding is not sufficient to prevent client-side template inject
                 <TITLE>In-scope JavaScript Libraries Detected</TITLE>
                 <GROUP>DIAG</GROUP>
                 <CWE>CWE-200</CWE>
-                <DESCRIPTION><![CDATA[WAS will report "in-scope" JavaScript libraries discovered by the scanner during crawling and are provided in the Results section. In-scope means, links that are considered to be "in-scope" per the configuration set up for the Web Application. The discovered libraries are reported only once, based on the page on which they were first detected.<P>
-
-Each library is reported along with other information such as the URL of page on which it was first found, the version, and the URL of the .js file.]]></DESCRIPTION>
-                <IMPACT>When including third-party JavaScript libraries, the application must effectively trust those libraries added.  Without sufficient protection mechanisms, the functionality may be malicious in nature (i.e. either by coming from an untrusted source, being spoofed, or being modified in transit from a trusted source). </IMPACT>
-                <SOLUTION>Use digital signatures or similar mechanisms to verify the software or data is from the expected source and has not been altered. Ensure libraries and dependencies, are consuming trusted repositories. If you have a higher risk profile, consider hosting an internal known-good repository that's vetted.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150179</QID>
@@ -2469,26 +2412,9 @@ Each library is reported along with other information such as the URL of page on
                     <TEMPORAL>8.0</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>A vulnerability to XML External Entity (XXE) injection was detected. The web application accepts user-controlled XML data as input and parses the data without proper sanitization.</DESCRIPTION>
-                <IMPACT><![CDATA[If user-controlled XML data is parsed by a web application, an attacker can leverage the XXE feature of XML parsers to make the web application access an attacker-specified local or remote resource.
-
-An XXE vulnerability could lead to: 
-<UL>
-    <LI> <B>Sensitive &amp; confidential data disclosure</B>: If the HTTP response contains the result of the parsed XML, then an attacker can use XXE to gain access to confidential data on the server.</LI>
-    <LI> <B>Server Side Request Forgery (SSRF)</B>: An XXE vulnerability could allow an attacker to send a request to a specific resource from the web server including internal/local resources which are otherwise not publicly accessible.</LI> 
-    <LI> <B>Denial of Service attacks</B>: An attacker could make the XML parser access and parse huge and complex streams of data leading to high system resource consumption.</LI> 
-    <LI> <B>Internal port scanning</B>: An attacker can use external entities pointing to different IPs and ports in the server's internal network and measure response time to profile which internal ports are open.</LI>
-    <LI> <B>Server file system profiling</B>: An attacker can test the server's file system for existence and access permission of various files by sending XXE probes that refer to different files. Observing the response behavior can be used for additional attacks.</LI>
-</UL>]]></IMPACT>
-                <SOLUTION><![CDATA[To prevent XXE injection:
-<UL>
-  <LI> Disable XML external entity and DTD processing in all XML parsers in your application, as per the OWASP XXE Prevention Cheat Sheet (https://www.owasp.org/index.php/XML_External_Entity_(XXE)_Prevention_Cheat_Sheet). </LI>
-  <LI> Implement positive ("white listing") input validation, filtering, or sanitization to prevent hostile data within XML documents, headers, or nodes. </LI>
-  <LI> Verify that XML or XSL data is properly validated using DTD or XSD validation.</LI>
-  <LI> Ensure XML processors and libraries being used by the application are fully patched and updated. Using a dependency checker or composition analyzer can help determine the risk from various software libraries and components in the application. </LI>
-</UL>
-
-Courtesy: OWASP Top 10 2017 [A4: XML External Entities (XXE)]]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150192</QID>
@@ -2506,11 +2432,9 @@ Courtesy: OWASP Top 10 2017 [A4: XML External Entities (XXE)]]]></SOLUTION>
                     <TEMPORAL>6.2</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>HTTP Response Header Injection attacks occur when the server-side application embeds user-supplied data in HTTP response headers without sanitizing. Examples are an application that embeds user-supplied data in the Location header of a redirection response and an application that embeds user-supplied data in a cookie value.</DESCRIPTION>
-                <IMPACT><![CDATA[As a result of an HTTP Response Header Injection attack, user-supplied data becomes part of the HTTP response headers, and can facilitate several attacks including session fixation (by inserting cookies), cookie manipulation (by inserting cookies), HTTP security header bypass (by inserting malicious HTTP response headers like X-Frame-Options, Content Security Policy (CSP) headers). In most cases, HTTP Response Header Injection could lead to HTTP Response Splitting (QID 150060) which can facilitate attacks like HTML injection, cross-site scripting, web cache poisoning, hijacking pages with user-specific information, and browser cache poisoning. HTTP Response Splitting is a special case of HTTP Response Header Injection.<P>
-
-NOTE: HTTP Response Header Injection could commonly lead to HTTP Response Splitting if CRLF CRLF sequence could be injected in to the response headers. While various web application platforms, programming languages and libraries provide built-in mechanism for protecting against such attacks, in specific cases and combination of server-side technology and browser such protections are found to be inadequate e.g. https://bugs.php.net/bug.php?id=68978. Internet Explorer accepts %0A%20 or %0D%0A%20 as separator in HTTP while other browser treat the new line beginning with space as the continuation of the previous header. Thus the HTTP Header Injection protection provided by PHP header() function might work as expected on other browsers, its inadequate on Internet Explorer browsers.]]></IMPACT>
-                <SOLUTION>Any data from the client side should be URL-encoded before inclusion into HTTP headers such as Location or Set-Cookie. Carriage return and line feed characters should be rejected as well.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150202</QID>
@@ -2521,14 +2445,9 @@ NOTE: HTTP Response Header Injection could commonly lead to HTTP Response Splitt
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION>The X-Content-Type-Options response header is not present. WAS reports missing X-Content-Type-Options header on each crawled link for both static and dynamic responses. The scanner performs the check not only on 200 responses but 4xx and 5xx responses as well. It's also possible the QID will be reported on directory-level links.</DESCRIPTION>
-                <IMPACT><![CDATA[All web browsers employ a content-sniffing algorithm that inspects the contents of HTTP responses and also occasionally overrides the MIME type provided by the server. If X-Content-Type-Options header is not present, browsers can potentially be tricked into treating non-HTML response as HTML. An attacker can then potentially leverage the functionality to perform a cross-site scripting (XSS) attack. This specific case is known as a Content-Sniffing XSS (CS-XSS) attack.
-
-
-
-]]></IMPACT>
-                <SOLUTION><![CDATA[It is recommended to disable browser content sniffing by adding the X-Content-Type-Options header to the HTTP response with a value of 'nosniff'. Also, ensure that the 'Content-Type' header is set correctly on responses.
-]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150204</QID>
@@ -2539,22 +2458,9 @@ NOTE: HTTP Response Header Injection could commonly lead to HTTP Response Splitt
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION><![CDATA[The X-XSS-Protection response header is not present.
-]]></DESCRIPTION>
-                <IMPACT><![CDATA[The X-XSS-Protection response header provides a layer of protection against reflected cross-site scripting (XSS) attacks by instructing browsers to abort rendering a page in which a reflected XSS attack has been detected. This is a best-effort second line of defense measure which helps prevent an attacker from using evasion techniques to avoid the neutralization mechanisms that the filters use by default. When configured appropriately, browser-level XSS filters can provide additional layers of defense against web application attacks.
-<P>
-Note that HTTP 4xx and 5xx responses can also be susceptible to attacks such as XSS. For better security the X-XSS-Protection header should be set on 4xx and 5xx responses as well.]]></IMPACT>
-                <SOLUTION><![CDATA[It is recommend to set X-XSS-Protection header with value set to '1; mode=block' on all the relevant responses to activate browser's XSS filter.
-
-<P><B>NOTE:</B> The X-XSS-Protection header is not supported by all browsers. Google Chrome and Safari are some of the browsers which support it, Firefox on the other hand does not support the header. X-XSS-Protection header does not guarantee a complete protection against XSS. For better protection against XSS attacks, the web application should use secure coding principles. Also, consider leveraging the Content-Security-Policy (CSP) header, which is supported by all browsers.
-
-<P>Using X-XSS-Protection could have unintended side effects, please understand the implications carefully before using it.
-
-<P>References:<BR>
-- <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection" TARGET="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection</A><BR>
-- <A HREF="https://blog.innerht.ml/the-misunderstood-x-xss-protection/" TARGET="_blank">https://blog.innerht.ml/the-misunderstood-x-xss-protection/</A><BR>
-- <A HREF="https://www.mbsd.jp/blog/20160407.html" TARGET="_blank">https://www.mbsd.jp/blog/20160407.html</A><BR>
-- <A HREF="https://www.chromium.org/developers/design-documents/xss-auditor" TARGET="_blank">https://www.chromium.org/developers/design-documents/xss-auditor</A>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150206</QID>
@@ -2565,24 +2471,9 @@ Note that HTTP 4xx and 5xx responses can also be susceptible to attacks such as 
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION><![CDATA[No Content-Security-Policy (CSP) is specified for the page. WAS checks for the missing CSP on all static and dynamic pages. It checks for CSP in the response headers (Content-Security-Policy, X-Content-Security-Policy or X-Webkit-CSP) and in response body (http-equiv="Content-Security-Policy" meta tag).<P>
-
-HTTP 4xx and 5xx responses can also be susceptible to attacks such as XSS. For better security it's important to set appropriate CSP policies on 4xx and 5xx responses as well.
-]]></DESCRIPTION>
-                <IMPACT><![CDATA[Content-Security Policy is a defense mechanism that can significantly reduce the risk and impact of XSS attacks in modern browsers. The CSP specification provides a set of content restrictions for web resources and a mechanism for transmitting the policy from a server to a client where the policy is enforced. When a Content Security Policy is specified, a number of default behaviors in user agents are changed; specifically inline content and JavaScript eval constructs are not interpreted without additional directives. In short, CSP allows you to create a whitelist of sources of the trusted content. The CSP policy instructs the browser to only render resources from those whitelisted sources. Even though an attacker can find a security vulnerability in the application through which to inject script, the script won't match the whitelisted sources defined in the CSP policy, and therefore will not be executed.<P>
-
-The absence of Content Security Policy in the response will allow the attacker to exploit vulnerabilities as the protection provided by the browser is not at all leveraged by the Web application. If secure CSP configuration is not implemented, browsers will not be able to block content-injection attacks such as Cross-Site Scripting and Clickjacking.
-
-]]></IMPACT>
-                <SOLUTION><![CDATA[Appropriate CSP policies help prevent content-injection attacks such as cross-site scripting (XSS) and clickjacking. It's recommended to add secure CSP policies as a part of a defense-in-depth approach for securing web applications.<P>
-
-References:<BR>
-- <A HREF="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html" TARGET="_blank">https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</A><BR>
-- <A HREF="https://developers.google.com/web/fundamentals/security/csp/" TARGET="_blank">https://developers.google.com/web/fundamentals/security/csp/</A>
-
-
-
-]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150208</QID>
@@ -2593,24 +2484,9 @@ References:<BR>
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION><![CDATA[No Referrer Policy is specified for the link. WAS checks for the missing Referrer Policy on all static and dynamic pages. It checks for one of the following Referrer Policy in the response headers:<P>
-1) no-referrer<BR>
-2) no-referrer-when-downgrade<BR>
-3) same-origin<BR>
-4) origin<BR>
-5) origin-when-cross-origin<BR>
-6) strict-origin<BR>
-7) strict-origin-when-cross-origin<BR>
-<P>
-If the Referrer Policy header is not found , WAS checks in response body for meta tag containing tag name as "referrer" and one of the above Referrer Policy.]]></DESCRIPTION>
-                <IMPACT><![CDATA[The Referrer-Policy header controls how much referrer information is sent to a site when navigating to it. Absence of Referrer-Policy header can lead to leakage of sensitive information via the referrer header.
-]]></IMPACT>
-                <SOLUTION><![CDATA[Referrer Policy header improves security by ensuring websites don't leak sensitive information via the referrer header. It's recommended to add secure Referrer Policies as a part of a defense-in-depth approach.<P>
-
-References:<BR>
-- <A HREF="https://www.w3.org/TR/referrer-policy/" TARGET="_blank">https://www.w3.org/TR/referrer-policy/</A><BR>
-- <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy" TARGET="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy</A>
-]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150247</QID>
@@ -2619,13 +2495,9 @@ References:<BR>
                 <TITLE>Web Server and Technologies Detected</TITLE>
                 <GROUP>DIAG</GROUP>
                 <CWE>CWE-200</CWE>
-                <DESCRIPTION><![CDATA[Information disclosure is an application weakness in revealing sensitive data, such as technical details of the system or environment.<P>
-This check reports the various technologies used by the web application based on the information available in different components of the Request-Response.<P>
-]]></DESCRIPTION>
-                <IMPACT>An attacker may use sensitive data to exploit the target web application, its hosting network, or its users.</IMPACT>
-                <SOLUTION><![CDATA[Ensure that your web servers do not reveal any sensitive information about your technology stack and system details<P>
-<BR>
-Please review the issues reported below:<P>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150248</QID>
@@ -2635,15 +2507,9 @@ Please review the issues reported below:<P>]]></SOLUTION>
                 <GROUP>WEAK</GROUP>
                 <OWASP>A5</OWASP>
                 <CWE>CWE-284</CWE>
-                <DESCRIPTION>The Permissions-Policy response header is not present.</DESCRIPTION>
-                <IMPACT><![CDATA[Permissions-Policy allows web developers to selectively enable, disable, or modify the behavior of some of the browser features and APIs within their application.<P>
-A user agent has a set of supported features(Policy Controlled Features), which is the set of features which it allows to be controlled through policies.<P> 
-Not defining policy for unused and risky policy controlled features may leave application vulnerable.<P>]]></IMPACT>
-                <SOLUTION><![CDATA[It is recommended to define policy for policy controlled features to make application more secure.<P>
-
-References:<BR>
-<A HREF="https://www.w3.org/TR/permissions-policy-1/" TARGET="_blank">Permissions-Policy W3C Working Draft</A><BR>
-<A HREF="https://github.com/w3c/webappsec-permissions-policy/blob/main/features.md" TARGET="_blank">Policy Controlled Features</A><BR>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150249</QID>
@@ -2653,17 +2519,9 @@ References:<BR>
                 <GROUP>WEAK</GROUP>
                 <OWASP>A5</OWASP>
                 <CWE>CWE-525</CWE>
-                <DESCRIPTION><![CDATA[Cache-Control header present but directives may not configured to adequately safeguard sensitive information.<P>
-For Example:<BR>
-Cache-Control directive set to public.<P>
-max-age value is greater than 86400.<P>]]></DESCRIPTION>
-                <IMPACT><![CDATA[If directive is set to public, the resource can be stored by any cache.<P>
-If max-age value is greater than 86400 for sensitive information may lead to information leakage.<P>]]></IMPACT>
-                <SOLUTION><![CDATA[Please check that resources with sensitive information are not configured with Cache-Control public directive.<P>
-Also please make sure that max-age directive value set properly to not cache sensitive information for longer period than needed.<P>
-
-References:<BR>
-<A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control" TARGET="_blank">Mozilla Documentation Cache-Control</A><BR>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150277</QID>
@@ -2673,13 +2531,9 @@ References:<BR>
                 <GROUP>WEAK</GROUP>
                 <OWASP>A5</OWASP>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION>The cookies listed in the Results section are missing the SameSite attribute.</DESCRIPTION>
-                <IMPACT>The SameSite cookie attribute is an effective countermeasure against cross-site request forgery (CSRF) attacks. Note that a missing SameSite attribute does not mean the web application is automatically vulnerable to CSRF. The scanner will report QID 150071 if a CSRF vulnerability is detected.</IMPACT>
-                <SOLUTION><![CDATA[Consider adding the SameSite attribute to the cookie(s) listed.<P>
-
-More information:<BR>
-<A HREF="https://dzone.com/articles/using-the-same-site-cookie-attribute-to-prevent-cs" TARGET="_blank">DZone article</A><BR>
-<A HREF="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" TARGET="_blank">OWASP CSRF Prevention Cheat Sheet</A>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150319</QID>
@@ -2689,12 +2543,9 @@ More information:<BR>
                 <GROUP>INFO</GROUP>
                 <OWASP>A4</OWASP>
                 <CWE>CWE-6</CWE>
-                <DESCRIPTION><![CDATA[Cookies are used to track HTTP sessions. Both session and non-session cookies could be persistent cookies in those cases it is important to verify the complexity of the cookie values. <P>
-Detection: WAS scan evaluates cookie length, analyzes for common cookie parameters not limited to PHPSESSID, ASP.NET_SessionId, JSESSIONID, sessionID, etc. ]]></DESCRIPTION>
-                <IMPACT>With weak cookie values, sessions can be predictable. Such cookies can be used by attacker and impersonate as a legitimate user to steal information or carry out some malicious operations.</IMPACT>
-                <SOLUTION><![CDATA[Review cookies reported, all session cookies should have strong length, combination of alpha-number characters. <P>
-Use cryptographically secure pseudorandom number generator (CSPRNG) with a size of at least 128 bits and ensure that each sessionID is unique. <P>
-Verify non-session cookie values are strong, randomize as applicable.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150375</QID>
@@ -2705,9 +2556,9 @@ Verify non-session cookie values are strong, randomize as applicable.]]></SOLUTI
                 <OWASP>A2</OWASP>
                 <WASC>WASC-13</WASC>
                 <CWE>CWE-359</CWE>
-                <DESCRIPTION>Personally Identifiable Information(PII) is found on the form(s) on the Web Application.</DESCRIPTION>
-                <IMPACT>Improper handling of the PII can lead to loss of reputation for the organization and the individuals whose personal information is stored. Attackers can use this information for more focused attacks in the future.</IMPACT>
-                <SOLUTION>Please review all the PII fields below in the report and if required, PII should be obtained by lawful and fair means.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150450</QID>
@@ -2724,17 +2575,9 @@ Verify non-session cookie values are strong, randomize as applicable.]]></SOLUTI
                     <TEMPORAL>5.9</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION><![CDATA[Web application is using End of Life AngularJS. This is determined based on AngularJS version.
-<BR>
-Security updates for certain AngularJS are not available due to EOL. ]]></DESCRIPTION>
-                <IMPACT><![CDATA[After 31 December 2021 1.x AngularJS is no longer being supported. 
-<BR>
-<BR>The system is at high risk of being exposed to new security vulnerabilities. 
-
-]]></IMPACT>
-                <SOLUTION><![CDATA[Please work with developers to migrate to supported Angular versions. 
-<BR>
-For further details refer to vendor documentation at https://docs.angularjs.org/misc/version-support-status#long-term-support]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150476</QID>
@@ -2751,9 +2594,9 @@ For further details refer to vendor documentation at https://docs.angularjs.org/
                     <TEMPORAL>4.4</TEMPORAL>
                     <ATTACK_VECTOR>Adjacent Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>The cookies listed in the Results section were issued from the web application during the crawl without accepting any opt-in dialogs.</DESCRIPTION>
-                <IMPACT>Cookies may be set without user explicitly agreeing to accept them.</IMPACT>
-                <SOLUTION>Review the application to ensure that all cookies listed are supposed to be issued without user opt-in.  If the EU Cookie law is applicable for this web application, ensure these cookies require user opt-in or have been classified as exempt by your organization.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150528</QID>
@@ -2761,23 +2604,9 @@ For further details refer to vendor documentation at https://docs.angularjs.org/
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Server Returns HTTP 4XX Error Code During Scanning</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[During the WAS scan, links with HTTP 4xx response code were observed and these are listed in the Results section. The HTTP 4xx message indicates a client error. The list of supported 4xx response code are as below:
-
-<P>400 - Bad Request<BR>
-401 - Unauthorized<BR>
-403 - Forbidden<BR>
-404 - Not Found<BR>
-405 - Method Not Allowed<BR>
-407 - Proxy Authentication Required<BR>
-408 - Request Timeout<BR>
-413 - Payload Too Large<BR>
-414 - URI Too Long<BR>
-
-
-
-]]></DESCRIPTION>
-                <IMPACT>The presence of a HTTP 4xx error during the crawl phase indicates that some problem exists on the website that will be encountered during normal usage of the Web application. Note WAS depends on responses to detect many vulnerabilities if the link does not respond with an expected response then any vulnerabilities present on such links may not be detected.</IMPACT>
-                <SOLUTION>Review each link to determine why the client encountered an error while requesting the link. Additionally review and investigate the results of QID 150042 which lists 5xx errors, QID 150019 which lists unexpected response codes and QID 150097 which lists a potential blocked request. </SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150546</QID>
@@ -2785,11 +2614,9 @@ For further details refer to vendor documentation at https://docs.angularjs.org/
                 <SEVERITY>1</SEVERITY>
                 <TITLE>First Link Crawled Response Code Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[The Web server returned the following information from where the Web application scanning engine initiated. 
-Information reported includes First Link Crawled, response Code, response Header, and response Body (first 500 characters). 
-The first link crawled is the "Web Application URL (or Swagger file URL)" set in the Web Application profile.]]></DESCRIPTION>
-                <IMPACT>An erroneous response might be indicative of a problem in the Web server, or the scan configuration.</IMPACT>
-                <SOLUTION>Review the information to check if this is in line with the expected scan configuration. Refer to the output of QIDs 150009, 150019, 150021, 150042 and 150528 (if present) for additional details.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150568</QID>
@@ -2807,24 +2634,9 @@ The first link crawled is the "Web Application URL (or Swagger file URL)" set in
                     <TEMPORAL>8.0</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION><![CDATA[Blind SQL injection is a specialized type of SQL injection that enables an attacker to modify the syntax of a SQL query in order to retrieve, corrupt, or delete data. A successful exploit manipulates the query's logic. Queries created by concatenating strings with SQL syntax and user-supplied data are prone to this vulnerability. When any part of the string concatenation can be modified, an attacker has the ability to change the meaning of the query.
-<P>Typical detection techniques for SQL injection vulnerabilities use a payload that attempts to produce an SQL error from the web application. Detection based on blind SQL injection uses inference based on the differences among the application's responses to various payloads. Blind SQL does not rely on error messages, which is beneficial when testing web applications that trap errors.
-<P>The WAS scanning engine uses a well-known technique called True / False inference to determine if there is a blind SQL injection vulnerability. Basically, it uses two payloads: one with a True condition and another with a False condition. If there is a blind SQL injection vulnerability, the query with the True condition payload will cause the web application to return a different response than the False condition payload.
-<P>A good example of a True condition payload is ' AND 1=1 (since 1 always equals 1, the condition is true). An example of a False condition payload is ' AND 1=2 (since 1 does not equal 2, the condition is false).
-<P>Say there is a web application with an input that searches customer first names and displays the results inside a table. Assume that if someone searches for John there is one result only. When scanning for blind SQL injection, the scanning engine sends two payloads:<BR>
-- True condition payload: John' AND 1=1<BR>
-This condition is true, so one record is returned and the output is John, which is the same as if the payload was the name John by itself.<BR>
-- False condition payload: John' AND 1=2<BR>
-The condition is false, so no records are returned and the output is nothing or a message such as No Results Found.<BR>
-<P>Seeing the difference in results, the scanning engine draws the conclusion that there is a blind SQL injection vulnerability.<BR>
-<P>For vulnerabilities that would be flagged based on time based approach refer to 150012<BR>]]></DESCRIPTION>
-                <IMPACT>The scope of a SQL injection exploit varies greatly. If any SQL statement can be injected into the query, then the attacker has the equivalent access of a database administrator. This access could lead to theft of data, malicious corruption of data, or deletion of data.</IMPACT>
-                <SOLUTION><![CDATA[SQL injection vulnerabilities can be addressed in three areas: input validation, query creation, and database security.
-<P>All input received from the client side should be validated for correct content. If a value's type or content range is known beforehand, then stricter filters should be applied. For example, an email address should be in a specific format and only contain characters that make it a valid address; or numeric fields like a USA zip code should be limited to five digit values.
-<P>Prepared statements (also referred to as parameterized queries) provide strong protection from SQL injection. Prepared statements are precompiled SQL queries whose parameters can be modified when the query is executed. Prepared statements enforce the logic of the query and will fail if the query cannot be compiled correctly. Programming languages that support prepared statements provide specific functions for creating queries. These functions are more secure than string concatenation for assigning user-supplied data to a query.
-<P>Stored procedures are precompiled queries that reside in the database. Like prepared statements, they also enforce separation of query data and logic. SQL statements that call stored procedures should not be created via string concatenation, otherwise their security benefits are negated.
-<P>SQL injection exploits can be mitigated by the use of Access Control Lists or role-based access within the database. For example, a read-only account would prevent an attacker from modifying data, but would not prevent the user from viewing unauthorized data. Table and row-based access controls potentially minimize the scope of a compromise, but they do not prevent exploits.
-<P>For more information, see the <A HREF="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" TARGET="_blank">OWASP SQL Injection Prevention Cheat Sheet</A>.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150621</QID>
@@ -2832,11 +2644,9 @@ The condition is false, so no records are returned and the output is nothing or 
                 <SEVERITY>1</SEVERITY>
                 <TITLE>List of JavaScript Links</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>This QID reports all the JavaScript links that are in-scope of this scan.</DESCRIPTION>
-                <IMPACT>JavaScript links may pose security risks such as XSS, CSRF.</IMPACT>
-                <SOLUTION><![CDATA[Verify JavaScript links are intentional and required for your web application. <BR>
-Review any third party scripts that are hosted on your local server instead of using CDN.<BR>
-Update all the JavaScript libraries with latest version as applicable.]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150845</QID>
@@ -2844,10 +2654,9 @@ Update all the JavaScript libraries with latest version as applicable.]]></SOLUT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Business logic abuse potential due to presence of external domains detected</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[External domains detected in the application. Using external domains in an application introduces risk by potentially exposing the application to external threats and dependencies, which can be exploited for malicious purposes such as data exfiltration, phishing, or compromise of application integrity. These vulnerabilities arise from inadequate validation, reliance on unsecured external services, and the application's failure to enforce strict security controls over external interactions.
-]]></DESCRIPTION>
-                <IMPACT>N/A</IMPACT>
-                <SOLUTION>Audit external domains accessed by your application. If possible launch scans against those.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>150865</QID>
@@ -2855,9 +2664,9 @@ Update all the JavaScript libraries with latest version as applicable.]]></SOLUT
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Profanity Detected in Website Content</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION><![CDATA[Use of profanity or abusive language was discovered during the scan.<P>]]></DESCRIPTION>
-                <IMPACT><![CDATA[The presence of such language may violate acceptable use policies, community guidelines, or regulatory requirements.<P>]]></IMPACT>
-                <SOLUTION><![CDATA[Customers are advised to review and address the content to ensure compliance and maintain the integrity of the platform.<P>]]></SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
                 <QID>151000</QID>
@@ -2874,11 +2683,9 @@ Update all the JavaScript libraries with latest version as applicable.]]></SOLUT
                     <TEMPORAL>4.8</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION><![CDATA[AngularJS is a discontinued free and open-source JavaScript-based web framework for developing single-page applications.<P>
-
-The web application is using a JavaScript library that is known to contain at least one vulnerability.<BR>]]></DESCRIPTION>
-                <IMPACT>Attackers could potentially exploit the vulnerability in the JavaScript library. The impact of a successful exploit depends on the nature of the vulnerability and how the web application makes use of the library.</IMPACT>
-                <SOLUTION>Please refer to the information provided in the response section.  Also check the vendor's security advisories related to the vulnerable version of the library.</SOLUTION>
+                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <IMPACT>Placeholder IMPACT</IMPACT>
+                <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
         </QID_LIST>
         <GROUP_LIST>

@@ -2616,18 +2616,7 @@
 <tag name="HOST_START">Tue Jun 25 10:32:42 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>This script displays, for each tested host, information about the scan itself :
-
- - The version of the plugin set
- - The type of plugin feed (HomeFeed or ProfessionalFeed)
- - The version of the Nessus Engine
- - The port scanner(s) used
- - The port range scanned
- - Whether credentialed or third-party patch management    checks are possible
- - The date of the scan
- - The duration of the scan
- - The number of hosts scanned in parallel
- - The number of checks done in parallel</description>
+<description>Placeholder description</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -2635,8 +2624,8 @@
 <plugin_type>summary</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.59 $</script_version>
-<solution>n/a</solution>
-<synopsis>Information about the Nessus scan.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Information about this scan : 
 
 Nessus version : 5.2.1
@@ -2669,7 +2658,7 @@ Scan duration : 416 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="54615" pluginName="Device Type" pluginFamily="General">
-<description>Based on the remote operating system, it is possible to determine what the remote system type is (eg: a printer, router, general-purpose computer, etc).</description>
+<description>Placeholder description</description>
 <fname>device_type.nasl</fname>
 <plugin_modification_date>2011/05/23</plugin_modification_date>
 <plugin_name>Device Type</plugin_name>
@@ -2677,16 +2666,14 @@ Scan duration : 416 sec
 <plugin_type>combined</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.1 $</script_version>
-<solution>n/a</solution>
-<synopsis>It is possible to guess the remote device type.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Remote device type : firewall
 Confidence level : 70
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>By using information obtained from a Nessus scan, this plugin reports CPE (Common Platform Enumeration) matches for various hardware and software products found on a host. 
-
-Note that if an official CPE is not available for the product, this plugin computes the best possible CPE based on the information available from the scan.</description>
+<description>Placeholder description</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -2695,8 +2682,8 @@ Note that if an official CPE is not available for the product, this plugin compu
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.19 $</script_version>
 <see_also>http://cpe.mitre.org/</see_also>
-<solution>n/a</solution>
-<synopsis>It is possible to enumerate CPE names that matched on the remote system.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The remote operating system matched the following CPE : 
 
@@ -2704,7 +2691,7 @@ The remote operating system matched the following CPE :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="11936" pluginName="OS Identification" pluginFamily="General">
-<description>Using a combination of remote probes (TCP/IP, SMB, HTTP, NTP, SNMP, etc...), it is possible to guess the name of the remote operating system in use. It is also sometimes possible to guess the version of the operating system.</description>
+<description>Placeholder description</description>
 <fname>os_fingerprint.nasl</fname>
 <plugin_modification_date>2013/04/01</plugin_modification_date>
 <plugin_name>OS Identification</plugin_name>
@@ -2712,8 +2699,8 @@ The remote operating system matched the following CPE :
 <plugin_type>combined</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 2.34 $</script_version>
-<solution>n/a</solution>
-<synopsis>It is possible to guess the remote operating system.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 Remote operating system : CISCO PIX 7.0
 Confidence Level : 70
@@ -2723,7 +2710,7 @@ Method : SinFP
 The remote host is running CISCO PIX 7.0</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
-<description>Nessus was able to resolve the FQDN of the remote host.</description>
+<description>Placeholder description</description>
 <fname>fqdn.nasl</fname>
 <plugin_modification_date>2012/09/28</plugin_modification_date>
 <plugin_name>Host Fully Qualified Domain Name (FQDN) Resolution</plugin_name>
@@ -2731,25 +2718,22 @@ The remote host is running CISCO PIX 7.0</plugin_output>
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.12 $</script_version>
-<solution>n/a</solution>
-<synopsis>It was possible to resolve the name of the remote host.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 12.233.108.201 resolves as preprod.boardvantage.net.
 </plugin_output>
 </ReportItem>
 <ReportItem port="443" svc_name="https?" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>This plugin is a SYN &apos;half-open&apos; port scanner.
-It shall be reasonably quick even against a firewalled target.
-
-Note that SYN scanners are less intrusive than TCP (full connect) scanners against broken services, but they might kill lame misconfigured firewalls. They might also leave unclosed connections on the remote target, if the network is loaded.</description>
+<description>Placeholder description</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.14 $</script_version>
-<solution>Protect your target with an IP filter.</solution>
-<synopsis>It is possible to determine which TCP ports are open.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 443/tcp was found to be open</plugin_output>
 </ReportItem>
 </ReportHost>

@@ -39,9 +39,9 @@
         <TITLE><![CDATA[DNS Host Name]]></TITLE>
         <LAST_UPDATE><![CDATA[2018-01-04T17:39:37Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The fully qualified domain name of this host, if it was obtained from a DNS server, is displayed in the RESULT section.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -54,7 +54,7 @@
         <TITLE><![CDATA[Traceroute]]></TITLE>
         <LAST_UPDATE><![CDATA[2003-05-09T18:28:51Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Traceroute describes the path in realtime from the scanner to the remote host being contacted. It reports the IP addresses of all the routers in between.]]></DIAGNOSIS>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -77,10 +77,9 @@
         <TITLE><![CDATA[Target Network Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-08-15T21:12:37Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The information shown in the Result section was returned by the network infrastructure responsible for routing traffic from our cloud platform to the target network (where the scanner appliance is located).<P>
-This information was returned from: 1) the WHOIS service, or 2) the infrastructure provided by the closest gateway server to our cloud platform. If your ISP is routing traffic, your ISP's gateway server returned this information.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[This information can be used by malicious users to gather more information about the network infrastructure that may help in launching attacks against it.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -93,11 +92,9 @@ Amazon Data Services Ireland Limited AMAZON-DUB]]></RESULT>
         <TITLE><![CDATA[Internet Service Provider]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-09-27T19:31:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The information shown in the Result section was returned by the network infrastructure responsible for routing traffic from our cloud platform to the target network (where the scanner appliance is located). 
-
-<P>This information was returned from: 1) the WHOIS service, or 2) the infrastructure provided by the closest gateway server to our cloud platform. If your ISP is routing traffic, your ISP's gateway server returned this information.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[This information can be used by malicious users to gather more information about the network infrastructure that may aid in launching further attacks against it.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -110,9 +107,9 @@ African Network Information Center]]></RESULT>
         <TITLE><![CDATA[Host Names Found]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-08-27T03:28:53Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The following host names were discovered for this computer using various methods such as DNS look up, NetBIOS query, and SQL server name query.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -125,12 +122,9 @@ ec2-34-249-203-140.eu-west-1.compute.amazonaws.com	FQDN]]></RESULT>
         <TITLE><![CDATA[Host Scan Time - Scanner]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-09-15T18:02:52Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The Host Scan Time is the period of time it takes the scanning engine to perform the vulnerability assessment of a single target host. The Host Scan Time for this host is reported in the Result section below. 
-<P>
-The Host Scan Time does not have a direct correlation to the Duration time as displayed in the Report Summary section of a scan results report. The Duration is the period of time it takes the service to perform a scan task. The Duration includes the time it takes the service to scan all hosts, which may involve parallel scanning. It also includes the time it takes for a scanner appliance to pick up the scan task and transfer the results back to the service's Secure Operating Center. Further, when a scan task is distributed across multiple scanners, the Duration includes the time it takes to perform parallel host scanning on all scanners.
-<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -145,9 +139,9 @@ End time: Mon, Nov 18 2024, 23:20:38 GMT]]></RESULT>
         <TITLE><![CDATA[Scan Activity per Port]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-06-24T12:42:21Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Scan activity per port is an estimate of the amount of internal process time the scanner engine spent scanning a particular TCP or UDP port. This information can be useful to determine the reason for long scan times. The individual time values represent internal process time, not elapsed time, and can be longer than the total scan time because of internal parallelism. High values are often caused by slowly responding services or services on which requests time out.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -162,17 +156,7 @@ TCP	443	 4:24:06]]></RESULT>
         <TITLE><![CDATA[ICMP Replies Received]]></TITLE>
         <LAST_UPDATE><![CDATA[2003-01-16T20:14:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[ICMP (Internet Control and Error Message Protocol) is a protocol encapsulated in IP packets. ICMP's principal purpose is to provide a protocol layer that informs gateways of the inter-connectivity and accessibility of other gateways or hosts. 
-<P>
-We have sent the following types of packets to trigger the host to send us ICMP replies: 
-<P>
-Echo Request (to trigger Echo Reply)<br>
-Timestamp Request (to trigger Timestamp Reply)<br>
-Address Mask Request (to trigger Address Mask Reply)<br>
-UDP Packet (to trigger Port Unreachable Reply)<br>
-IP Packet with Protocol >= 250 (to trigger Protocol Unreachable Reply)
-<P>
-Listed in the "Result" section are the ICMP replies that we have received.]]></DIAGNOSIS>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -184,11 +168,9 @@ Time Exceeded (type=11 code=0)	(Various)	Time Exceeded]]></RESULT>
         <TITLE><![CDATA[IP ID Values Randomness]]></TITLE>
         <LAST_UPDATE><![CDATA[2006-07-27T21:45:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The values for the identification (ID) field in IP headers in IP packets from the host are analyzed to determine how random they are. The changes between subsequent ID values for either the network byte ordering or the host byte ordering, whichever is smaller, are displayed in the RESULT section along with the duration taken to send the probes. When incremental values are used, as is the case for TCP/IP implementation in many operating systems, these changes reflect the network load of the host at the time this test was conducted.
-<P>
-Please note that for reliability reasons only the network traffic from open TCP ports is analyzed.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -200,11 +182,9 @@ Duration: 33 milli seconds]]></RESULT>
         <TITLE><![CDATA[Host Uptime Based on TCP TimeStamp Option]]></TITLE>
         <LAST_UPDATE><![CDATA[2007-05-29T18:56:36Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The TCP/IP stack on the host supports the TCP TimeStamp (kind 8) option. Typically the timestamp used is the host's uptime (since last reboot) in various units (e.g., one hundredth of second, one tenth of a second, etc.). Based on this, we can obtain the host's uptime. The result is given in the Result section below.
-<P>
-Some operating systems (e.g., MacOS, OpenBSD) use a non-zero, probably random, initial value for the timestamp. For these operating systems, the uptime obtained does not reflect the actual uptime of the host; the former is always larger than the latter.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -216,9 +196,9 @@ The TCP timestamps from the host are in units of 1 milliseconds.]]></RESULT>
         <TITLE><![CDATA[Degree of Randomness of TCP Initial Sequence Numbers]]></TITLE>
         <LAST_UPDATE><![CDATA[2004-11-19T21:53:59Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[TCP Initial Sequence Numbers (ISNs) obtained in the SYNACK replies from the host are analyzed to determine how random they are. The average change between subsequent ISNs and the standard deviation from the average are displayed in the RESULT section. Also included is the degree of difficulty for exploitation of the TCP ISN generation scheme used by the host.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -231,13 +211,9 @@ The TCP timestamps from the host are in units of 1 milliseconds.]]></RESULT>
         <TITLE><![CDATA[DEFLATE Data Compression Algorithm Used for HTTPS]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-08-10T00:02:05Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[HTTP data is compressed before it is sent from the server. DEFLATE data compression algorithm uses the LZ77 algorithm which takes advantage of repeated strings to more efficiently compress output.
-<P>
-DEFLATE data compression algorithm is prone to be unsafe as described in the BREACH attack. If an attacker can inject a string into a HTTPS response intended to match another unknown string (the target secret), they can iteratively guess the secret value by monitoring the compressed size of the responses for different guesses. Note: The attacker needs the capability of reading responses received by the user's browser and the capability of cause the victim to send requests from their browser to perform BREACH attack.
-<P>
-This QID detects that the remote HTTP server is using a gzip or DEFLATE (zlib) compression format which is using DEFLATE data compression algorithm.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -268,9 +244,9 @@ _1F_8B_08_00_00_00_00_00_00_FF_F3_CC+K_CC_C9LQ_C8_C8/._01_00c_84_A_0C]]></RESULT
         <TITLE><![CDATA[Default Web Page]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-03-16T03:30:26Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The Result section displays the default Web page for the Web server.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -300,9 +276,9 @@ Location: https://ginandjuice.shop:443/
         <TITLE><![CDATA[Default Web Page ( Follow HTTP Redirection)]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-11-05T13:13:22Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The Result section displays the default Web page for the Web server following HTTP redirections.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -334,15 +310,9 @@ Location: https://ginandjuice.shop:443/
         <TITLE><![CDATA[Links Rejected By Crawl Scope or Exclusion List]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-02-07T16:48:28Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[One or more links were not crawled because of an explicit rule to exclude them. This also occurs if a link is malformed.
-<P>
-Exclude list and Include list entries can cause links to be rejected. If a scan is limited to a specific starting directory, then links outside that directory will neither be crawled or tested.
-<P>
-Links that contain a host name or IP address different from the target application are considered external links and not crawled by default; those types of links are not listed here. This often happens when the scope of a scan is limited to the directory of the starting URL. The scope can be changed in the Web Application Record.
-<P>
-During the test phase, some path-based tests may be rejected if the scan is limited to the directory of the starting URL and the test would fall outside that directory. In these cases, the number of rejected links may be too high to list in the Results section.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Links listed here were neither crawled or tested by the Web application scanning engine.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[A link might have been intentionally matched by a exclude or include list entry. Verify that no links in this list were unintentionally rejected.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -362,9 +332,9 @@ Links rejected during the test phase not reported due to volume of links.]]></RE
         <TITLE><![CDATA[Scan Diagnostics]]></TITLE>
         <LAST_UPDATE><![CDATA[2009-01-16T18:02:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This check provides various details of the scan's performance and behavior. In some cases, this check can be used to identify problems that the scanner encountered when crawling the target Web application.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[The scan diagnostics data provides technical details about the crawler's performance and behavior. This information does not necessarily imply problems with the Web application.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[No action is required.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -450,9 +420,9 @@ HTML form authentication unavailable, no WEBAPP entry found]]></RESULT>
         <TITLE><![CDATA[External Links Discovered]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:30:56Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[External links discovered during the scan are listed in the Results section. These links were out of scope for the scan and were not crawled.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -466,9 +436,9 @@ https://portswigger.net/web-security]]></RESULT>
         <TITLE><![CDATA[Business logic abuse potential due to presence of external domains detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-21T20:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[External domains detected in the application. Using external domains in an application introduces risk by potentially exposing the application to external threats and dependencies, which can be exploited for malicious purposes such as data exfiltration, phishing, or compromise of application integrity. These vulnerabilities arise from inadequate validation, reliance on unsecured external services, and the application's failure to enforce strict security controls over external interactions.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Audit external domains accessed by your application. If possible launch scans against those.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -480,14 +450,9 @@ portswigger.net]]></RESULT>
         <TITLE><![CDATA[Links Crawled]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-27T21:11:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The list of unique links crawled and HTML forms submitted by the scanner appear in the Results section. This list may contain fewer links than the maximum threshold defined. 
-<P>NOTE: This list also includes:<BR>
-- All the unique links that are reported in QID 150140 (Redundant links/URL paths crawled and not crawled)<BR>
-- All the forms reported in QID 150152 (Forms Crawled)<BR> 
-- All the forms in QID 150115 (Authentication Form Found)<BR>
-- Certain requests from QID 150172 (Requests Crawled)]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -524,11 +489,9 @@ http://ginandjuice.shop/]]></RESULT>
         <TITLE><![CDATA[Cookies Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:46:27Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The cookies listed in the Results section were set by the web application during the crawl phase.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Cookies may potentially contain sensitive information about the user.<P>
-
-Note: Long scan duration can occur if a web application sets a large number of cookies (e.g., 25 cookies or more) and QIDs 150002, 150046, 150047, and 150048 are enabled.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Review cookie values to ensure they do not include sensitive information. If scan duration is excessive due to a large number of cookies, consider excluding QIDs 150002, 150046, 150047, and 150048.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -543,9 +506,9 @@ session=Rdq9irSHcyjDY3TdRGYmC1KVgqrtpv6C; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[Profanity Detected in Website Content]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-05-27T12:39:06Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Use of profanity or abusive language was discovered during the scan.<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[The presence of such language may violate acceptable use policies, community guidelines, or regulatory requirements.<P>]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Customers are advised to review and address the content to ensure compliance and maintain the integrity of the platform.<P>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -565,9 +528,9 @@ Comment: Profanity Detected in Website Content at PORT: 443]]></RESULT>
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID lists supported HTTP protocol (HTTP 1.x or HTTP 2) from remote web server.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -578,11 +541,9 @@ Comment: Profanity Detected in Website Content at PORT: 443]]></RESULT>
         <TITLE><![CDATA[HTTP Response Method and Header Information Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-20T12:24:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID prints the information, in the form of a text record, that a web server sends back to a client's browser in response to receiving a single HTTP GET request. <P>
-QID Detection Logic:<BR>
-This QID returns the HTTP response method and header information returned by a web server.<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A<P>]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A<P>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -613,23 +574,9 @@ Location: https://ginandjuice.shop:443/]]></RESULT>
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS><![CDATA[No Referrer Policy is specified for the link. It checks for one of the following Referrer Policy in the response headers:<P>
-1) no-referrer<BR>
-2) no-referrer-when-downgrade<BR>
-3) same-origin<BR>
-4) origin<BR>
-5) origin-when-cross-origin<BR>
-6) strict-origin<BR>
-7) strict-origin-when-cross-origin<BR><P>
-
-QID Detection Logic(Unauthenticated):<BR>
-If the Referrer Policy header is not found , checks in response body for meta tag containing tag name as &quot;referrer&quot; and one of the above Referrer Policy.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[The Referrer-Policy header controls how much referrer information is sent to a site when navigating to it. Absence of Referrer-Policy header can lead to leakage of sensitive information via the referrer header.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Referrer Policy header improves security by ensuring websites don't leak sensitive information via the referrer header. It's recommended to add secure Referrer Policies as a part of a defense-in-depth approach.<P>
-
-References:<BR>
-- <A HREF="https://www.w3.org/TR/referrer-policy/" TARGET="_blank">https://www.w3.org/TR/referrer-policy/</A><BR>
-- <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy" TARGET="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy</A>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -645,11 +592,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[Web Server Supports HTTP Request Pipelining]]></TITLE>
         <LAST_UPDATE><![CDATA[2005-02-23T00:25:38Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Version 1.1 of the HTTP protocol supports URL-Request Pipelining. This means that instead of using the &quot;Keep-Alive&quot; method to keep the TCP connection alive over multiple requests, the protocol allows multiple HTTP URL requests to be made in the same TCP packet. Any Web server which is HTTP 1.1 compliant should then process all the URLs requested in the single TCP packet and respond as usual.
-<P>
-The target Web server was found to support this functionality of the HTTP 1.1 protocol.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Support for URL-Request Pipelining has interesting consequences. For example, as explained in <A HREF="http://www.defcon.org/images/defcon-11/dc-11-presentations/dc-11-Roelker/dc-11-roelker-paper.pdf" TARGET="_blank">this paper by Daniel Roelker</A>, it can be used for evading detection by Intrusion Detection Systems. Also, it can be used in HTTP Response-Spliting style attacks.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -697,15 +642,9 @@ Location: https://34.249.203.140:443/Q_Evasive/
         <TITLE><![CDATA[Links Rejected By Crawl Scope or Exclusion List]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-02-07T16:48:28Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[One or more links were not crawled because of an explicit rule to exclude them. This also occurs if a link is malformed.
-<P>
-Exclude list and Include list entries can cause links to be rejected. If a scan is limited to a specific starting directory, then links outside that directory will neither be crawled or tested.
-<P>
-Links that contain a host name or IP address different from the target application are considered external links and not crawled by default; those types of links are not listed here. This often happens when the scope of a scan is limited to the directory of the starting URL. The scope can be changed in the Web Application Record.
-<P>
-During the test phase, some path-based tests may be rejected if the scan is limited to the directory of the starting URL and the test would fall outside that directory. In these cases, the number of rejected links may be too high to list in the Results section.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Links listed here were neither crawled or tested by the Web application scanning engine.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[A link might have been intentionally matched by a exclude or include list entry. Verify that no links in this list were unintentionally rejected.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -725,9 +664,9 @@ Links rejected during the test phase not reported due to volume of links.]]></RE
         <TITLE><![CDATA[Scan Diagnostics]]></TITLE>
         <LAST_UPDATE><![CDATA[2009-01-16T18:02:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This check provides various details of the scan's performance and behavior. In some cases, this check can be used to identify problems that the scanner encountered when crawling the target Web application.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[The scan diagnostics data provides technical details about the crawler's performance and behavior. This information does not necessarily imply problems with the Web application.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[No action is required.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -813,9 +752,9 @@ HTML form authentication unavailable, no WEBAPP entry found]]></RESULT>
         <TITLE><![CDATA[External Links Discovered]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:30:56Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[External links discovered during the scan are listed in the Results section. These links were out of scope for the scan and were not crawled.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -829,9 +768,9 @@ https://portswigger.net/web-security]]></RESULT>
         <TITLE><![CDATA[Business logic abuse potential due to presence of external domains detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-21T20:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[External domains detected in the application. Using external domains in an application introduces risk by potentially exposing the application to external threats and dependencies, which can be exploited for malicious purposes such as data exfiltration, phishing, or compromise of application integrity. These vulnerabilities arise from inadequate validation, reliance on unsecured external services, and the application's failure to enforce strict security controls over external interactions.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Audit external domains accessed by your application. If possible launch scans against those.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -843,14 +782,9 @@ portswigger.net]]></RESULT>
         <TITLE><![CDATA[Links Crawled]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-27T21:11:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The list of unique links crawled and HTML forms submitted by the scanner appear in the Results section. This list may contain fewer links than the maximum threshold defined. 
-<P>NOTE: This list also includes:<BR>
-- All the unique links that are reported in QID 150140 (Redundant links/URL paths crawled and not crawled)<BR>
-- All the forms reported in QID 150152 (Forms Crawled)<BR> 
-- All the forms in QID 150115 (Authentication Form Found)<BR>
-- Certain requests from QID 150172 (Requests Crawled)]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -885,11 +819,9 @@ https://ginandjuice.shop/my-account]]></RESULT>
         <TITLE><![CDATA[Cookies Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:46:27Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The cookies listed in the Results section were set by the web application during the crawl phase.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Cookies may potentially contain sensitive information about the user.<P>
-
-Note: Long scan duration can occur if a web application sets a large number of cookies (e.g., 25 cookies or more) and QIDs 150002, 150046, 150047, and 150048 are enabled.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Review cookie values to ensure they do not include sensitive information. If scan duration is excessive due to a large number of cookies, consider excluding QIDs 150002, 150046, 150047, and 150048.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -906,7 +838,7 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[List of Web Directories]]></TITLE>
         <LAST_UPDATE><![CDATA[2004-09-10T23:40:57Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Based largely on the HTTP reply code, the following directories are most likely present on the host.]]></DIAGNOSIS>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -940,9 +872,9 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID lists supported HTTP protocol (HTTP 1.x or HTTP 2) from remote web server.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -959,11 +891,9 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS><![CDATA[The HTTP Content-Security-Policy response header allows web site administrators to control resources the user agent is allowed to load for a given page. This helps guard against cross-site scripting attacks (XSS).<P>
-QID Detection Logic:<BR>
-This QID detects the absence of the Content-Security-Policy HTTP header by transmitting a GET request.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -977,11 +907,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[HTTP Public-Key-Pins Security Header Not Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-07-12T15:16:39Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[HTTP Public Key Pinning (HPKP) is a security feature that tells a web client to associate a specific cryptographic public key with a certain web server to decrease the risk of MITM attacks with forged certificates.<P>
-QID Detection Logic:<BR>
-This QID detects the absence of the Public-Key-Pins HTTP header by transmitting a GET request.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A<P>]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -995,11 +923,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[HTTP Response Method and Header Information Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-20T12:24:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID prints the information, in the form of a text record, that a web server sends back to a client's browser in response to receiving a single HTTP GET request. <P>
-QID Detection Logic:<BR>
-This QID returns the HTTP response method and header information returned by a web server.<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A<P>]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A<P>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1033,23 +959,9 @@ X-Frame-Options: SAMEORIGIN]]></RESULT>
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS><![CDATA[No Referrer Policy is specified for the link. It checks for one of the following Referrer Policy in the response headers:<P>
-1) no-referrer<BR>
-2) no-referrer-when-downgrade<BR>
-3) same-origin<BR>
-4) origin<BR>
-5) origin-when-cross-origin<BR>
-6) strict-origin<BR>
-7) strict-origin-when-cross-origin<BR><P>
-
-QID Detection Logic(Unauthenticated):<BR>
-If the Referrer Policy header is not found , checks in response body for meta tag containing tag name as &quot;referrer&quot; and one of the above Referrer Policy.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[The Referrer-Policy header controls how much referrer information is sent to a site when navigating to it. Absence of Referrer-Policy header can lead to leakage of sensitive information via the referrer header.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Referrer Policy header improves security by ensuring websites don't leak sensitive information via the referrer header. It's recommended to add secure Referrer Policies as a part of a defense-in-depth approach.<P>
-
-References:<BR>
-- <A HREF="https://www.w3.org/TR/referrer-policy/" TARGET="_blank">https://www.w3.org/TR/referrer-policy/</A><BR>
-- <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy" TARGET="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy</A>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1065,11 +977,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[SSL Session Caching Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-03-19T22:48:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[SSL session is a collection of security parameters that are negotiated by the SSL client and server for each SSL connection. SSL session caching is targeted to reduce the overhead of negotiations in recurring SSL connections. SSL sessions can be reused to resume an earlier connection or to establish multiple simultaneous connections. The client suggests an SSL session to be reused by identifying the session with a Session-ID during SSL handshake. If the server finds it appropriate to reuse the session,  then they both proceed to secure communication with already known security parameters.
-<P>
-This test determines if SSL session caching is enabled on the host.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[SSL session caching is part of the SSL and TLS protocols and is not a security threat. The result of this test is for informational purposes only.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1080,9 +990,9 @@ This test determines if SSL session caching is enabled on the host.]]></DIAGNOSI
         <TITLE><![CDATA[SSL Certificate will expire within next six months]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-11-14T18:55:13Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Certificates are used for authentication purposes in different protocols such as SSL/TLS. Each certificate has a validity period outside of which it is supposed to be considered invalid. This QID is reported to inform that a certificate will expire within next six months. The advance notice can be helpful since obtaining a certificate can take some time.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Expired certificates can cause connection disruptions or compromise the integrity and privacy of the connections being protected by the certificates.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Contact the certificate authority that signed your certificate to arrange for a renewal.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1093,10 +1003,9 @@ This test determines if SSL session caching is enabled on the host.]]></DIAGNOSI
         <TITLE><![CDATA[Secure Sockets Layer (SSL) Certificate Transparency Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-06-08T21:07:04Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[<P>SSL Certificate Transparency is an industry effort to improve visibility into the process of how certificate authorities issue certificates. It is designed to allow the owners of domain names to find all certificates that have been issued for their domains, and which certificate authorities have issued them. This is done by requiring certificate authorities to publish all issued certificates in public logs. TLS servers can then provide cryptographic evidence to TLS clients that the server certificate has been registered in public logs, thus providing some degree of confidence that the certificate is legitimate. Such cryptographic evidence is referred to as an &quot;SCT Log Proof&quot;.
-<P>The information below lists all validated SCT Log Proofs for server certificates along with information about the public log, where available.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1111,9 +1020,9 @@ Certificate	no	(unknown)	(unknown)	e6d2316340778cc1104106d771b9cec1d240f6968486f
         <TITLE><![CDATA[TLS Secure Renegotiation Extension Support Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2016-03-21T16:40:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[Secure Socket Layer (SSL) and Transport Layer Security (TLS) renegotiation are vulnerable to an attack in which the attacker forms a TLS connection with the target server, injects content of his choice, and then splices in a new TLS connection from a client. The server treats the client's initial TLS handshake as a renegotiation and thus believes that the initial data transmitted by the attacker is from the same entity as the subsequent client data. TLS protocol was extended to cryptographically tierenegotiations to the TLS connections they are being performed over. This is referred to as TLS secure renegotiation extension. This detection determines whether the TLS secure renegotiation extension is supported by the server or not.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1124,9 +1033,9 @@ Certificate	no	(unknown)	(unknown)	e6d2316340778cc1104106d771b9cec1d240f6968486f
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Invalid Protocol Version Tolerance]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-07-12T23:14:58Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[SSL/TLS protocols have different version that can be supported by both the client and the server. This test attempts to send invalid protocol versions to the target in order to find out what is the target's behavior. The results section contains a table that indicates what was the target's response to each of our tests.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1142,11 +1051,9 @@ my version	target version
         <TITLE><![CDATA[SSL Server Information Retrieval]]></TITLE>
         <LAST_UPDATE><![CDATA[2016-05-24T21:02:48Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[<P>The following is a list of supported SSL ciphers.<P>
-Note: If a cipher is included in this list it means that it was possible to establish a SSL connection using that cipher. There are some web servers setups that allow connections to be established using a LOW grade cipher, only to provide a web page stating that the URL is accessible only through a non-LOW grade cipher. In this case even though LOW grade cipher will be listed here QID 38140 will not be reported.
-<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1172,9 +1079,9 @@ TLSv1.3 PROTOCOL IS DISABLED]]></RESULT>
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Key Exchange Methods]]></TITLE>
         <LAST_UPDATE><![CDATA[2023-02-01T23:14:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The following is a list of SSL/TLS key exchange methods supported by the server, along with their respective key sizes, strengths and ciphers.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1202,15 +1109,9 @@ ECDHE-RSA-AES128-SHA256	ECDHE	secp521r1	521	yes	260	low]]></RESULT>
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Protocol Properties]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-06-09T04:32:38Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The following is a list of detected SSL/TLS protocol properties.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Items include:<P><UL>
-<LI>Extended Master Secret: indicates whether the extended_master_secret extension is supported or required by the server. This extension enhances security and is recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Encrypt Then MAC: indicates whether the encrypt_then_mac extension is supported or required by the server. This extension enhances the security of non-AEAD ciphers and is recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Heartbeat: indicates whether the heartbeat extension is supported. It is not recommended to enable this, except for DTLS. Applicable to TLSv1, TLSv1.1, TLSv1.2, TLSv1.3, DTLSv1, DTLSv1.2</LI>
-<LI>Truncated HMAC: indicates whether the truncated_hmac extension is supported. This can degrade security and is not recommended. Applicable to TLSv1, TLSv1.1, TLSv1.2, DTLSv1, DTLSv1.2</LI>
-<LI>Cipher priority: indicates whether client, server or both determine the priority of ciphers. Having the server determine the priority is recommended. Applicable to SSLv3, TLSv1, TLSv1.1, TLSv1.2, TLSv1.3, DTLSv1, DTLSv1.2</LI>
-</UL>]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1231,9 +1132,9 @@ SCT extension	no]]></RESULT>
         <TITLE><![CDATA[SSL Certificate - Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-03-07T22:23:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[SSL certificate information is provided in the Results section.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1555,9 +1456,9 @@ countryName	US
         <TITLE><![CDATA[Default Web Page]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-03-16T03:30:26Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The Result section displays the default Web page for the Web server.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1745,9 +1646,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Default Web Page ( Follow HTTP Redirection)]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-11-05T13:13:22Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The Result section displays the default Web page for the Web server following HTTP redirections.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1937,9 +1838,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID lists supported HTTP protocol (HTTP 1.x or HTTP 2) from remote web server.]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1954,11 +1855,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Open TCP Services List]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-07-11T12:26:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[The port scanner enables unauthorized users with the appropriate tools to draw a map of all services on this host that can be accessed from the Internet.  The test was carried out with a &quot;stealth&quot; port scanner so that the server does not log real connections.
-<P>
-The Results section displays the port number (Port), the default service listening on the port (IANA Assigned Ports/Services), the description of the service (Description) and the service that the scanner detected using service discovery (Service Detected).]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Unauthorized users can exploit this information to test vulnerabilities in each of the open services.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[Shut down any unknown or unused service on the list.  If you have difficulty figuring out which service is provided by which process or program, contact your provider's support team.  For more information about commercial and open-source Intrusion Detection Systems available for detecting port scanners of this kind, visit the <A HREF="http://www.cert.org" TARGET="_blank">CERT Web site</A>.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1973,9 +1872,9 @@ The Results section displays the port number (Port), the default service listeni
         <TITLE><![CDATA[Firewall Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-04-22T02:37:57Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[A packet filtering device protecting this IP was detected. This is likely to be a firewall or a router using access control lists (ACLs).]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[N/A]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[N/A]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -2006,47 +1905,9 @@ No response has been received when any of these ports are probed.
             <URL><![CDATA[http://www.securityfocus.com/bid/1499]]></URL>
           </BUGTRAQ_ID>
         </BUGTRAQ_ID_LIST>
-        <DIAGNOSIS><![CDATA[Some Web servers contain a vulnerability giving remote attackers the ability to attain your internal IP address or internal network name. 
-<P>
-An attacker connected to a host on your network using HTTPS (typically on port 443) could craft a specially formed GET request from the Web server resulting in a 3XX Object Moved error message containing the internal IP address or internal network name of the Web server. 
-<P>
-A target host using HTTP may also be vulnerable to this issue.
-<P>
-QID Detection Logic:<BR>
-The remote check for the web server internal IP address sends a HTTP GET request to the target web server. The QID is flagged if a &quot;Content-location:&quot; header or a 3xx redirect address in an HTTP response contains an RFC1918 IP address.
-<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Successful exploitation of this vulnerability results in the disclosure of your internal IP address or internal network name, which could then be used in further attacks against the target host.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[There are no patches available at this time. Please contact your vendor for updates.
-<P>
-
-
-
-
-
-
-
-
-
-
-
-
-
-Workaround:<BR><P>
-For IIS Web Server 6.x  and prior:<BR>
-Check the Microsoft article on <A HREF="https://support.microsoft.com/en-us/kb/218180" TARGET="_blank">how to set the Hostname instead of internal IP address for IIS</A>.
-<P>
-For IIS 7.0 or newer<BR>
-The release version of IIS7 by default includes the functionality of masking the IP address. Refer to <A HREF="https://techcommunity.microsoft.com/t5/iis-support-blog/removing-an-iis-server-s-ip-address-from-http-responses/ba-p/347669" TARGET="_blank">Removing an IIS server's IP address from HTTP responses</A> and <A HREF="https://support.microsoft.com/en-us/help/218180/internet-information-server-returns-ip-address-in-http-header-content" TARGET="_blank">Internet Information Server returns IP address in HTTP header (Content-Location)</A> for more information.
-<P>
-For Apache Web Server:<BR>
-Modify the Apache configuration file as follows:<BR>
-- Set &quot;ServerName&quot; to a proper FQDN.
-<BR>
- or
-<BR>
-- Use module mod_rewrite to modify the 3xx error message returned by the server.
-<P>
-No workaround information is available for other Web servers at this time. Refer to your vendor for an appropriate workaround.]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY>
             <EXPLT_SRC>
@@ -2170,27 +2031,9 @@ No workaround information is available for other Web servers at this time. Refer
         <TITLE><![CDATA[HTTP Security Header Not Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-08-27T12:23:04Z]]></LAST_UPDATE>
         <PCI_FLAG>1</PCI_FLAG>
-        <DIAGNOSIS><![CDATA[This QID reports the absence of the following <A HREF="https://www.owasp.org/index.php/OWASP_Secure_Headers_Project#tab=Headers" TARGET="_blank">HTTP headers</A> according to <A HREF="https://cwe.mitre.org/data/definitions/693.html" TARGET="_blank">CWE-693: Protection Mechanism Failure</A>:<BR>
-
-X-Content-Type-Options: This HTTP header will prevent the browser from interpreting files as a different MIME type to what is specified in the Content-Type HTTP header. <BR>
-Strict-Transport-Security: The HTTP Strict-Transport-Security response header (HSTS) allows web servers to declare that web browsers (or other complying user agents) should only interact with it using secure HTTPS connections, and never via the insecure HTTP protocol.<P>
-
-<P>QID Detection Logic:<BR>
-This unauthenticated QID looks for the presence of the following HTTP responses:<BR>
-The Valid directives are as belows:
-X-Content-Type-Options: nosniff<P>
-Strict-Transport-Security: max-age=&lt; [;includeSubDomains]<P>]]></DIAGNOSIS>
-        <CONSEQUENCE><![CDATA[Depending on the vulnerability being exploited, an unauthenticated remote attacker could conduct cross-site scripting, clickjacking or MIME-type sniffing attacks.]]></CONSEQUENCE>
-        <SOLUTION><![CDATA[<B>Note:</B> To better debug the results of this QID, it is requested that customers execute commands to simulate the following functionality: curl -lkL --verbose.<P>
-CWE-693: Protection Mechanism Failure mentions the following - The product does not use or incorrectly uses a protection mechanism that provides sufficient defense against directed attacks against the product. A &quot;missing&quot; protection mechanism occurs when the application does not define any mechanism against a certain class of attack. An &quot;insufficient&quot; protection mechanism might provide some defenses - for example, against the most common attacks - but it does not protect against everything that is intended. Finally, an &quot;ignored&quot; mechanism occurs when a mechanism is available and in active use within the product, but the developer has not applied it in some code path.<P>
-Customers are advised to set proper <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options" TARGET="_blank">X-Content-Type-Options</A> and <A HREF="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security" TARGET="_blank">Strict-Transport-Security</A> HTTP response headers.<P>
-Depending on their server software, customers can set directives in their site configuration or Web.config files. Few examples are:<P>
-X-Content-Type-Options:<BR>
-Apache: Header always set X-Content-Type-Options: nosniff<P>
-HTTP Strict-Transport-Security:<BR>
-Apache: Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains&quot;<BR>
-Nginx: add_header Strict-Transport-Security max-age=31536000;<P>
-<B>Note: Network devices that include a HTTP/HTTPS console for administrative/management purposes often do not include all/some of the security headers. This is a known issue and it is recommend to contact the vendor for a solution. </B><P>]]></SOLUTION>
+        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
+        <SOLUTION>Placeholder SOLUTION</SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
