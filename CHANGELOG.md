@@ -6,6 +6,7 @@
 * Update `project.updated` when subresources change
 * Plugin `jira`: increase jira request timeouts
 * Plugin `jira`: search jira project list
+* Fix auto-assign current user when creating findings from templates
 
 
 ## v2026.113 - 2026-12-02
