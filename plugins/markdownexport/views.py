@@ -3,10 +3,12 @@ from pathlib import Path
 import zipstream
 from django.db.models import Prefetch, prefetch_related_objects
 from django.utils.crypto import get_random_string
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import extend_schema
 from rest_framework import permissions
 from rest_framework.generics import GenericAPIView
-from rest_framework.serializers import Serializer
 from rest_framework.settings import api_settings
+
 from sysreptor.api_utils.backup_utils import to_chunks
 from sysreptor.pentests.models import ProjectMemberInfo
 from sysreptor.pentests.permissions import ProjectPermissions
@@ -35,8 +37,8 @@ class MarkdownExportPermissions(permissions.BasePermission):
 
 class MarkdownExportView(ProjectSubresourceMixin, GenericAPIView):
     permission_classes = api_settings.DEFAULT_PERMISSION_CLASSES + [MarkdownExportPermissions]
-    serializer_class = Serializer
 
+    @extend_schema(responses={(200, 'application/zip'): OpenApiTypes.BINARY})
     def get(self, request, *args, **kwargs):
         project = self.get_project()
         prefetch_related_objects(

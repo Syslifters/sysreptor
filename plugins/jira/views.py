@@ -5,7 +5,7 @@ import logging
 import httpx
 from asgiref.sync import sync_to_async
 from django.core.exceptions import ValidationError as DjangoValidationError
-from rest_framework import serializers
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -16,6 +16,8 @@ from sysreptor.utils.api import ViewSetAsync
 
 from .serializers import (
     JiraExportSerializer,
+    JiraIssueTypesResponseSerializer,
+    JiraProjectsResponseSerializer,
     quote_jql_string,
     validate_jira_project_id_or_key,
 )
@@ -306,9 +308,9 @@ async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, 
 
 
 class JiraExportViewSet(ProjectSubresourceMixin, ViewSetAsync):
-    serializer_class = serializers.Serializer
     queryset = PentestProject.objects.none()
 
+    @extend_schema(responses=JiraProjectsResponseSerializer)
     @action(detail=False, methods=['get'])
     async def projects(self, request, *args, **kwargs):
         await sync_to_async(self.get_project)()
@@ -317,6 +319,7 @@ class JiraExportViewSet(ProjectSubresourceMixin, ViewSetAsync):
             projects = await fetch_jira_projects(client)
             return Response({'projects': projects})
         
+    @extend_schema(parameters=[OpenApiParameter(name='jira_project', type=str, location=OpenApiParameter.QUERY, required=True)], responses=JiraIssueTypesResponseSerializer)
     @action(detail=False, methods=['get'])
     async def issuetypes(self, request, *args, **kwargs):
         await sync_to_async(self.get_project)()
