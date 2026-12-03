@@ -16,6 +16,7 @@ from sysreptor.pentests.models import (
     BlindTrigramToken,
     CollabEvent,
     CollabEventType,
+    CommentAnswer,
     NoteType,
     PentestProject,
 )
@@ -26,6 +27,7 @@ from sysreptor.pentests.tasks import (
     cleanup_project_files,
     cleanup_template_files,
     cleanup_usernotebook_files,
+    reconcile_updated,
     reset_stale_archive_restores,
     update_project_search_index,
 )
@@ -39,7 +41,10 @@ from sysreptor.tasks.models import (
 from sysreptor.tasks.tasks import execute_periodic_task
 from sysreptor.tests.mock import (
     create_archived_project,
+    create_comment,
     create_project,
+    create_projectnotebookpage,
+    create_shareinfo,
     create_template,
     create_user,
     mock_time,
@@ -691,3 +696,40 @@ class TestUpdateProjectSearchIndex:
                 self.run_rebuild_project_search_index(num_queries=5)
 
                 assert set(PentestProject.objects.search(['sharedword'])) == {project1, project2}
+
+
+@pytest.mark.django_db()
+class TestReconcileParentUpdated:
+    def _assert_reconciled(self, parent, touch):
+        reconcile_updated(None)
+        parent.refresh_from_db()
+        baseline, history_n = parent.updated, parent.history.count()
+
+        with mock_time(after=timedelta(hours=1)):
+            child = touch(parent)
+            child.refresh_from_db()
+        parent.refresh_from_db()
+        assert parent.updated == baseline
+
+        reconcile_updated(None)
+        parent.refresh_from_db()
+        child.refresh_from_db()
+        assert parent.updated == child.updated
+        assert parent.history.count() == history_n
+
+    @pytest.mark.parametrize('kind', [
+        'finding', 'section', 'note', 'comment', 'comment_answer',
+        'member', 'share', 'excalidraw',
+    ])
+    def test_child_bumps_project_updated(self, kind):
+        project = create_project(members=[create_user()], findings_kwargs=[{}], notes_kwargs=[{}])
+        self._assert_reconciled(project, {
+            'finding': lambda p: update(p.findings.first(), data={'description': 'x'}),
+            'section': lambda p: update(p.sections.first(), status='finished'),
+            'note': lambda p: update(p.notes.first(), text='x'),
+            'comment': lambda p: create_comment(finding=p.findings.first(), answers_kwargs=[]),
+            'comment_answer': lambda p: CommentAnswer.objects.create(comment=create_comment(finding=p.findings.first(), answers_kwargs=[]), text='a'),
+            'member': lambda p: update(p.members.first(), roles=['lead']),
+            'share': lambda p: create_shareinfo(projectnote=p.notes.first()),
+            'excalidraw': lambda p: update(create_projectnotebookpage(project=p, type=NoteType.EXCALIDRAW).excalidraw_file),
+        }[kind])
