@@ -1,6 +1,6 @@
 <template>
   <Draggable
-    :model-value="props.modelValue"
+    :model-value="results"
     update-behavior="disabled"
     :disable-drag="true"
     :disable-drop="true"
@@ -52,15 +52,20 @@
 <script setup lang="ts">
 import { Draggable } from "@he-tree/vue";
 import '@he-tree/vue/style/default.css';
+import { searchNotes } from '~/utils/search';
 
 const NOTE_HEIGHT_PX = 32;
 const MATCH_HEIGHT_PX = 24;
 const MAX_MATCHES_PER_NOTE = 10;
 
 const props = defineProps<{
-  modelValue: NoteSearchResults<NoteBase>;
+  notes: NoteBase[];
+  search?: string|null;
   toPrefix: string;
 }>();
+
+const searchDebounced = computedDebounced(() => props.search ?? null, { debounce: 300 });
+const results = computed(() => searchNotes(props.notes.map(n => toRaw(n)), searchDebounced.value, MAX_MATCHES_PER_NOTE));
 
 function noteUrl(note: NoteBase,) {
   return `${props.toPrefix}${note.id}/`;

@@ -23,9 +23,10 @@
           :disabled="notesCollab.readonly.value"
           to-prefix="/notes/personal/"
         />
-        <template #search>
+        <template #search="{ search }">
           <notes-search-result-tree
-            :model-value="noteSearchResults"
+            :notes="userNotesStore.notes"
+            :search="search"
             to-prefix="/notes/personal/"
           />
         </template>
@@ -49,7 +50,6 @@ const userNotesStore = useUserNotesStore();
 
 const notesCollab = userNotesStore.useNotesCollab();
 const noteGroups = computed(() => userNotesStore.noteGroups);
-const noteSearchResults = computed(() => searchNotes(userNotesStore.notes, notesCollab.collabProps.value.search));
 
 const noteTreeRef = useTemplateRef('noteTreeRef');
 
