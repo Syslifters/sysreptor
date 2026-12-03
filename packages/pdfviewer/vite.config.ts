@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
@@ -27,6 +28,11 @@ const JS_LICENSE_BANNER = `/**
  * JavaScript code in this page
  */`;
 
+// Plain ring. Replaces pdf.js altText_spinner.svg so that MPL file is not inlined.
+const SPINNER_DATA_URI = `data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#000" stroke-width="2" stroke-dasharray="28 10" stroke-linecap="round"/></svg>',
+)}`;
+
 // Leading ! keeps the notice through CSS minification.
 const CSS_LICENSE_BANNER = `/*! Copyright 2014 Mozilla Foundation
  *
@@ -43,11 +49,56 @@ const CSS_LICENSE_BANNER = `/*! Copyright 2014 Mozilla Foundation
  * limitations under the License.
  */`;
 
+const MPL_SPINNER_URL = /url\("data:image\/svg\+xml,[^"]*Mozilla%20Public[^"]*"\)/g;
+
+function replaceMplSpinner(): Plugin {
+  return {
+    name: 'replace-mpl-spinner',
+    // Lightning CSS inlines url() before plugin transforms see pdf_viewer.css.
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const item of Object.values(bundle)) {
+        if (item.type !== 'asset' || !item.fileName.endsWith('.css') || typeof item.source !== 'string') {
+          continue;
+        }
+        const source = item.source.replaceAll(MPL_SPINNER_URL, `url("${SPINNER_DATA_URI}")`);
+        if (source.includes('Mozilla%20Public') || source.includes('altText_spinner')) {
+          this.error('MPL spinner SVG is still present in the viewer CSS');
+        }
+        if (!source.includes('stroke-dasharray')) {
+          this.error('Replacement spinner is missing from the viewer CSS');
+        }
+        const hash = createHash('sha256').update(source).digest('base64url').slice(0, 8);
+        const fileName = item.fileName.replace(/viewer-[^./]+/, `viewer-${hash}`);
+        const previousName = item.fileName.split('/').pop() ?? item.fileName;
+        const nextName = fileName.split('/').pop() ?? fileName;
+        item.source = source;
+        item.fileName = fileName;
+        if (previousName === nextName) {
+          continue;
+        }
+        for (const other of Object.values(bundle)) {
+          if (other === item) {
+            continue;
+          }
+          if (other.type === 'asset' && typeof other.source === 'string') {
+            other.source = other.source.replaceAll(previousName, nextName);
+          } else if (other.type === 'chunk') {
+            other.code = other.code.replaceAll(previousName, nextName);
+          }
+        }
+      }
+    },
+  };
+}
+
 function pdfjsLicenses(): Plugin {
   return {
     name: 'pdfjs-licenses',
+    enforce: 'pre',
     transform(code, id) {
-      if (id.endsWith('/src/viewer.css')) {
+      const filename = id.split('?', 1)[0];
+      if (filename.endsWith('/src/viewer.css')) {
         return { code: `${CSS_LICENSE_BANNER}\n${code}`, map: null };
       }
     },
@@ -64,7 +115,7 @@ function pdfjsLicenses(): Plugin {
 export default defineConfig({
   root: resolve(packageRoot, 'src'),
   base: './', // Use relative paths
-  plugins: [pdfjsLicenses()],
+  plugins: [pdfjsLicenses(), replaceMplSpinner()],
   build: {
     sourcemap: true,
     outDir: '../dist',
