@@ -1,5 +1,13 @@
 # Changelog
 
+## Upcoming
+* AI agent: search titles in agent history
+* Fix findings not sorted in report search results
+* Update `project.updated` when subresources change
+* Plugin `jira`: increase jira request timeouts
+* Plugin `jira`: search jira project list
+
+
 ## v2026.113 - 2026-12-02
 * This is a security release: fix multiple vulnerabilities and implement hardening measures
 * Breaking change: drop support for postgres 14
