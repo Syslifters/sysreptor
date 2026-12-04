@@ -1,4 +1,5 @@
 import contextlib
+import json
 import re
 from unittest import mock
 
@@ -8,6 +9,7 @@ from sysreptor.tests.mock import (
     api_client,
     create_project,
     create_user,
+    override_configuration,
 )
 
 from ..apps import JiraExportPluginConfig
@@ -70,24 +72,27 @@ class TestJiraAPI:
     @pytest.mark.parametrize(('project', 'user', 'expected'), [
         ('project', 'admin', True),
         ('project', 'member', True),
-        ('project', 'guest', False),
+        ('project', 'reader', False),
         ('project', 'other', False),
         ('project', 'anonymous', False),
         ('readonly', 'admin', True),
         ('readonly', 'member', True),
-        ('readonly', 'guest', False),
+        ('readonly', 'reader', False),
+    ])
+    @override_configuration(CUSTOM_USER_ROLES=[
+        json.dumps({'id': 'reader', 'name': 'Reader', 'permissions': ['project.read']}),
     ])
     def test_permissions(self, project, user, expected):
         users = {
             'admin': create_user(is_superuser=True, admin_permissions_enabled=True),
             'member': create_user(),
-            'guest': create_user(roles=['guest']),
+            'reader': create_user(roles=['reader']),
             'other': create_user(),
             'anonymous': None,
         }
         projects = {
-            'project': create_project(members=[users['member']]),
-            'readonly': create_project(members=[users['member']], readonly=True),
+            'project': create_project(members=[users['member'], users['reader']]),
+            'readonly': create_project(members=[users['member'], users['reader']], readonly=True),
         }
         user = users[user]
         project = projects[project]
@@ -150,3 +155,18 @@ class TestJiraAPI:
             {'id': '2', 'key': 'BBB', 'name': 'Project B'},
             {'id': '3', 'key': 'ZZZ', 'name': 'Project Z'},
         ]
+
+    @pytest.mark.parametrize('jira_project', ['PROJECT\n', 'PROJECT\r\n', 'PRO\nJECT'])
+    def test_jira_project_id_rejects_newline(self, jira_project):
+        user = create_user(is_superuser=True, admin_permissions_enabled=True)
+        project = create_project(members=[user])
+        client = api_client(user)
+
+        with mock_jira_request():
+            res = client.get(reverse(
+                f'{URL_NAMESPACE}:jira-issuetypes',
+                kwargs={'project_pk': project.id},
+                query={'jira_project': jira_project},
+            ))
+
+        assert res.status_code == 400

@@ -19,7 +19,7 @@
           item-value="id"
           :item-props="(project: JiraProject) => ({ subtitle: project.key })"
           :loading="loadingProjects"
-          :disabled="loadingProjects"
+          :disabled="!canUseJira || loadingProjects"
           @update:model-value="onJiraProjectChange"
           hint="Select the Jira project to export findings to"
           persistent-hint
@@ -35,7 +35,7 @@
           item-title="name"
           item-value="id"
           :loading="loadingIssueTypes"
-          :disabled="!selectedJiraProject || loadingIssueTypes"
+          :disabled="!canUseJira || !selectedJiraProject || loadingIssueTypes"
           hint="Select the type of issue to create (e.g., Bug, Task)"
           persistent-hint
         />
@@ -58,7 +58,7 @@
                 :model-value="allFindingsSelected"
                 @update:model-value="$event ? selectAllFindings() : clearFindingSelection()"
                 :indeterminate="someFindingsSelected && !allFindingsSelected"
-                :disabled="findings.length === 0"
+                :disabled="!canUseJira || findings.length === 0"
                 density="comfortable"
                 class="select-all-checkbox"
               />
@@ -276,8 +276,9 @@ const allFindingsSelected = computed(() =>
 );
 const someFindingsSelected = computed(() => selectedFindings.value.length > 0);
 
+const canUseJira = computed(() => auth.hasPermission(UserPermission.PROJECT_EXPORT));
 const canExport = computed(() => 
-  auth.hasPermission(UserPermission.PROJECT_EXPORT) &&
+  canUseJira.value &&
   selectedJiraProject.value &&
   selectedIssueType.value &&
   selectedFindings.value.length > 0 &&
@@ -294,6 +295,12 @@ function clearFindingSelection() {
 
 // Load Jira projects on mount
 onMounted(async () => {
+  if (!auth.user.value) {
+    await auth.fetchUser();
+  }
+  if (!canUseJira.value) {
+    return;
+  }
   await loadJiraProjects();
 });
 
@@ -319,18 +326,8 @@ async function loadJiraProjects() {
   }
 }
 
-function filterJiraProject(value: string, query: string, item?: { raw?: JiraProject }) {
-  const project = item?.raw;
-  if (!project) {
-    return false;
-  }
-  const q = query.toLocaleLowerCase();
-  return project.name.toLocaleLowerCase().includes(q)
-    || project.key.toLocaleLowerCase().includes(q);
-}
-
 async function onJiraProjectChange() {
-  if (!selectedJiraProject.value) {
+  if (!canUseJira.value || !selectedJiraProject.value) {
     issueTypes.value = [];
     selectedIssueType.value = '';
     return;
