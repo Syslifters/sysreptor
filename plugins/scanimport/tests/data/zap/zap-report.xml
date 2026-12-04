@@ -494261,7 +494261,9 @@ https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>Placeholder desc paragraph one.
+
+Placeholder desc paragraph two with more detail. with &apos;quoted&apos;</desc>
 						<instances>
 							
 								<instance>
@@ -509206,7 +509208,11 @@ Content-Length: 50508
 							
 						</instances>
 						<count>15</count>
-						<solution>Placeholder solution</solution>
+						<solution>Placeholder solution paragraph one.
+
+Placeholder solution paragraph two with more detail.
+
+Placeholder solution paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</solution>
 						<otherinfo></otherinfo>
 						<reference>http://projects.webappsec.org/Cross-Site-Scripting
 http://cwe.mitre.org/data/definitions/79.html</reference>
@@ -509245,7 +509251,11 @@ http://cwe.mitre.org/data/definitions/79.html</reference>
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>Placeholder desc paragraph one.
+
+Placeholder desc paragraph two with more detail.
+
+Placeholder desc paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</desc>
 						<instances>
 							
 								<instance>
@@ -520050,7 +520060,11 @@ phinius:x:1000:1000::/home/phinius:/bin/sh
 							
 						</instances>
 						<count>9</count>
-						<solution>Placeholder solution</solution>
+						<solution>Placeholder solution paragraph one.
+
+Placeholder solution paragraph two with more detail.
+
+Placeholder solution paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</solution>
 						<otherinfo></otherinfo>
 						<reference>http://projects.webappsec.org/Path-Traversal
 http://cwe.mitre.org/data/definitions/22.html</reference>
@@ -520585,7 +520599,9 @@ Content-Type: text/html; charset=UTF-8
 							
 						</instances>
 						<count>2</count>
-						<solution>Placeholder solution</solution>
+						<solution>Placeholder solution that spans
+multiple wrapped lines like the original export.
+Further wrapped placeholder text continues here. with &apos;quoted&apos;</solution>
 						<otherinfo>The original page results were successfully replicated using the expression [13-2] as the parameter value
 The parameter value being modified was stripped from the HTML output for the purposes of the comparison</otherinfo>
 						<reference>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</reference>

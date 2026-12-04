@@ -2616,7 +2616,13 @@
 <tag name="HOST_START">Tue Jun 25 10:32:42 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -2673,7 +2679,9 @@ Confidence level : 70
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -2725,7 +2733,9 @@ The remote host is running CISCO PIX 7.0</plugin_output>
 </plugin_output>
 </ReportItem>
 <ReportItem port="443" svc_name="https?" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>

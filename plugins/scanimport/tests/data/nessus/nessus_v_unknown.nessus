@@ -2620,7 +2620,13 @@
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -2658,7 +2664,15 @@ Scan duration : 453 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -2666,7 +2680,10 @@ Scan duration : 453 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -2688,8 +2705,8 @@ cpe:/a:microsoft:remote_desktop_protocol</cpe>
 <script_version>$Revision: 1.9 $</script_version>
 <see_also>http://technet.microsoft.com/en-us/library/cc732713.aspx
 http://www.nessus.org/u?e2628096</see_also>
-<solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="54615" pluginName="Device Type" pluginFamily="General">
 <description>Placeholder description</description>
@@ -2707,7 +2724,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -2824,7 +2843,7 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -2843,7 +2862,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -2861,7 +2882,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -2875,14 +2898,16 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -2898,7 +2923,9 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -2906,7 +2933,11 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -2924,7 +2955,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -2932,7 +2965,9 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -2961,7 +2996,11 @@ Headers :
 </plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -2988,7 +3027,11 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -3021,7 +3064,7 @@ Microsoft-IIS/7.5</plugin_output>
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -3057,7 +3100,11 @@ The default welcome page is from IIS.
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -3066,7 +3113,7 @@ The default welcome page is from IIS.
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app09&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -3103,7 +3150,11 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -3118,7 +3169,9 @@ It was not possible to connect to &apos;\\QA3APP09\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -3132,7 +3185,9 @@ It was not possible to connect to &apos;\\QA3APP09\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -3144,7 +3199,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -3156,7 +3213,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -3168,7 +3227,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -3180,7 +3241,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -3192,7 +3255,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -3229,7 +3296,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -4197,7 +4266,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -4235,7 +4310,15 @@ Scan duration : 848 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -4243,7 +4326,10 @@ Scan duration : 848 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -4266,7 +4352,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -4307,7 +4395,9 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -4351,7 +4441,11 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -4370,7 +4464,7 @@ Microsoft-IIS/7.5</plugin_output>
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -4389,7 +4483,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -4407,7 +4503,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -4421,7 +4519,7 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
@@ -4446,7 +4544,9 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -4462,7 +4562,9 @@ The default welcome page is from IIS.
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -4470,7 +4572,11 @@ The default welcome page is from IIS.
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -4488,7 +4594,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -4496,7 +4604,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -4522,7 +4634,7 @@ The terminal services encryption level is set to :
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -4540,7 +4652,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -4549,7 +4665,7 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app06&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -4586,7 +4702,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -4601,7 +4721,9 @@ It was not possible to connect to &apos;\\QA3APP06\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -4615,7 +4737,9 @@ It was not possible to connect to &apos;\\QA3APP06\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -4627,7 +4751,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -4639,7 +4765,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -4651,7 +4779,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -4663,7 +4793,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -4675,7 +4807,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -4712,7 +4848,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -5680,7 +5818,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -5718,7 +5862,15 @@ Scan duration : 700 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -5726,7 +5878,10 @@ Scan duration : 700 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -5749,7 +5904,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -5790,7 +5947,7 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -5809,7 +5966,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -5827,7 +5986,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -5841,14 +6002,16 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -5864,7 +6027,9 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -5872,7 +6037,11 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -5890,7 +6059,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -5898,7 +6069,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -5910,7 +6085,9 @@ The terminal services encryption level is set to :
 <synopsis>Placeholder synopsis</synopsis>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -5954,7 +6131,11 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -5987,7 +6168,7 @@ Microsoft-IIS/7.5</plugin_output>
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -6023,7 +6204,11 @@ The default welcome page is from IIS.
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -6032,7 +6217,7 @@ The default welcome page is from IIS.
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app05&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -6069,7 +6254,11 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -6084,7 +6273,9 @@ It was not possible to connect to &apos;\\QA3APP05\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -6098,7 +6289,9 @@ It was not possible to connect to &apos;\\QA3APP05\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -6110,7 +6303,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -6122,7 +6317,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -6134,7 +6331,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -6146,7 +6345,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -6158,7 +6359,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -6195,7 +6400,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -7163,7 +7370,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -7201,7 +7414,15 @@ Scan duration : 766 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -7209,7 +7430,10 @@ Scan duration : 766 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -7232,7 +7456,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -7273,7 +7499,9 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -7317,7 +7545,11 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -7336,7 +7568,7 @@ Microsoft-IIS/7.5</plugin_output>
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -7355,7 +7587,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -7373,7 +7607,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -7387,7 +7623,7 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
@@ -7412,7 +7648,9 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -7428,7 +7666,9 @@ The default welcome page is from IIS.
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -7436,7 +7676,11 @@ The default welcome page is from IIS.
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -7454,7 +7698,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -7462,7 +7708,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -7488,7 +7738,7 @@ The terminal services encryption level is set to :
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -7506,7 +7756,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -7515,7 +7769,7 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app04&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -7552,7 +7806,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -7567,7 +7825,9 @@ It was not possible to connect to &apos;\\QA3APP04\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -7581,7 +7841,9 @@ It was not possible to connect to &apos;\\QA3APP04\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -7593,7 +7855,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -7605,7 +7869,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -7617,7 +7883,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -7629,7 +7897,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -7641,7 +7911,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -7678,7 +7952,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -8646,7 +8922,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -8684,7 +8966,15 @@ Scan duration : 711 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -8692,7 +8982,10 @@ Scan duration : 711 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -8715,7 +9008,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -8756,7 +9051,7 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -8775,7 +9070,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -8793,7 +9090,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -8807,14 +9106,16 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -8830,7 +9131,9 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -8838,7 +9141,11 @@ http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -8856,7 +9163,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -8864,7 +9173,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -8876,7 +9189,9 @@ The terminal services encryption level is set to :
 <synopsis>Placeholder synopsis</synopsis>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -8920,7 +9235,11 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -8953,7 +9272,7 @@ Microsoft-IIS/7.5</plugin_output>
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -8989,7 +9308,11 @@ The default welcome page is from IIS.
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -8998,7 +9321,7 @@ The default welcome page is from IIS.
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app03&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -9035,7 +9358,11 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -9050,7 +9377,9 @@ It was not possible to connect to &apos;\\QA3APP03\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -9064,7 +9393,9 @@ It was not possible to connect to &apos;\\QA3APP03\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -9076,7 +9407,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -9088,7 +9421,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -9100,7 +9435,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -9112,7 +9449,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -9124,7 +9463,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -9161,7 +9504,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -10129,7 +10474,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -10167,7 +10518,15 @@ Scan duration : 1293 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -10175,7 +10534,10 @@ Scan duration : 1293 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 10002 was detected as being open but is now unresponsive
@@ -10185,7 +10547,9 @@ Port 80 was detected as being open but is now unresponsive
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -10271,7 +10635,11 @@ Microsoft-HTTPAPI/2.0</plugin_output>
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -10290,7 +10658,7 @@ Microsoft-IIS/7.5</plugin_output>
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -10309,7 +10677,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -10327,7 +10697,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -10341,7 +10713,7 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
@@ -10365,7 +10737,7 @@ The default welcome page is from IIS.
 </plugin_output>
 </ReportItem>
 <ReportItem port="7001" svc_name="remoting_tcp" protocol="tcp" severity="0" pluginID="24018" pluginName="TCP Channel Detection" pluginFamily="Service detection">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>dotnet_remoting_services_detect.nasl</fname>
 <plugin_modification_date>2011/03/11</plugin_modification_date>
 <plugin_name>TCP Channel Detection</plugin_name>
@@ -10380,7 +10752,9 @@ http://en.wikipedia.org/wiki/.NET_Remoting</see_also>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -10396,7 +10770,9 @@ http://en.wikipedia.org/wiki/.NET_Remoting</see_also>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -10404,7 +10780,11 @@ http://en.wikipedia.org/wiki/.NET_Remoting</see_also>
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -10422,7 +10802,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -10430,7 +10812,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -10456,7 +10842,7 @@ The terminal services encryption level is set to :
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -10487,7 +10873,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -10496,7 +10886,7 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app02&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -10533,7 +10923,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -10548,7 +10942,9 @@ It was not possible to connect to &apos;\\QA3APP02\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -10562,7 +10958,9 @@ It was not possible to connect to &apos;\\QA3APP02\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="7001" svc_name="remoting_tcp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10574,7 +10972,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 7001/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="10002" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10586,7 +10986,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 10002/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10598,7 +11000,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10610,7 +11014,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10622,7 +11028,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10634,7 +11042,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -10646,7 +11056,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -10683,7 +11097,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>
@@ -11651,7 +12067,13 @@ A CIFS server is running on this port.
 <tag name="HOST_START">Mon Jul  1 11:33:11 2013</tag>
 </HostProperties>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+ - Placeholder list item 1
+ - Placeholder list item 2
+ - Placeholder list item 3
+ - Placeholder list item 4
+ - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2013/05/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -11689,7 +12111,15 @@ Scan duration : 494 sec
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10919" pluginName="Open Port Re-check" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N
+
+  Additional placeholder paragraph.</description>
 <fname>check_ports.nasl</fname>
 <plugin_modification_date>2013/05/14</plugin_modification_date>
 <plugin_name>Open Port Re-check</plugin_name>
@@ -11697,7 +12127,10 @@ Scan duration : 494 sec
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>$Revision: 1.41 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with remediation steps.
+
+- Placeholder solution item 1
+- Placeholder solution item 2</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>Port 135 was detected as being open but is now unresponsive
 Port 3389 was detected as being open but is now unresponsive
@@ -11719,8 +12152,8 @@ cpe:/a:microsoft:remote_desktop_protocol</cpe>
 <script_version>$Revision: 1.9 $</script_version>
 <see_also>http://technet.microsoft.com/en-us/library/cc732713.aspx
 http://www.nessus.org/u?e2628096</see_also>
-<solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="54615" pluginName="Device Type" pluginFamily="General">
 <description>Placeholder description</description>
@@ -11738,7 +12171,9 @@ Confidence level : 99
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="45590" pluginName="Common Platform Enumeration (CPE)" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>cpe.nbin</fname>
 <plugin_modification_date>2013/05/13</plugin_modification_date>
 <plugin_name>Common Platform Enumeration (CPE)</plugin_name>
@@ -11855,7 +12290,9 @@ Method : MSRPC
 The remote host is running Microsoft Windows Server 2008 R2 Standard Service Pack 1</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="24260" pluginName="HyperText Transfer Protocol (HTTP) Information" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>http_info.nasl</fname>
 <plugin_modification_date>2011/05/31</plugin_modification_date>
 <plugin_name>HyperText Transfer Protocol (HTTP) Information</plugin_name>
@@ -11899,7 +12336,7 @@ Headers :
 Microsoft-IIS/7.5</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="35716" pluginName="Ethernet Card Manufacturer Detection" pluginFamily="Misc.">
-<description>Placeholder description</description>
+<description>Placeholder description with &apos;quoted&apos;</description>
 <fname>ethernet_manufacturer.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Ethernet Card Manufacturer Detection</plugin_name>
@@ -11918,7 +12355,9 @@ The following card manufacturers were identified :
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="20094" pluginName="VMware Virtual Machine Detection" pluginFamily="General">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>vmware_detect.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>VMware Virtual Machine Detection</plugin_name>
@@ -11930,7 +12369,11 @@ The following card manufacturers were identified :
 <synopsis>Placeholder synopsis</synopsis>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="43111" pluginName="HTTP Methods Allowed (per directory)" pluginFamily="Web Servers">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three. with &apos;quoted&apos;</description>
 <fname>web_directory_options.nasl</fname>
 <plugin_modification_date>2013/05/09</plugin_modification_date>
 <plugin_name>HTTP Methods Allowed (per directory)</plugin_name>
@@ -11955,7 +12398,9 @@ The following card manufacturers were identified :
 <cvss_temporal_score>4.6</cvss_temporal_score>
 <cvss_temporal_vector>CVSS2#E:F/RL:W/RC:ND</cvss_temporal_vector>
 <cvss_vector>CVSS2#AV:N/AC:H/Au:N/C:P/I:P/A:P</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <exploit_available>true</exploit_available>
 <exploitability_ease>Exploits are available</exploitability_ease>
 <fname>tssvc_mim.nasl</fname>
@@ -11969,7 +12414,7 @@ The following card manufacturers were identified :
 <see_also>http://www.oxid.it/downloads/rdp-gbu.pdf
 http://www.nessus.org/u?e2628096
 http://technet.microsoft.com/en-us/library/cc782610.aspx</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2005/05/28</vuln_publication_date>
 <xref>OSVDB:17131</xref>
@@ -11994,7 +12439,9 @@ The default welcome page is from IIS.
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="66173" pluginName="RDP Screenshot" pluginFamily="General">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_logon_screen.nbin</fname>
 <plugin_modification_date>2013/05/08</plugin_modification_date>
 <plugin_name>RDP Screenshot</plugin_name>
@@ -12010,7 +12457,9 @@ The default welcome page is from IIS.
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="57690" pluginName="Terminal Services Encryption Level is Medium or Low" pluginFamily="Misc.">
 <cvss_base_score>4.3</cvss_base_score>
 <cvss_vector>CVSS2#AV:N/AC:M/Au:N/C:P/I:N/A:N</cvss_vector>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>rdp_weak_crypto.nbin</fname>
 <plugin_modification_date>2013/04/22</plugin_modification_date>
 <plugin_name>Terminal Services Encryption Level is Medium or Low</plugin_name>
@@ -12018,7 +12467,11 @@ The default welcome page is from IIS.
 <plugin_type>remote</plugin_type>
 <risk_factor>Medium</risk_factor>
 <script_version>$Revision: 1.6 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.
+
+ Placeholder solution paragraph three.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -12036,7 +12489,9 @@ The terminal services encryption level is set to :
 <plugin_type>remote</plugin_type>
 <risk_factor>Low</risk_factor>
 <script_version>$Revision: 1.9 $</script_version>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution paragraph one.
+
+ Placeholder solution paragraph two with more detail.</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <plugin_output>
 The terminal services encryption level is set to :
@@ -12044,7 +12499,11 @@ The terminal services encryption level is set to :
 2. Medium (Client Compatible)</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="10940" pluginName="Windows Terminal Services Enabled" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>windows_terminal_services.nasl</fname>
 <plugin_modification_date>2012/03/30</plugin_modification_date>
 <plugin_name>Windows Terminal Services Enabled</plugin_name>
@@ -12070,7 +12529,7 @@ The terminal services encryption level is set to :
 <see_also>http://support.microsoft.com/kb/887429
 http://www.nessus.org/u?74b80723
 http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
-<solution>Placeholder solution</solution>
+<solution>Placeholder solution with &apos;quoted&apos;</solution>
 <synopsis>Placeholder synopsis</synopsis>
 <vuln_publication_date>2012/01/17</vuln_publication_date>
 </ReportItem>
@@ -12088,7 +12547,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <plugin_output>A web server is running on this port.</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="46215" pluginName="Inconsistent Hostname and IP Address" pluginFamily="Settings">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>bad_rdns.nasl</fname>
 <plugin_modification_date>2011/10/06</plugin_modification_date>
 <plugin_name>Inconsistent Hostname and IP Address</plugin_name>
@@ -12097,7 +12560,7 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 <risk_factor>None</risk_factor>
 <script_version>1.6</script_version>
 <solution>Placeholder solution</solution>
-<synopsis>Placeholder synopsis</synopsis>
+<synopsis>Placeholder synopsis with &apos;quoted&apos;</synopsis>
 <plugin_output>The host name &apos;qa3app01&apos; does not resolve to an IP address</plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="12053" pluginName="Host Fully Qualified Domain Name (FQDN) Resolution" pluginFamily="General">
@@ -12134,7 +12597,11 @@ http://www.samba.org/samba/docs/man/manpages-3/smb.conf.5.html</see_also>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="24786" pluginName="Nessus Windows Scan Not Performed with Admin Privileges" pluginFamily="Settings">
 <cpe>cpe:/o:microsoft:windows</cpe>
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.
+
+Placeholder description paragraph three.</description>
 <fname>smb_scan_not_admin.nasl</fname>
 <plugin_modification_date>2013/01/07</plugin_modification_date>
 <plugin_name>Nessus Windows Scan Not Performed with Admin Privileges</plugin_name>
@@ -12149,7 +12616,9 @@ It was not possible to connect to &apos;\\QA3APP01\ADMIN$&apos; with the supplie
 </plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="26917" pluginName="Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>smb_registry_fail.nasl</fname>
 <plugin_modification_date>2011/03/27</plugin_modification_date>
 <plugin_name>Microsoft Windows SMB Registry : Nessus Cannot Access the Windows Registry</plugin_name>
@@ -12163,7 +12632,9 @@ It was not possible to connect to &apos;\\QA3APP01\ADMIN$&apos; with the supplie
 Could not connect to \winreg</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -12175,7 +12646,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 445/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -12187,7 +12660,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 3389/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="80" svc_name="www" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -12199,7 +12674,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 80/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="135" svc_name="epmap" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -12211,7 +12688,9 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 135/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="139" svc_name="smb" protocol="tcp" severity="0" pluginID="11219" pluginName="Nessus SYN scanner" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail. with &apos;quoted&apos;</description>
 <fname>nessus_syn_scanner.nbin</fname>
 <plugin_modification_date>2011/04/05</plugin_modification_date>
 <plugin_name>Nessus SYN scanner</plugin_name>
@@ -12223,7 +12702,11 @@ Could not connect to \winreg</plugin_output>
 <plugin_output>Port 139/tcp was found to be open</plugin_output>
 </ReportItem>
 <ReportItem port="445" svc_name="cifs" protocol="tcp" severity="0" pluginID="10394" pluginName="Microsoft Windows SMB Log In Possible" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+- Placeholder list item 1
+- Placeholder list item 2
+- Placeholder list item 3</description>
 <exploit_available>true</exploit_available>
 <exploit_framework_metasploit>true</exploit_framework_metasploit>
 <exploitability_ease>Exploits are available</exploitability_ease>
@@ -12260,7 +12743,9 @@ The remote SMB Domain Name is : RB
 </plugin_output>
 </ReportItem>
 <ReportItem port="137" svc_name="netbios-ns" protocol="udp" severity="0" pluginID="10150" pluginName="Windows NetBIOS / SMB Remote Host Information Disclosure" pluginFamily="Windows">
-<description>Placeholder description</description>
+<description>Placeholder description paragraph one.
+
+Placeholder description paragraph two with more detail.</description>
 <fname>netbios_name_get.nasl</fname>
 <plugin_modification_date>2013/01/16</plugin_modification_date>
 <plugin_name>Windows NetBIOS / SMB Remote Host Information Disclosure</plugin_name>

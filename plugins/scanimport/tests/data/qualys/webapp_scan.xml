@@ -2014,7 +2014,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Server Information Retrieval</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2024,7 +2024,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>SSL Session Caching Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2065,7 +2065,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <TITLE>Secure Sockets Layer/Transport Layer Security (SSL/TLS) Protocol Properties</TITLE>
                 <GROUP>DIAG</GROUP>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p><ul><li>List item one</li><li>List item two</li></ul>]]></IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
@@ -2074,7 +2074,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Secure Sockets Layer (SSL) Certificate Transparency Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2094,7 +2094,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Host Scan Time - Scanner</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2114,7 +2114,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2134,7 +2134,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>2</SEVERITY>
                 <TITLE>Connection Error Occurred During Web Application Scan</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION<ol><li>Ordered item one</li><li>Ordered item two</li></ol>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2144,7 +2144,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links Rejected By Crawl Scope or Exclusion List</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2175,7 +2175,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <TITLE>Cookies Collected</TITLE>
                 <GROUP>DIAG</GROUP>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
@@ -2252,9 +2252,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <TEMPORAL>3.6</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150122</QID>
@@ -2272,7 +2272,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <TEMPORAL>4.1</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2300,9 +2300,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Links With High Resource Consumption</TITLE>
                 <GROUP>WEAK</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
+                <IMPACT><![CDATA[Placeholder IMPACT]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150135</QID>
@@ -2314,7 +2314,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <CWE>CWE-523</CWE>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[Placeholder SOLUTION<p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150148</QID>
@@ -2332,7 +2332,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Forms Crawled</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2354,7 +2354,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 </CVSS_V3>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[Placeholder SOLUTIONPlaceholder SOLUTION<br/>More placeholder text<br/>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150162</QID>
@@ -2392,7 +2392,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <TITLE>In-scope JavaScript Libraries Detected</TITLE>
                 <GROUP>DIAG</GROUP>
                 <CWE>CWE-200</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2413,8 +2413,8 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT with <b>bold</b> text and ampersand &amp; entity</p><ul><li>List item one</li><li>List item two</li></ul>]]></IMPACT>
+                <SOLUTION><![CDATA[Placeholder SOLUTION<ul><li>List item one</li><li>List item two</li></ul>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150192</QID>
@@ -2433,7 +2433,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
             <QID>
@@ -2446,8 +2446,8 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <IMPACT><![CDATA[Placeholder IMPACT]]></IMPACT>
+                <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150204</QID>
@@ -2458,9 +2458,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION]]></DESCRIPTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION with <b>bold</b> text</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150206</QID>
@@ -2471,9 +2471,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150208</QID>
@@ -2484,9 +2484,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <OWASP>A5</OWASP>
                 <WASC>WASC-15</WASC>
                 <CWE>CWE-16,CWE-1032</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
+                <IMPACT><![CDATA[Placeholder IMPACT]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150247</QID>
@@ -2495,9 +2495,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <TITLE>Web Server and Technologies Detected</TITLE>
                 <GROUP>DIAG</GROUP>
                 <CWE>CWE-200</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150248</QID>
@@ -2508,8 +2508,8 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <OWASP>A5</OWASP>
                 <CWE>CWE-284</CWE>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150249</QID>
@@ -2519,9 +2519,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <GROUP>WEAK</GROUP>
                 <OWASP>A5</OWASP>
                 <CWE>CWE-525</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150277</QID>
@@ -2533,7 +2533,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <CWE>CWE-16,CWE-1032</CWE>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150319</QID>
@@ -2543,9 +2543,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <GROUP>INFO</GROUP>
                 <OWASP>A4</OWASP>
                 <CWE>CWE-6</CWE>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150375</QID>
@@ -2575,9 +2575,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <TEMPORAL>5.9</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTIONPlaceholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
+                <IMPACT><![CDATA[Placeholder IMPACTPlaceholder IMPACT<br/>More placeholder text<br/>]]></IMPACT>
+                <SOLUTION><![CDATA[Placeholder SOLUTIONPlaceholder SOLUTION<br/>More placeholder text<br/>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150476</QID>
@@ -2604,7 +2604,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Server Returns HTTP 4XX Error Code During Scanning</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2614,7 +2614,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>First Link Crawled Response Code Information</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2634,9 +2634,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <TEMPORAL>8.0</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150621</QID>
@@ -2646,7 +2646,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <GROUP>DIAG</GROUP>
                 <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <SOLUTION><![CDATA[Placeholder SOLUTIONPlaceholder SOLUTION<br/>More placeholder text<br/>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>150845</QID>
@@ -2654,7 +2654,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Business logic abuse potential due to presence of external domains detected</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[Placeholder DESCRIPTION]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>
@@ -2664,9 +2664,9 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                 <SEVERITY>1</SEVERITY>
                 <TITLE>Profanity Detected in Website Content</TITLE>
                 <GROUP>DIAG</GROUP>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
-                <IMPACT>Placeholder IMPACT</IMPACT>
-                <SOLUTION>Placeholder SOLUTION</SOLUTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>]]></DESCRIPTION>
+                <IMPACT><![CDATA[<p>Placeholder IMPACT</p><p>Additional placeholder paragraph.</p>]]></IMPACT>
+                <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
             </QID>
             <QID>
                 <QID>151000</QID>
@@ -2683,7 +2683,7 @@ Certificate no (unknown) (unknown) e6d2316340778cc1104106d771b9cec1d240f6968486f
                     <TEMPORAL>4.8</TEMPORAL>
                     <ATTACK_VECTOR>Network</ATTACK_VECTOR>
                 </CVSS_V3>
-                <DESCRIPTION>Placeholder DESCRIPTION</DESCRIPTION>
+                <DESCRIPTION><![CDATA[<p>Placeholder DESCRIPTION</p><p>Additional placeholder paragraph.</p>Placeholder DESCRIPTION<br/>More placeholder text<br/>]]></DESCRIPTION>
                 <IMPACT>Placeholder IMPACT</IMPACT>
                 <SOLUTION>Placeholder SOLUTION</SOLUTION>
             </QID>

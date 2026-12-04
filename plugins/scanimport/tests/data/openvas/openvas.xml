@@ -538,7 +538,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions from 2.4.1 to
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos; &lt;Limit&gt;|affected=Apache HTTP Server versions from 2.4.1 to
   2.4.4, 2.4.6, 2.4.7, 2.4.9, 2.4.10, 2.4.12, 2.4.16 to 2.4.18, 2.4.20, 2.4.23,
   2.4.25 to 2.4.29.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
@@ -1023,7 +1023,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server 2.2.x before 2.2.34 and
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server 2.2.x before 2.2.34 and
   2.4.x before 2.4.27.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
@@ -1300,9 +1300,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server through 2.4.23.
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server through 2.4.23.
 
-  NOTE: Apache HTTP Server 2.2.32 is not vulnerable.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+  NOTE: Apache HTTP Server 2.2.32 is not vulnerable.|impact=Placeholder impact with &apos;name&apos;|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-5387"></ref>
@@ -1644,7 +1644,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions 2.4.23, 2.4.20,
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server versions 2.4.23, 2.4.20,
   2.4.18, 2.4.17, 2.4.16, 2.4.12, 2.4.10, 2.4.9, 2.4.7, 2.4.6, 2.4.4, 2.4.3,
   2.4.2 and 2.4.1.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
@@ -1812,9 +1812,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server 2.2.x versions up to 2.2.34 and
-  2.4.x below 2.4.28.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Placeholder solution</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight with &apos;name&apos; &lt;Limit&gt;|affected=Apache HTTP Server 2.2.x versions up to 2.2.34 and
+  2.4.x below 2.4.28.|impact=Placeholder impact with &apos;name&apos;|solution=Placeholder solution with &apos;name&apos; &lt;Limit&gt;|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution&lt;p&gt;Entities: &apos;apostrophe&apos;&lt;/p&gt;</solution>
 					<refs>
 						<ref type="cve" id="CVE-2017-9798"></ref>
 						<ref type="url" id="http://openwall.com/lists/oss-security/2017/09/18/2"></ref>
@@ -2000,7 +2000,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server 2.2.x before 2.2.32 and
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server 2.2.x before 2.2.32 and
   2.3.x through 2.4.24 prior to 2.4.25.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
@@ -2185,7 +2185,7 @@ path / port:       8080/tcp
 							<value>AV:N/AC:M/Au:N/C:P/I:P/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:M/Au:N/C:P/I:P/A:P|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.2.0 through 2.2.27 and 2.4.1
+					<tags>cvss_base_vector=AV:N/AC:M/Au:N/C:P/I:P/A:P|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.2.0 through 2.2.27 and 2.4.1
   through 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
@@ -2308,7 +2308,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.2.0 through 2.2.31 and 2.4.1
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.2.0 through 2.2.31 and 2.4.1
   through 2.4.23.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
@@ -2641,7 +2641,7 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.38 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.38 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2019-0220"></ref>
@@ -2780,8 +2780,8 @@ path / port:       8080/tcp
 							<value>AV:N/AC:L/Au:N/C:P/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:P/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Any web application with session handling in cookies.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
-					<solution type="Mitigation">Placeholder solution</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:P/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight with &apos;name&apos;|affected=Any web application with session handling in cookies.|impact=Placeholder impact|solution=Placeholder solution with &apos;name&apos;|vuldetect=Placeholder vuldetect with &apos;name&apos;|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution with &apos;quoted&apos;</solution>
 					<refs>
 						<ref type="url" id="https://www.rfc-editor.org/rfc/rfc6265#section-5.2.6"></ref>
 						<ref type="url" id="https://owasp.org/www-community/HttpOnly"></ref>
@@ -2936,7 +2936,7 @@ path / port:       8080/tcp
 							<value>AV:N/AC:L/Au:N/C:N/I:N/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
 					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2014-3583"></ref>
@@ -3079,7 +3079,7 @@ path / port:       8080/tcp
 						</severity>
 					</severities>
 					<tags>cvss_base_vector=AV:A/AC:L/Au:N/C:P/I:P/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Hosts / applications which doesn&apos;t enforce the transmission of sensitive data via an
-  encrypted SSL/TLS connection.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=Workaround</tags>
+  encrypted SSL/TLS connection.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect with &apos;name&apos;|solution_type=Workaround</tags>
 					<solution type="Workaround">Placeholder solution</solution>
 					<refs>
 						<ref type="url" id="https://www.owasp.org/index.php/Top_10_2013-A2-Broken_Authentication_and_Session_Management"></ref>
@@ -3127,8 +3127,8 @@ http://10.20.0.125:8080/login.php:password
 							<value>AV:N/AC:H/Au:N/C:P/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:H/Au:N/C:P/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=TCP implementations that implement RFC1323/RFC7323.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
-					<solution type="Mitigation">Placeholder solution</solution>
+					<tags>cvss_base_vector=AV:N/AC:H/Au:N/C:P/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=TCP implementations that implement RFC1323/RFC7323.|impact=Placeholder impact|solution=Placeholder solution with &apos;name&apos;|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution with &apos;quoted&apos;</solution>
 					<refs>
 						<ref type="url" id="https://datatracker.ietf.org/doc/html/rfc1323"></ref>
 						<ref type="url" id="https://datatracker.ietf.org/doc/html/rfc7323"></ref>

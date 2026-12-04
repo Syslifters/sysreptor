@@ -39,9 +39,9 @@
         <TITLE><![CDATA[DNS Host Name]]></TITLE>
         <LAST_UPDATE><![CDATA[2018-01-04T17:39:37Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -54,7 +54,7 @@
         <TITLE><![CDATA[Traceroute]]></TITLE>
         <LAST_UPDATE><![CDATA[2003-05-09T18:28:51Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -77,9 +77,9 @@
         <TITLE><![CDATA[Target Network Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-08-15T21:12:37Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -92,9 +92,9 @@ Amazon Data Services Ireland Limited AMAZON-DUB]]></RESULT>
         <TITLE><![CDATA[Internet Service Provider]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-09-27T19:31:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -107,9 +107,9 @@ African Network Information Center]]></RESULT>
         <TITLE><![CDATA[Host Names Found]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-08-27T03:28:53Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -122,9 +122,9 @@ ec2-34-249-203-140.eu-west-1.compute.amazonaws.com	FQDN]]></RESULT>
         <TITLE><![CDATA[Host Scan Time - Scanner]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-09-15T18:02:52Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -139,9 +139,9 @@ End time: Mon, Nov 18 2024, 23:20:38 GMT]]></RESULT>
         <TITLE><![CDATA[Scan Activity per Port]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-06-24T12:42:21Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -156,7 +156,7 @@ TCP	443	 4:24:06]]></RESULT>
         <TITLE><![CDATA[ICMP Replies Received]]></TITLE>
         <LAST_UPDATE><![CDATA[2003-01-16T20:14:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -168,9 +168,9 @@ Time Exceeded (type=11 code=0)	(Various)	Time Exceeded]]></RESULT>
         <TITLE><![CDATA[IP ID Values Randomness]]></TITLE>
         <LAST_UPDATE><![CDATA[2006-07-27T21:45:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -182,9 +182,9 @@ Duration: 33 milli seconds]]></RESULT>
         <TITLE><![CDATA[Host Uptime Based on TCP TimeStamp Option]]></TITLE>
         <LAST_UPDATE><![CDATA[2007-05-29T18:56:36Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -196,9 +196,9 @@ The TCP timestamps from the host are in units of 1 milliseconds.]]></RESULT>
         <TITLE><![CDATA[Degree of Randomness of TCP Initial Sequence Numbers]]></TITLE>
         <LAST_UPDATE><![CDATA[2004-11-19T21:53:59Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -211,9 +211,9 @@ The TCP timestamps from the host are in units of 1 milliseconds.]]></RESULT>
         <TITLE><![CDATA[DEFLATE Data Compression Algorithm Used for HTTPS]]></TITLE>
         <LAST_UPDATE><![CDATA[2013-08-10T00:02:05Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -244,9 +244,9 @@ _1F_8B_08_00_00_00_00_00_00_FF_F3_CC+K_CC_C9LQ_C8_C8/._01_00c_84_A_0C]]></RESULT
         <TITLE><![CDATA[Default Web Page]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-03-16T03:30:26Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -276,9 +276,9 @@ Location: https://ginandjuice.shop:443/
         <TITLE><![CDATA[Default Web Page ( Follow HTTP Redirection)]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-11-05T13:13:22Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -310,9 +310,9 @@ Location: https://ginandjuice.shop:443/
         <TITLE><![CDATA[Links Rejected By Crawl Scope or Exclusion List]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-02-07T16:48:28Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -332,9 +332,9 @@ Links rejected during the test phase not reported due to volume of links.]]></RE
         <TITLE><![CDATA[Scan Diagnostics]]></TITLE>
         <LAST_UPDATE><![CDATA[2009-01-16T18:02:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -420,9 +420,9 @@ HTML form authentication unavailable, no WEBAPP entry found]]></RESULT>
         <TITLE><![CDATA[External Links Discovered]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:30:56Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -436,9 +436,9 @@ https://portswigger.net/web-security]]></RESULT>
         <TITLE><![CDATA[Business logic abuse potential due to presence of external domains detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-21T20:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -450,9 +450,9 @@ portswigger.net]]></RESULT>
         <TITLE><![CDATA[Links Crawled]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-27T21:11:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -489,9 +489,9 @@ http://ginandjuice.shop/]]></RESULT>
         <TITLE><![CDATA[Cookies Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:46:27Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -506,9 +506,9 @@ session=Rdq9irSHcyjDY3TdRGYmC1KVgqrtpv6C; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[Profanity Detected in Website Content]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-05-27T12:39:06Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -528,9 +528,9 @@ Comment: Profanity Detected in Website Content at PORT: 443]]></RESULT>
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -541,9 +541,9 @@ Comment: Profanity Detected in Website Content at PORT: 443]]></RESULT>
         <TITLE><![CDATA[HTTP Response Method and Header Information Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-20T12:24:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -574,9 +574,9 @@ Location: https://ginandjuice.shop:443/]]></RESULT>
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -592,9 +592,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[Web Server Supports HTTP Request Pipelining]]></TITLE>
         <LAST_UPDATE><![CDATA[2005-02-23T00:25:38Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE<p><a href="https://example.com/ref">Placeholder link</a></p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -642,9 +642,9 @@ Location: https://34.249.203.140:443/Q_Evasive/
         <TITLE><![CDATA[Links Rejected By Crawl Scope or Exclusion List]]></TITLE>
         <LAST_UPDATE><![CDATA[2022-02-07T16:48:28Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -664,9 +664,9 @@ Links rejected during the test phase not reported due to volume of links.]]></RE
         <TITLE><![CDATA[Scan Diagnostics]]></TITLE>
         <LAST_UPDATE><![CDATA[2009-01-16T18:02:19Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -752,9 +752,9 @@ HTML form authentication unavailable, no WEBAPP entry found]]></RESULT>
         <TITLE><![CDATA[External Links Discovered]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:30:56Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -768,9 +768,9 @@ https://portswigger.net/web-security]]></RESULT>
         <TITLE><![CDATA[Business logic abuse potential due to presence of external domains detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-21T20:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -782,9 +782,9 @@ portswigger.net]]></RESULT>
         <TITLE><![CDATA[Links Crawled]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-27T21:11:30Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -819,9 +819,9 @@ https://ginandjuice.shop/my-account]]></RESULT>
         <TITLE><![CDATA[Cookies Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-02-19T18:46:27Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -838,7 +838,7 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[List of Web Directories]]></TITLE>
         <LAST_UPDATE><![CDATA[2004-09-10T23:40:57Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -872,9 +872,9 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -891,9 +891,9 @@ session=YpqNu1WrFIIpGyjQxunKeBC9wdY17e1R; path=/; domain=ginandjuice.shop; SameS
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -907,9 +907,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[HTTP Public-Key-Pins Security Header Not Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-07-12T15:16:39Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -923,9 +923,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[HTTP Response Method and Header Information Collected]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-07-20T12:24:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -959,9 +959,9 @@ X-Frame-Options: SAMEORIGIN]]></RESULT>
             <URL><![CDATA[https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy]]></URL>
           </VENDOR_REFERENCE>
         </VENDOR_REFERENCE_LIST>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -977,9 +977,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[SSL Session Caching Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-03-19T22:48:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -990,9 +990,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[SSL Certificate will expire within next six months]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-11-14T18:55:13Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1003,9 +1003,9 @@ Connection: Keep-Alive]]></RESULT>
         <TITLE><![CDATA[Secure Sockets Layer (SSL) Certificate Transparency Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-06-08T21:07:04Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1020,9 +1020,9 @@ Certificate	no	(unknown)	(unknown)	e6d2316340778cc1104106d771b9cec1d240f6968486f
         <TITLE><![CDATA[TLS Secure Renegotiation Extension Support Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2016-03-21T16:40:23Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1033,9 +1033,9 @@ Certificate	no	(unknown)	(unknown)	e6d2316340778cc1104106d771b9cec1d240f6968486f
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Invalid Protocol Version Tolerance]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-07-12T23:14:58Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1051,9 +1051,9 @@ my version	target version
         <TITLE><![CDATA[SSL Server Information Retrieval]]></TITLE>
         <LAST_UPDATE><![CDATA[2016-05-24T21:02:48Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1079,9 +1079,9 @@ TLSv1.3 PROTOCOL IS DISABLED]]></RESULT>
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Key Exchange Methods]]></TITLE>
         <LAST_UPDATE><![CDATA[2023-02-01T23:14:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1109,9 +1109,9 @@ ECDHE-RSA-AES128-SHA256	ECDHE	secp521r1	521	yes	260	low]]></RESULT>
         <TITLE><![CDATA[Secure Sockets Layer/Transport Layer Security (SSL/TLS) Protocol Properties]]></TITLE>
         <LAST_UPDATE><![CDATA[2021-06-09T04:32:38Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[<p>Placeholder CONSEQUENCE</p><p>Additional placeholder paragraph.</p><ul><li>List item one</li><li>List item two</li></ul>]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1132,9 +1132,9 @@ SCT extension	no]]></RESULT>
         <TITLE><![CDATA[SSL Certificate - Information]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-03-07T22:23:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1456,9 +1456,9 @@ countryName	US
         <TITLE><![CDATA[Default Web Page]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-03-16T03:30:26Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1646,9 +1646,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Default Web Page ( Follow HTTP Redirection)]]></TITLE>
         <LAST_UPDATE><![CDATA[2020-11-05T13:13:22Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1838,9 +1838,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Web Server HTTP Protocol Versions]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-10-02T12:23:02Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1855,9 +1855,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Open TCP Services List]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-07-11T12:26:33Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION<p><a href="https://example.com/ref">Placeholder link</a></p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1872,9 +1872,9 @@ This is a deliberately vulnerable web application designed for testing web&amp;n
         <TITLE><![CDATA[Firewall Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2019-04-22T02:37:57Z]]></LAST_UPDATE>
         <PCI_FLAG>0</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[Placeholder DIAGNOSIS]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[Placeholder SOLUTION]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />
@@ -1905,9 +1905,9 @@ No response has been received when any of these ports are probed.
             <URL><![CDATA[http://www.securityfocus.com/bid/1499]]></URL>
           </BUGTRAQ_ID>
         </BUGTRAQ_ID_LIST>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/><p>Entities: &quot;quoted&quot;</p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p><p>Entities: &quot;quoted&quot;</p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY>
             <EXPLT_SRC>
@@ -2031,9 +2031,9 @@ No response has been received when any of these ports are probed.
         <TITLE><![CDATA[HTTP Security Header Not Detected]]></TITLE>
         <LAST_UPDATE><![CDATA[2024-08-27T12:23:04Z]]></LAST_UPDATE>
         <PCI_FLAG>1</PCI_FLAG>
-        <DIAGNOSIS>Placeholder DIAGNOSIS</DIAGNOSIS>
-        <CONSEQUENCE>Placeholder CONSEQUENCE</CONSEQUENCE>
-        <SOLUTION>Placeholder SOLUTION</SOLUTION>
+        <DIAGNOSIS><![CDATA[<p>Placeholder DIAGNOSIS</p><p>Additional placeholder paragraph.</p>Placeholder DIAGNOSIS<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p>]]></DIAGNOSIS>
+        <CONSEQUENCE><![CDATA[Placeholder CONSEQUENCE]]></CONSEQUENCE>
+        <SOLUTION><![CDATA[<p>Placeholder SOLUTION with <b>bold</b> text</p><p>Additional placeholder paragraph.</p>Placeholder SOLUTION<br/>More placeholder text<br/><p><a href="https://example.com/ref">Placeholder link</a></p><p>Entities: &quot;quoted&quot;</p>]]></SOLUTION>
         <CORRELATION>
           <EXPLOITABILITY />
           <MALWARE />

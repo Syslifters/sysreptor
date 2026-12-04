@@ -13,7 +13,7 @@
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -357,7 +357,7 @@
 							
 						</instances>
 						<count>34</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>200</cweid>
@@ -375,7 +375,7 @@
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -1900,7 +1900,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 							
 						</instances>
 						<count>117</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined: &lt;/p&gt;&lt;p&gt;script-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src, prefetch-src, form-action&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;The directive(s): form-action are among the directives that do not fallback to default-src, missing/excluding them is the same as allowing anything.&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;http://www.w3.org/TR/CSP2/&lt;/p&gt;&lt;p&gt;http://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;http://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;http://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/shapesecurity/salvation&lt;/p&gt;&lt;p&gt;https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_wide_variety_of_resources&lt;/p&gt;</reference>
 						<cweid>693</cweid>
@@ -1918,7 +1918,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -3092,7 +3092,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 							
 						</instances>
 						<count>117</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;script-src includes unsafe-inline.&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;http://www.w3.org/TR/CSP2/&lt;/p&gt;&lt;p&gt;http://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;http://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;http://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/shapesecurity/salvation&lt;/p&gt;&lt;p&gt;https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_wide_variety_of_resources&lt;/p&gt;</reference>
 						<cweid>693</cweid>
@@ -3110,7 +3110,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -4334,7 +4334,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 							
 						</instances>
 						<count>122</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;style-src includes unsafe-inline.&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;http://www.w3.org/TR/CSP2/&lt;/p&gt;&lt;p&gt;http://www.w3.org/TR/CSP/&lt;/p&gt;&lt;p&gt;http://caniuse.com/#search=content+security+policy&lt;/p&gt;&lt;p&gt;http://content-security-policy.com/&lt;/p&gt;&lt;p&gt;https://github.com/shapesecurity/salvation&lt;/p&gt;&lt;p&gt;https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_wide_variety_of_resources&lt;/p&gt;</reference>
 						<cweid>693</cweid>
@@ -4352,7 +4352,7 @@ The directive(s): form-action are among the directives that do not fallback to d
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -4372,7 +4372,7 @@ CVE-2012-6708
 							
 						</instances>
 						<count>1</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;CVE-2020-11023&lt;/p&gt;&lt;p&gt;CVE-2020-11022&lt;/p&gt;&lt;p&gt;CVE-2015-9251&lt;/p&gt;&lt;p&gt;CVE-2019-11358&lt;/p&gt;&lt;p&gt;CVE-2020-7656&lt;/p&gt;&lt;p&gt;CVE-2012-6708&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2012-6708&lt;/p&gt;&lt;p&gt;https://github.com/jquery/jquery/issues/2432&lt;/p&gt;&lt;p&gt;http://research.insecurelabs.org/jquery/test/&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2019-11358&lt;/p&gt;&lt;p&gt;https://bugs.jquery.com/ticket/11974&lt;/p&gt;&lt;p&gt;https://github.com/jquery/jquery.com/issues/162&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-7656&lt;/p&gt;&lt;p&gt;http://blog.jquery.com/2016/01/08/jquery-2-2-and-1-12-released/&lt;/p&gt;&lt;p&gt;http://bugs.jquery.com/ticket/11290&lt;/p&gt;&lt;p&gt;https://blog.jquery.com/2019/04/10/jquery-3-4-0-released/&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2015-9251&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-q4m3-2j7h-f7xw&lt;/p&gt;&lt;p&gt;https://github.com/jquery/jquery/commit/753d591aea698e57d6db58c9f722cd0808619b1b&lt;/p&gt;&lt;p&gt;https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</reference>
 						<cweid>829</cweid>
@@ -4396,7 +4396,7 @@ CVE-2012-6708
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;&lt;p&gt;Entities: &apos;apostrophe&apos;&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -4550,7 +4550,7 @@ CVE-2012-6708
 							
 						</instances>
 						<count>15</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;&lt;p&gt;Entities: &apos;apostrophe&apos; &quot;quoted&quot;&lt;/p&gt;</solution>
 						<otherinfo></otherinfo>
 						<reference>&lt;p&gt;http://projects.webappsec.org/Cross-Site-Scripting&lt;/p&gt;&lt;p&gt;http://cwe.mitre.org/data/definitions/79.html&lt;/p&gt;</reference>
 						<cweid>79</cweid>
@@ -4568,7 +4568,7 @@ CVE-2012-6708
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;&lt;p&gt;Entities: &apos;apostrophe&apos; &quot;quoted&quot;&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -4662,7 +4662,7 @@ CVE-2012-6708
 							
 						</instances>
 						<count>9</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;&lt;p&gt;Entities: &apos;apostrophe&apos; &quot;quoted&quot;&lt;/p&gt;</solution>
 						<otherinfo></otherinfo>
 						<reference>&lt;p&gt;http://projects.webappsec.org/Path-Traversal&lt;/p&gt;&lt;p&gt;http://cwe.mitre.org/data/definitions/22.html&lt;/p&gt;</reference>
 						<cweid>22</cweid>
@@ -4680,7 +4680,7 @@ CVE-2012-6708
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -4708,7 +4708,7 @@ The vulnerability was detected by successfully restricting the data originally r
 							
 						</instances>
 						<count>2</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;&lt;p&gt;Entities: &apos;apostrophe&apos;&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;The original page results were successfully replicated using the expression [13-2] as the parameter value&lt;/p&gt;&lt;p&gt;The parameter value being modified was stripped from the HTML output for the purposes of the comparison&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html&lt;/p&gt;</reference>
 						<cweid>89</cweid>
@@ -4726,7 +4726,7 @@ The vulnerability was detected by successfully restricting the data originally r
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -5990,7 +5990,7 @@ The vulnerability was detected by successfully restricting the data originally r
 							
 						</instances>
 						<count>126</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>200</cweid>
@@ -6008,7 +6008,7 @@ The vulnerability was detected by successfully restricting the data originally r
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -7072,7 +7072,7 @@ The vulnerability was detected by successfully restricting the data originally r
 							
 						</instances>
 						<count>106</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;Web server identified: Apache 2&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;https://cwe.mitre.org/data/definitions/548.html&lt;/p&gt;</reference>
 						<cweid>548</cweid>
@@ -7090,7 +7090,7 @@ The vulnerability was detected by successfully restricting the data originally r
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -7284,7 +7284,7 @@ http://localhost/index.php?page=login.phpThe context was:
 							
 						</instances>
 						<count>10</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;The response to the following request over HTTP included an HTTPS form tag action attribute value:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;http://localhostThe context was:&lt;/p&gt;&lt;p&gt;&lt;/p&gt;&lt;p&gt;&lt;form action=&quot;https://www.paypal.com/cgi-bin/webscr&quot; method=&quot;post&quot; target=&quot;_blank&quot;&gt;&lt;/p&gt;&lt;p&gt;					&lt;input type=&quot;hidden&quot; name=&quot;cmd&quot; value=&quot;_s-xclick&quot;&gt;&lt;/p&gt;&lt;p&gt;					&lt;input type=&quot;hidden&quot; name=&quot;hosted_button_id&quot; value=&quot;45R3YEXENU97S&quot;&gt;&lt;/p&gt;&lt;p&gt;					&lt;input type=&quot;image&quot; src=&quot;https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif&quot; name=&quot;submit&quot; alt=&quot;Donate Today!&quot;&gt;&lt;/p&gt;&lt;p&gt;					&lt;img alt=&quot;&quot; src=&quot;https://www.paypalobjects.com/en_US/i/scr/pixel.gif&quot; width=&quot;1&quot; height=&quot;1&quot;&gt;&lt;/p&gt;&lt;p&gt;				&lt;/form&gt;&lt;/p&gt;</otherinfo>
 						<reference></reference>
 						<cweid>319</cweid>
@@ -7302,7 +7302,7 @@ http://localhost/index.php?page=login.phpThe context was:
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Placeholder desc</desc>
+						<desc>&lt;p&gt;Placeholder desc&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</desc>
 						<instances>
 							
 								<instance>
@@ -7338,7 +7338,7 @@ CVE-2012-6708
 							
 						</instances>
 						<count>2</count>
-						<solution>Placeholder solution</solution>
+						<solution>&lt;p&gt;Placeholder solution&lt;/p&gt;&lt;p&gt;Additional placeholder paragraph.&lt;/p&gt;</solution>
 						<otherinfo>&lt;p&gt;CVE-2011-4969&lt;/p&gt;&lt;p&gt;CVE-2020-11023&lt;/p&gt;&lt;p&gt;CVE-2020-11022&lt;/p&gt;&lt;p&gt;CVE-2019-11358&lt;/p&gt;&lt;p&gt;CVE-2020-7656&lt;/p&gt;&lt;p&gt;CVE-2012-6708&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</otherinfo>
 						<reference>&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2012-6708&lt;/p&gt;&lt;p&gt;http://research.insecurelabs.org/jquery/test/&lt;/p&gt;&lt;p&gt;https://bugs.jquery.com/ticket/9521&lt;/p&gt;&lt;p&gt;http://bugs.jquery.com/ticket/11290&lt;/p&gt;&lt;p&gt;https://blog.jquery.com/2019/04/10/jquery-3-4-0-released/&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2019-11358&lt;/p&gt;&lt;p&gt;https://github.com/advisories/GHSA-q4m3-2j7h-f7xw&lt;/p&gt;&lt;p&gt;https://github.com/jquery/jquery/commit/753d591aea698e57d6db58c9f722cd0808619b1b&lt;/p&gt;&lt;p&gt;https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/&lt;/p&gt;&lt;p&gt;https://github.com/jquery/jquery.com/issues/162&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2020-7656&lt;/p&gt;&lt;p&gt;https://nvd.nist.gov/vuln/detail/CVE-2011-4969&lt;/p&gt;&lt;p&gt;&lt;/p&gt;</reference>
 						<cweid>829</cweid>

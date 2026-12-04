@@ -7853,7 +7853,13 @@
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
 <agent>all</agent>
 <always_run>1</always_run>
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2023/07/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -7904,7 +7910,14 @@ Scan for malware : no
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10180" pluginName="Ping the remote host" pluginFamily="Port scanners">
-<description>Placeholder description</description>
+<description>Placeholder description covering scan metadata.
+
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+
+  Additional placeholder paragraph.</description>
 <fname>ping_host.nasl</fname>
 <plugin_modification_date>2023/07/31</plugin_modification_date>
 <plugin_name>Ping the remote host</plugin_name>
