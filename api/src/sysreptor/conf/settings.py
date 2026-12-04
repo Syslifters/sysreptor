@@ -168,7 +168,7 @@ REST_FRAMEWORK = {
         *(['rest_framework.renderers.BrowsableAPIRenderer'] if ENABLE_BROWSABLE_API else []),
     ],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.CursorPagination',
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_SCHEMA_CLASS': 'sysreptor.utils.schema.AutoSchema',
     'EXCEPTION_HANDLER': 'sysreptor.utils.api.exception_handler',
     'PAGE_SIZE': 100,
     'UNICODE_JSON': False,
@@ -187,7 +187,9 @@ SPECTACULAR_SETTINGS = {
     'ENUM_NAME_OVERRIDES': {
         'Language': 'sysreptor.pentests.models.Language',
         'ProjectTypeScope': 'sysreptor.pentests.models.ProjectTypeScope',
-        'ProjectTypeScopeCreate': ['global', 'private'],
+        'ProjectTypeScopeCreate': [('global', 'Global'), ('private', 'Private')],
+        'CommentStatus': 'sysreptor.pentests.models.CommentStatus',
+        'NoteType': 'sysreptor.pentests.models.NoteType',
     },
 }
 

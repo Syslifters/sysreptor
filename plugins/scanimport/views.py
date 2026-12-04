@@ -1,4 +1,5 @@
-from rest_framework import views
+from drf_spectacular.utils import extend_schema
+from rest_framework import serializers, views
 from rest_framework.response import Response
 from sysreptor.pentests.views import ProjectSubresourceMixin
 
@@ -7,6 +8,7 @@ from .serializers import ScanImportSerializer
 
 
 class ListAvailableImportersView(views.APIView):
+    @extend_schema(responses=serializers.ListSerializer(child=serializers.CharField()))
     def get(self, request, *args, **kwargs):
         return Response(['auto'] + [i.id for i in registry.importers])
 

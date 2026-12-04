@@ -25,6 +25,25 @@ class JiraIssueSerializer(serializers.Serializer):
         return finding
 
 
+class JiraProjectSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    key = serializers.CharField()
+    name = serializers.CharField()
+
+
+class JiraProjectsResponseSerializer(serializers.Serializer):
+    projects = JiraProjectSerializer(many=True)
+
+
+class JiraIssueTypeSerializer(serializers.Serializer):
+    id = serializers.CharField()
+    name = serializers.CharField()
+
+
+class JiraIssueTypesResponseSerializer(serializers.Serializer):
+    issueTypes = JiraIssueTypeSerializer(many=True)
+
+
 class JiraExportSerializer(serializers.Serializer):
     jira_project = serializers.CharField(validators=[validate_jira_project_id_or_key])
     issue_type = serializers.CharField()

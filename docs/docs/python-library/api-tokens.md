@@ -25,10 +25,6 @@ curl -H "Authorization: Bearer <token>" \
 
 Tokens cannot be edited after creation. To change name, expiry, or scope, revoke the token and create a replacement.
 
-No API token (regardless of permissions) is allowed to manage other API tokens, MFA methods, identities, or archiving public keys; change passwords; or enable or disable admin mode. Use a web session for those operations.
-
-Administrators and User Managers can inspect and revoke other users' tokens in user management.
-
 
 ## Token permissions
 

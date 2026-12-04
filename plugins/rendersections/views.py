@@ -1,5 +1,6 @@
 from asgiref.sync import sync_to_async
 from django.db.models import Prefetch, aprefetch_related_objects
+from drf_spectacular.utils import extend_schema
 from lxml import etree
 from rest_framework import permissions, status
 from rest_framework.response import Response
@@ -7,10 +8,11 @@ from rest_framework.settings import api_settings
 from sysreptor.pentests.models import PentestFinding
 from sysreptor.pentests.permissions import ProjectPermissions
 from sysreptor.pentests.rendering.entry import render_pdf, render_pdf_task
+from sysreptor.pentests.serializers.common import PdfResponseSerializer
 from sysreptor.pentests.views import ProjectSubresourceMixin
 from sysreptor.utils.api import GenericAPIViewAsync
 
-from .serializers import RenderSectionsSerializer
+from .serializers import ChoosableSectionSerializer, RenderSectionsSerializer
 
 RENDERSECTIONS_ATTRIBUTE = 'data-sysreptor-rendersections'
 RENDERSECTIONS_SELECTOR_ALWAYS = f"@{RENDERSECTIONS_ATTRIBUTE}='always'"
@@ -164,6 +166,7 @@ class GetSectionsView(ProjectSubresourceMixin, GenericAPIViewAsync):
 
         return sections
 
+    @extend_schema(responses={200: ChoosableSectionSerializer(many=True), 400: PdfResponseSerializer})
     async def get(self, request, *args, **kwargs):
         project = await sync_to_async(self.get_project)()
 
