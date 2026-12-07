@@ -11,6 +11,7 @@ from django.middleware import csrf
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
 from django.utils.log import log_response
+from rest_framework.permissions import SAFE_METHODS
 from whitenoise.middleware import WhiteNoiseMiddleware
 
 from sysreptor.utils import license
@@ -45,20 +46,24 @@ class CsrfMiddleware(deprecation.MiddlewareMixin):
         """
         Return None if the request is allowed, otherwise the reason for rejecting it.
         """
-        if getattr(request, '_dont_enforce_csrf_checks', False):
+        if getattr(request, '_dont_enforce_csrf_checks', False) or request.method in SAFE_METHODS:
             return None
 
-        # Allow methods and content types that cannot be sent cross-origin without a CORS preflight request
-        content_type, _ = parse_header_parameters(request.META.get('CONTENT_TYPE') or '')
-        if request.method != 'POST' or content_type not in cls.SIMPLE_CONTENT_TYPES:
-            return None
+        # Browsers send Sec-Fetch-Site: check all unsafe requests, regardless of method and content type.
+        # Without Sec-Fetch-Site (non-browser clients, old browsers): allow methods and content types
+        # that cannot be sent cross-origin without a CORS preflight request.
+        sec_fetch_site = request.META.get('HTTP_SEC_FETCH_SITE')
+        if sec_fetch_site is None:
+            content_type, _ = parse_header_parameters(request.META.get('CONTENT_TYPE') or '')
+            if request.method != 'POST' or content_type not in cls.SIMPLE_CONTENT_TYPES:
+                return None
 
         try:
             host = request.get_host()
         except DisallowedHost:
             host = None
         if cls.is_same_origin(
-            sec_fetch_site=request.META.get('HTTP_SEC_FETCH_SITE'),
+            sec_fetch_site=sec_fetch_site,
             origin=request.META.get('HTTP_ORIGIN'),
             scheme=request.scheme,
             host=host,

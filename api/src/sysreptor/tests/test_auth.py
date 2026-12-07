@@ -1182,6 +1182,37 @@ class TestCsrfProtection:
             assert res.status_code == 403
             assert 'CSRF' in str(res.data)
 
+    @pytest.mark.parametrize(('method', 'sec_fetch_site', 'allowed'), [
+        # Without Sec-Fetch-Site (non-browser clients): requests that need a CORS preflight are allowed
+        ('get', None, True),
+        ('post', None, True),
+        ('patch', None, True),
+        ('delete', None, True),
+        # Browsers: Sec-Fetch-Site is checked regardless of method and content type
+        ('get', 'none', True),
+        ('options', None, True),
+        ('post', 'same-origin', True),
+        ('patch', 'same-origin', True),
+        ('delete', 'same-origin', True),
+        ('post', 'same-site', False),
+        ('post', 'cross-site', False),
+        ('patch', 'cross-site', False),
+        ('delete', 'cross-site', False),
+        # Safe methods are not checked
+        ('get', 'cross-site', True),
+    ])
+    def test_sec_fetch_site_json(self, method, sec_fetch_site, allowed):
+        note_id = self.client.post(self.csrf_url, data={'title': 'note'}, format='json').data['id']
+        url = self.csrf_url if method in ['get', 'post'] else \
+            reverse('usernotebookpage-detail', kwargs={'pentestuser_pk': 'self', 'id': note_id})
+        headers = {'HTTP_SEC_FETCH_SITE': sec_fetch_site} if sec_fetch_site else {}
+        res = getattr(self.client, method)(url, data={'title': 'json'} if method != 'get' else None, format='json', **headers)
+        if allowed:
+            assert res.status_code in [200, 201, 204], res.data
+        else:
+            assert res.status_code == 403
+            assert 'CSRF' in str(res.data)
+
     @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
     @pytest.mark.parametrize(('headers', 'with_csrf_token', 'allowed'), [
         # Origin fallback (no Sec-Fetch-Site)
