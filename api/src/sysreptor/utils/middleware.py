@@ -1,65 +1,80 @@
+import logging
 from datetime import timedelta
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 from channels.security.websocket import OriginValidator, WebsocketDenier
 from django.conf import settings
 from django.core.exceptions import DisallowedHost
 from django.http import HttpResponseNotFound
-from django.middleware.csrf import CsrfViewMiddleware
+from django.middleware import csrf
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
+from django.utils.log import log_response
 from whitenoise.middleware import WhiteNoiseMiddleware
 
 from sysreptor.utils import license
 from sysreptor.utils.static_files import get_static_file_plugin, is_html_file
 
 
-class CustomCsrfMiddleware(CsrfViewMiddleware):
-    def process_view(self, request, *args, **kwargs):
-        # Skip CSRF checks for requests that cannot be sent cross-origin without a preflight request
-        raw_content_type = request.META.get('CONTENT_TYPE', request.META.get('HTTP_CONTENT_TYPE', '')) or ''
-        content_type, _ = parse_header_parameters(raw_content_type)
-        if content_type not in ['application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain', ''] or \
-           request.method != 'POST':
+class CsrfMiddleware(deprecation.MiddlewareMixin):
+    """
+    CSRF protection based on the Sec-Fetch-Site and Origin headers. CSRF tokens are not used.
+    Replaces django.middleware.csrf.CsrfViewMiddleware.
+    DRF views are csrf_exempt; sysreptor.users.auth.SessionAuthentication calls check_request() for them.
+    """
+
+    REASON_NOT_SAME_ORIGIN = 'Origin checking failed - request is not same-origin.'
+    # Content types that browsers send cross-origin without a CORS preflight request
+    SIMPLE_CONTENT_TYPES = frozenset({'application/x-www-form-urlencoded', 'multipart/form-data', 'text/plain', ''})
+    logger = logging.getLogger('django.security.csrf')
+
+    def process_view(self, request, callback, callback_args, callback_kwargs):
+        if getattr(callback, 'csrf_exempt', False):
             return None
 
-        # Skip CSRF checks for same-origin browser requests where Origin matches Host.
-        # Cross-site / sibling-origin form posts still require full CSRF validation.
-        if self.check_origin_is_host(request):
+        reason = self.check_request(request)
+        if not reason:
+            return None
+        response = csrf._get_failure_view()(request, reason=reason)
+        log_response('Forbidden (%s): %s', reason, request.path, response=response, request=request, logger=self.logger)
+        return response
+
+    @classmethod
+    def check_request(cls, request):
+        """
+        Return None if the request is allowed, otherwise the reason for rejecting it.
+        """
+        if getattr(request, '_dont_enforce_csrf_checks', False):
             return None
 
-        return super().process_view(request, *args, **kwargs)
+        # Allow methods and content types that cannot be sent cross-origin without a CORS preflight request
+        content_type, _ = parse_header_parameters(request.META.get('CONTENT_TYPE') or '')
+        if request.method != 'POST' or content_type not in cls.SIMPLE_CONTENT_TYPES:
+            return None
 
-    def check_origin_is_host(self, request):
-        """
-        Check if the Origin header is the same as the Host header.
-        If they are equal, this means that the request was sent same-origin.
-        """
-        origin = request.META.get('HTTP_ORIGIN')
-        if not origin:
-            return False
+        # Sec-Fetch-Site is set by the browser and cannot be modified by JS. If present, it is authoritative,
+        # even if Origin matches Host. Fall back to Origin for browsers that do not send Sec-Fetch-Site.
+        sec_fetch_site = request.META.get('HTTP_SEC_FETCH_SITE')
+        if sec_fetch_site is not None:
+            is_same_origin = sec_fetch_site == 'same-origin'
+        else:
+            is_same_origin = cls._origin_matches_host(request)
+        if is_same_origin:
+            return None
+        return cls.REASON_NOT_SAME_ORIGIN
 
-        try:
-            host = request.get_host()
-        except DisallowedHost:
-            return False
-
-        # Check if Origin header is exacly the same as Host header.
-        # Do not use django CSRF_TRUSTED_ORIGINS here
-        allowed_origin = f"{'https' if request.is_secure() else 'http'}://{host}"
-        return origin == allowed_origin
-
-    def _origin_verified(self, request):
-        if super()._origin_verified(request):
-            return True
+    @staticmethod
+    def _origin_matches_host(request):
+        def normalize(url):
+            parts = urlsplit(url)
+            return parts.scheme, parts.hostname, parts.port or {'http': 80, 'https': 443}.get(parts.scheme)
 
         try:
-            parsed_origin = urlparse(request.META["HTTP_ORIGIN"])
-        except ValueError:
+            origin = normalize(request.META.get('HTTP_ORIGIN', ''))
+            host = normalize(f'{request.scheme}://{request.get_host()}')
+        except (ValueError, DisallowedHost):
             return False
-
-        # Allow skipping origin checks
-        return parsed_origin.scheme + '://*' in settings.CSRF_TRUSTED_ORIGINS
+        return origin[1] is not None and origin == host
 
 
 class ExtendSessionMiddleware(deprecation.MiddlewareMixin):

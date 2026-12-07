@@ -39,7 +39,6 @@
       target="_blank"
     >
       <input type="hidden" name="key" :value="backupKey" />
-      <input type="hidden" name="csrfmiddlewaretoken" :value="csrftoken" />
     </form>
 
     <s-card title="Backup History" class="mt-8">
@@ -82,7 +81,6 @@ definePageMeta({
 useAppBar({ breadcrumbs: [{ title: 'Backup', to: '/backups/' }] });
 
 const auth = useAuth();
-const csrftoken = useCookie('csrftoken');
 const apiSettings = useApiSettings();
 
 await useAsyncDataE(async () => {

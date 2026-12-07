@@ -44,7 +44,6 @@ REST_FRAMEWORK |= {
 
 
 ALLOWED_HOSTS = ['testserver', 'localhost']
-CSRF_TRUSTED_ORIGINS = ['http://*', 'https://*']
 MFA_FIDO2_RP_ID = ''
 
 ENCRYPTION_KEYS = {}

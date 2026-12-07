@@ -10,7 +10,6 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/stable/ref/settings/
 """
 
-import itertools
 import json
 import shlex
 import socket
@@ -112,7 +111,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'sysreptor.utils.middleware.ExtendSessionMiddleware',
     'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
+    'sysreptor.utils.middleware.CsrfMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'sysreptor.utils.middleware.AdminSessionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -153,7 +152,7 @@ REST_FRAMEWORK = {
     ],
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'sysreptor.users.auth.APITokenAuthentication',
-        'rest_framework.authentication.SessionAuthentication',
+        'sysreptor.users.auth.SessionAuthentication',
     ],
     'DEFAULT_THROTTLE_CLASSES': [
         'sysreptor.utils.throttling.ScopedUserRateThrottle',
@@ -312,7 +311,6 @@ if not MFA_FIDO2_RP_ID and len(ALLOWED_HOSTS) == 1 and '*' not in ALLOWED_HOSTS[
 
 # Allow localhost. Required for docker healthchecks
 ALLOWED_HOSTS += ['localhost', '127.0.0.1', '[::1]']
-CSRF_TRUSTED_ORIGINS = list(itertools.chain(*map(lambda h: [f'https://{h}', f'http://{h}'], ALLOWED_HOSTS)))
 
 
 # Static files (CSS, JavaScript, Images)
@@ -523,14 +521,9 @@ SECURE_REDIRECT_EXEMPT = [r'^api/v1/utils/healthcheck/?$', r'^api/public/utils/h
 SESSION_COOKIE_SECURE = SECURE_SSL_REDIRECT
 CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT
 
-
-# Monkey-Patch django to disable CSRF everywhere
-# CSRF middlware class is used as middleware and internally by DjangoRestFramework
-from django.middleware import csrf
-
-from sysreptor.utils.middleware import CustomCsrfMiddleware
-
-csrf.CsrfViewMiddleware = CustomCsrfMiddleware
+SILENCED_SYSTEM_CHECKS = [
+    'security.W003',  # CSRF: Custom CSRF check is used instead of django's CsrfViewMiddleware
+]
 
 
 # Monkey-Patch pillow and django ImageField to restrict image formats
