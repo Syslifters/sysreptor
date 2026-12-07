@@ -9,7 +9,12 @@ from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
+from rest_framework.settings import api_settings
 from sysreptor.pentests.models import PentestProject
+from sysreptor.pentests.permissions import (
+    ProjectPermissions,
+    ProjectSubresourcePermissions,
+)
 from sysreptor.pentests.views import ProjectSubresourceMixin
 from sysreptor.plugins import configuration
 from sysreptor.utils.api import ViewSetAsync
@@ -307,7 +312,13 @@ async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, 
     return created_issues, failed_issues
 
 
+class JiraPermissions(ProjectSubresourcePermissions):
+    def has_permission(self, request, view):
+        return ProjectPermissions.has_export_permissions(project=view.get_project(), user=request.user)
+
+
 class JiraExportViewSet(ProjectSubresourceMixin, ViewSetAsync):
+    permission_classes = api_settings.DEFAULT_PERMISSION_CLASSES + [JiraPermissions]
     queryset = PentestProject.objects.none()
 
     @extend_schema(responses=JiraProjectsResponseSerializer)

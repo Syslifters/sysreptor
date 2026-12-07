@@ -4,7 +4,7 @@ from django.core.validators import RegexValidator
 from rest_framework import serializers
 
 validate_jira_project_id_or_key = RegexValidator(
-    regex=r'^[A-Za-z0-9_]+$',
+    regex=r'\A[A-Za-z0-9_]+\Z',
     message='Invalid Jira project ID or key.',
 )
 

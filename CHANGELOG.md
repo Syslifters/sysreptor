@@ -7,6 +7,7 @@
 * Plugin `jira`: increase jira request timeouts
 * Plugin `jira`: search jira project list
 * Fix auto-assign current user when creating findings from templates
+* Fix jira plugin permissions
 
 
 ## v2026.113 - 2026-12-02
