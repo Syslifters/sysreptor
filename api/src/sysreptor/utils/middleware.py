@@ -2,10 +2,11 @@ import logging
 from datetime import timedelta
 from urllib.parse import urlsplit
 
-from channels.security.websocket import OriginValidator, WebsocketDenier
+from channels.security.websocket import WebsocketDenier
 from django.conf import settings
 from django.core.exceptions import DisallowedHost
 from django.http import HttpResponseNotFound
+from django.http.request import split_domain_port, validate_host
 from django.middleware import csrf
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
@@ -52,29 +53,44 @@ class CsrfMiddleware(deprecation.MiddlewareMixin):
         if request.method != 'POST' or content_type not in cls.SIMPLE_CONTENT_TYPES:
             return None
 
-        # Sec-Fetch-Site is set by the browser and cannot be modified by JS. If present, it is authoritative,
-        # even if Origin matches Host. Fall back to Origin for browsers that do not send Sec-Fetch-Site.
-        sec_fetch_site = request.META.get('HTTP_SEC_FETCH_SITE')
-        if sec_fetch_site is not None:
-            is_same_origin = sec_fetch_site == 'same-origin'
-        else:
-            is_same_origin = cls._origin_matches_host(request)
-        if is_same_origin:
+        try:
+            host = request.get_host()
+        except DisallowedHost:
+            host = None
+        if cls.is_same_origin(
+            sec_fetch_site=request.META.get('HTTP_SEC_FETCH_SITE'),
+            origin=request.META.get('HTTP_ORIGIN'),
+            scheme=request.scheme,
+            host=host,
+        ):
             return None
         return cls.REASON_NOT_SAME_ORIGIN
 
-    @staticmethod
-    def _origin_matches_host(request):
-        def normalize(url):
-            parts = urlsplit(url)
-            return parts.scheme, parts.hostname, parts.port or {'http': 80, 'https': 443}.get(parts.scheme)
-
-        try:
-            origin = normalize(request.META.get('HTTP_ORIGIN', ''))
-            host = normalize(f'{request.scheme}://{request.get_host()}')
-        except (ValueError, DisallowedHost):
+    @classmethod
+    def is_same_origin(cls, sec_fetch_site, origin, scheme, host):
+        """
+        Check if a request was sent same-origin.
+        sec_fetch_site and origin are the request headers (None if missing).
+        scheme and host are of the request URL (host is None if it is not in ALLOWED_HOSTS).
+        """
+        # Sec-Fetch-Site is set by the browser and cannot be modified by JS. If present, it is authoritative,
+        # even if Origin matches Host. Fall back to Origin for browsers that do not send Sec-Fetch-Site.
+        if sec_fetch_site is not None:
+            return sec_fetch_site == 'same-origin'
+        if not origin or not host:
             return False
-        return origin[1] is not None and origin == host
+        try:
+            origin = cls._normalize_origin(origin)
+            expected = cls._normalize_origin(f'{scheme}://{host}')
+        except ValueError:
+            return False
+        return origin[1] is not None and origin == expected
+
+    @staticmethod
+    def _normalize_origin(url):
+        parts = urlsplit(url)
+        scheme = {'ws': 'http', 'wss': 'https'}.get(parts.scheme, parts.scheme)
+        return scheme, parts.hostname, parts.port or {'http': 80, 'https': 443}.get(scheme)
 
 
 class ExtendSessionMiddleware(deprecation.MiddlewareMixin):
@@ -149,36 +165,37 @@ class StaticFilesMiddleware(WhiteNoiseMiddleware):
             headers['X-Content-Type-Options'] = 'nosniff'
 
 
-class WebsocketOriginValidatorMiddleware(OriginValidator):
+class WebsocketCsrfMiddleware:
+    """
+    CSRF protection for WebSocket connections (cross-site WebSocket hijacking).
+    Uses the same same-origin checks as CsrfMiddleware.
+    Browsers always send the Origin header in WebSocket handshakes. Connections without Origin and
+    Sec-Fetch-Site come from non-browser clients and are allowed.
+    """
+
     def __init__(self, application):
-        super().__init__(application, allowed_origins=settings.ALLOWED_HOSTS)
+        self.application = application
 
     async def __call__(self, scope, receive, send):
-        if '*' in self.allowed_origins:
-            if self.check_origin_is_host(scope):
-                return await self.application(scope, receive, send)
-            else:
-                denier = WebsocketDenier()
-                return await denier(scope, receive, send)
-
-        return await super().__call__(scope, receive, send)
-
-    def check_origin_is_host(self, scope):
-        """
-        Check if the origin header is the same as the host header.
-        If they are equal, this means that the request was sent same-origin.
-
-        Browsers always include the Origin header when establishing websocket connections via the WebSocket API
-        (except from secure contexts, such as file:// URLs where the "Origin: null" is sent).
-        Non-browser clients (e.g. CLI, API clients, etc.) may not send the Origin header.
-        """
-        host = self.get_header(scope, 'host')
-        origin = self.get_header(scope, 'origin')
-        allowed_origin = f"{'https' if scope.get('scheme') == 'wss' else 'http'}://{host}"
-
-        return origin is None or origin == allowed_origin
+        if scope['type'] == 'websocket' and not self.check_scope(scope):
+            return await WebsocketDenier()(scope, receive, send)
+        return await self.application(scope, receive, send)
 
     @staticmethod
-    def get_header(scope, name):
-        return next((header[1].decode() for header in scope.get('headers', []) if header[0] == name.encode()), None)
+    def check_scope(scope):
+        headers = {name.decode('latin1').lower(): value.decode('latin1') for name, value in scope.get('headers', [])}
+        host = headers.get('host') or ''
+        domain, _ = split_domain_port(host)
+        if not domain or not validate_host(domain, settings.ALLOWED_HOSTS):
+            return False
 
+        sec_fetch_site = headers.get('sec-fetch-site')
+        origin = headers.get('origin')
+        if sec_fetch_site is None and origin is None:
+            return True
+        return CsrfMiddleware.is_same_origin(
+            sec_fetch_site=sec_fetch_site,
+            origin=origin,
+            scheme=scope.get('scheme', 'ws'),
+            host=host,
+        )

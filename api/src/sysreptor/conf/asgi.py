@@ -14,7 +14,7 @@ from channels.routing import ProtocolTypeRouter, URLRouter
 from django.conf import settings
 from django.core.asgi import get_asgi_application
 
-from sysreptor.utils.middleware import WebsocketOriginValidatorMiddleware
+from sysreptor.utils.middleware import WebsocketCsrfMiddleware
 
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sysreptor.conf.settings')
 django_asgi_app = get_asgi_application()
@@ -28,5 +28,5 @@ if settings.ELASTIC_APM_ENABLED:
 
 application = ProtocolTypeRouter({
     'http': django_asgi_app,
-    'websocket': WebsocketOriginValidatorMiddleware(AuthMiddlewareStack(URLRouter(websocket_urlpatterns))),
+    'websocket': WebsocketCsrfMiddleware(AuthMiddlewareStack(URLRouter(websocket_urlpatterns))),
 })

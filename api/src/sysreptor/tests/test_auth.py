@@ -8,6 +8,7 @@ from uuid import uuid4
 
 import pyotp
 import pytest
+from channels.testing import WebsocketCommunicator
 from django.conf import settings
 from django.contrib.auth import SESSION_KEY
 from django.contrib.auth.tokens import default_token_generator
@@ -40,7 +41,7 @@ from sysreptor.users.auth import APITokenAuthentication
 from sysreptor.users.models import APIToken, AuthIdentity, MFAMethod, MFAMethodType, PentestUser, Session
 from sysreptor.users.roles import Permission
 from sysreptor.users.serializers import LEGACY_USER_FLAG_ROLES, PentestUserDetailSerializer
-from sysreptor.utils.middleware import CsrfMiddleware
+from sysreptor.utils.middleware import CsrfMiddleware, WebsocketCsrfMiddleware
 from sysreptor.utils.utils import omit_keys
 
 
@@ -1260,3 +1261,44 @@ class TestCsrfProtection:
             assert res is None
         else:
             assert res.status_code == 403
+
+
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @pytest.mark.parametrize(('headers', 'scheme', 'allowed'), [
+        # Non-browser clients
+        ({}, 'ws', True),
+        # Origin fallback (no Sec-Fetch-Site)
+        ({'origin': 'http://victim.example.com'}, 'ws', True),
+        ({'origin': 'https://victim.example.com'}, 'wss', True),
+        ({'origin': 'http://victim.example.com'}, 'wss', False),
+        ({'origin': 'http://sub.victim.example.com'}, 'ws', False),
+        ({'origin': 'http://sibling.example.com'}, 'ws', False),
+        ({'origin': 'http://evil.attacker.com'}, 'ws', False),
+        ({'origin': 'null'}, 'ws', False),
+        # Host not in ALLOWED_HOSTS
+        ({'origin': 'http://evil.attacker.com', 'host': 'evil.attacker.com'}, 'ws', False),
+        ({'sec-fetch-site': 'same-origin', 'origin': 'http://evil.attacker.com', 'host': 'evil.attacker.com'}, 'ws', False),
+        ({'host': 'evil.attacker.com'}, 'ws', False),
+        ({'host': ''}, 'ws', False),
+        # Sec-Fetch-Site
+        ({'sec-fetch-site': 'same-origin', 'origin': 'http://victim.example.com'}, 'ws', True),
+        ({'sec-fetch-site': 'same-site', 'origin': 'http://sibling.example.com'}, 'ws', False),
+        ({'sec-fetch-site': 'cross-site', 'origin': 'http://victim.example.com'}, 'ws', False),
+        # Reverse-proxy case: Sec-Fetch-Site is trustworthy; Host/Origin may disagree
+        ({'sec-fetch-site': 'same-origin', 'origin': 'https://victim.example.com', 'host': 'proxy.internal'}, 'ws', True),
+    ])
+    @pytest.mark.asyncio()
+    async def test_websocket(self, headers, scheme, allowed):
+        async def app(scope, receive, send):
+            await send({'type': 'websocket.accept'})
+
+        headers = {'host': 'victim.example.com'} | headers
+        communicator = WebsocketCommunicator(
+            application=WebsocketCsrfMiddleware(app),
+            path='/',
+            headers=[(k.encode(), v.encode()) for k, v in headers.items()],
+        )
+        communicator.scope['scheme'] = scheme
+        connected, _ = await communicator.connect()
+        assert connected == allowed
+        await communicator.disconnect()
