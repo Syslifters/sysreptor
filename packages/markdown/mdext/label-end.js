@@ -1,3 +1,15 @@
+/*!
+ * This file is based on code from https://github.com/micromark/micromark
+ * 
+ * Proprietary notice: This file is part of SysReptor and is proprietary.
+ *
+ * Third-party attribution: Portions of this file incorporate or are derived from
+ * code licensed under the MIT License:
+ *   Copyright (c) Titus Wormer <tituswormer@gmail.com>
+ *
+ * Modified by SysReptor Developers.
+ */
+
 /**
  * @import {
  *   Construct,

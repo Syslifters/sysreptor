@@ -1,3 +1,16 @@
+/*!
+ * This file is based on code from https://github.com/mozilla/pdf.js/tree/master/web
+ *
+ * Proprietary notice: This file is part of SysReptor and is proprietary.
+ *
+ * Third-party attribution: Portions of this file incorporate or are derived from
+ * code licensed under the Apache License, Version 2.0:
+ *   Copyright 2024 Mozilla Foundation
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Modified by SysReptor Developers.
+ */
+
 @import 'pdfjs-dist/legacy/web/pdf_viewer.css';
 
 :root {
