@@ -73,10 +73,14 @@ def get_static_html_response(request, path: Path | str | None = None) -> HttpRes
 
 
 @require_safe
-@require_same_origin_iframe
 def static_html_file(request, path: str):
     if not getattr(request, 'static_file', None) or not is_html_file(path):
         return HttpResponseNotFound()
+    return _serve_static_html_file(request, path)
+
+
+@require_same_origin_iframe
+def _serve_static_html_file(request, path: str):
     plugin, plugin_path = get_static_file_plugin(path)
     if plugin_path is not None:
         if not plugin:
