@@ -109,6 +109,7 @@ class TestPluginLoading:
         assert res.status_code == 200
         assert 'Content-Security-Policy' in res.headers
         assert f'<script nonce="{get_nonce(res.wsgi_request)}"' in res.content.decode()
+        assert api_client().get(f'/static/plugins/{DEMOPLUGIN_ID}/index.html', headers={'Sec-Fetch-Dest': 'document', 'Sec-Fetch-Mode': 'navigate', 'Sec-Fetch-Site': 'none'}).status_code == 403
 
         # URLs registered
         assert api_client().get(reverse(f'{DEMOPLUGIN_APPLABEL}:helloworld')).status_code == 200
