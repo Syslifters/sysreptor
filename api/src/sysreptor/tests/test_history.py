@@ -560,7 +560,11 @@ class TestProjectHistory:
         p.save()
         add_history_test()
 
-        assert self.client.get(reverse('pentestproject-history-timeline', kwargs={'pk': p.id})).status_code == 200
+        for mode in ['full', 'medium', 'short']:
+            res_timeline = self.client.get(reverse('pentestproject-history-timeline', kwargs={'pk': p.id}), data={'mode': mode})
+            assert res_timeline.status_code == 200
+            timeline_dates = [entry['history_date'] for entry in res_timeline.data['results']]
+            assert timeline_dates == sorted(timeline_dates, reverse=True)
         assert self.client.get(reverse('section-history-timeline', kwargs={'project_pk': p.id, 'id': s.section_id})).status_code == 200
         assert self.client.get(reverse('finding-history-timeline', kwargs={'project_pk': p.id, 'id': f.finding_id})).status_code == 200
         assert self.client.get(reverse('projectnotebookpage-history-timeline', kwargs={'project_pk': p.id, 'id': n.note_id})).status_code == 200

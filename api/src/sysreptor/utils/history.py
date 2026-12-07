@@ -234,6 +234,13 @@ def history_context(override_existing=False, history_date=None, set_history_date
                     pass
 
 
+def union_querysets(querysets):
+    parts = [qs.order_by() for qs in querysets]
+    if len(parts) == 1:
+        return parts[0]
+    return parts[0].union(*parts[1:])
+
+
 def bulk_delete_with_history(model, objs, history_date=None, history_change_reason=None):
     with history_context(history_date=history_date, history_change_reason=history_change_reason):
         return model.objects \
