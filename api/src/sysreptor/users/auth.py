@@ -9,6 +9,7 @@ from rest_framework import authentication, exceptions
 
 from sysreptor.users.roles import Permission, expand_permissions
 from sysreptor.utils import license
+from sysreptor.utils.middleware import CsrfMiddleware
 
 
 class UnsaltedSHA3_256PasswordHasher(BasePasswordHasher):
@@ -165,3 +166,13 @@ def is_restricted_api_token(request_or_user):
 def is_project_api_token(request_or_user):
     token = get_api_token(request_or_user)
     return bool(token and token.is_project_restricted)
+
+
+class SessionAuthentication(authentication.SessionAuthentication):
+    def enforce_csrf(self, request):
+        """
+        Use sysreptor's same-origin CSRF check instead of DRF's CSRFCheck (which uses django's token-based CsrfViewMiddleware).
+        """
+        reason = CsrfMiddleware.check_request(request)
+        if reason:
+            raise exceptions.PermissionDenied(f'CSRF Failed: {reason}')

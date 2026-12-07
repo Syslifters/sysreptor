@@ -8,6 +8,7 @@ from uuid import uuid4
 
 import pyotp
 import pytest
+from channels.testing import WebsocketCommunicator
 from django.conf import settings
 from django.contrib.auth import SESSION_KEY
 from django.contrib.auth.tokens import default_token_generator
@@ -40,6 +41,7 @@ from sysreptor.users.auth import APITokenAuthentication
 from sysreptor.users.models import APIToken, AuthIdentity, MFAMethod, MFAMethodType, PentestUser, Session
 from sysreptor.users.roles import Permission
 from sysreptor.users.serializers import LEGACY_USER_FLAG_ROLES, PentestUserDetailSerializer
+from sysreptor.utils.middleware import CsrfMiddleware, WebsocketCsrfMiddleware
 from sysreptor.utils.utils import omit_keys
 
 
@@ -1128,6 +1130,9 @@ class TestUserPermissionAssignment:
         assert {k: self.get_field_value(user_target, k) for k in data.keys()} == (data if expected else original_data)
 
 
+CSRF_TEST_ALLOWED_HOSTS = ['victim.example.com', 'sub.victim.example.com', 'sibling.example.com', 'proxy.internal', 'testserver', 'localhost']
+
+
 @pytest.mark.django_db()
 class TestCsrfProtection:
     @pytest.fixture(autouse=True)
@@ -1153,106 +1158,178 @@ class TestCsrfProtection:
     def csrf_url(self):
         return reverse('usernotebookpage-list', kwargs={'pentestuser_pk': 'self'})
 
-    @pytest.mark.parametrize('content_type', [
-        'application/x-www-form-urlencoded',
-        'application/x-www-form-urlencoded; charset=UTF-8',
-        'multipart/form-data; boundary=----csrfboundary',
-        'text/plain',
-        'text/plain; charset=utf-8',
+    @pytest.mark.parametrize(('content_type', 'body', 'allowed'), [
+        ('application/x-www-form-urlencoded', b'title=csrf-bypass', False),
+        ('application/x-www-form-urlencoded; charset=UTF-8', b'title=csrf-bypass', False),
+        ('multipart/form-data; boundary=----csrfboundary', (
+            b'------csrfboundary\r\n'
+            b'Content-Disposition: form-data; name="title"\r\n\r\n'
+            b'csrf-bypass\r\n'
+            b'------csrfboundary--\r\n'
+        ), False),
+        # Empty body: a non-empty text/plain body raises 415 before CSRF runs
+        # (no matching parser), which would hide the CSRF check under test.
+        ('text/plain', b'', False),
+        ('text/plain; charset=utf-8', b'', False),
+        # Cannot be sent cross-origin without a CORS preflight
+        ('application/json', b'{"title": "csrf-bypass"}', True),
     ])
-    def test_form_post_without_csrf_rejected(self, content_type):
-        if content_type.startswith('multipart/'):
-            body = (
-                b'------csrfboundary\r\n'
-                b'Content-Disposition: form-data; name="title"\r\n\r\n'
-                b'csrf-multipart-bypass\r\n'
-                b'------csrfboundary--\r\n'
-            )
-        elif content_type.startswith('text/plain'):
-            # Empty body: a non-empty text/plain body raises 415 before CSRF runs
-            # (no matching parser), which would hide the CSRF check under test.
-            body = b''
-        else:
-            body = b'title=csrf-bypass'
-
+    def test_content_type(self, content_type, body, allowed):
         res = self.client.post(self.csrf_url, data=body, content_type=content_type)
-        assert res.status_code == 403
-        assert 'CSRF' in str(res.data)
-
-    def test_form_post_with_csrf_accepted(self):
-        res = self.client.post(
-            self.csrf_url,
-            data='title=with-csrf',
-            content_type='application/x-www-form-urlencoded',
-            HTTP_X_CSRFTOKEN=self.csrf_token,
-        )
-        assert res.status_code == 201, res.data
-        assert res.data['title'] == 'with-csrf'
-
-    @override_settings(
-        ALLOWED_HOSTS=['victim.example.com', 'sub.victim.example.com', 'sibling.example.com', 'testserver', 'localhost'],
-        CSRF_TRUSTED_ORIGINS=['http://victim.example.com', 'https://victim.example.com'],
-    )
-    @pytest.mark.parametrize(('origin', 'allowed'), [
-        ('http://victim.example.com', True),      # same-origin
-        ('http://sub.victim.example.com', False), # subdomain
-        ('http://sibling.example.com', False),    # sibling origin
-        ('http://evil.attacker.com', False),    # cross-origin
-    ])
-    def test_same_origin_form_post_without_csrf_allowed(self, origin, allowed):
-        res = self.client.post(
-            self.csrf_url,
-            data='title=origin-check',
-            content_type='application/x-www-form-urlencoded; charset=UTF-8',
-            HTTP_HOST='victim.example.com',
-            HTTP_ORIGIN=origin,
-        )
         if allowed:
             assert res.status_code == 201, res.data
-            assert res.data['title'] == 'origin-check'
         else:
             assert res.status_code == 403
             assert 'CSRF' in str(res.data)
 
-    @override_settings(
-        ALLOWED_HOSTS=['victim.sysre.pt', 'sibling.sysre.pt', 'testserver', 'localhost'],
-        CSRF_TRUSTED_ORIGINS=['http://victim.sysre.pt', 'https://victim.sysre.pt'],
-    )
-    def test_login_cross_origin_form_rejected(self):
-        client = APIClient(enforce_csrf_checks=True)
-        res = client.post(
-            reverse('auth-login'),
-            data=f'username={self.user.username}&password={self.password}',
-            content_type='application/x-www-form-urlencoded',
-            HTTP_HOST='victim.sysre.pt',
-            HTTP_ORIGIN='http://sibling.sysre.pt',
-            HTTP_REFERER='http://sibling.sysre.pt/',
-        )
-        assert res.status_code == 403
-        assert 'Origin checking failed' in str(res.data)
-        assert 'login_state' not in client.session
+    @pytest.mark.parametrize(('method', 'sec_fetch_site', 'allowed'), [
+        # Without Sec-Fetch-Site (non-browser clients): requests that need a CORS preflight are allowed
+        ('get', None, True),
+        ('post', None, True),
+        ('patch', None, True),
+        ('delete', None, True),
+        # Browsers: Sec-Fetch-Site is checked regardless of method and content type
+        ('get', 'none', True),
+        ('options', None, True),
+        ('post', 'same-origin', True),
+        ('patch', 'same-origin', True),
+        ('delete', 'same-origin', True),
+        ('post', 'same-site', False),
+        ('post', 'cross-site', False),
+        ('patch', 'cross-site', False),
+        ('delete', 'cross-site', False),
+        # Safe methods are not checked
+        ('get', 'cross-site', True),
+    ])
+    def test_sec_fetch_site_json(self, method, sec_fetch_site, allowed):
+        note_id = self.client.post(self.csrf_url, data={'title': 'note'}, format='json').data['id']
+        url = self.csrf_url if method in ['get', 'post'] else \
+            reverse('usernotebookpage-detail', kwargs={'pentestuser_pk': 'self', 'id': note_id})
+        headers = {'HTTP_SEC_FETCH_SITE': sec_fetch_site} if sec_fetch_site else {}
+        res = getattr(self.client, method)(url, data={'title': 'json'} if method != 'get' else None, format='json', **headers)
+        if allowed:
+            assert res.status_code in [200, 201, 204], res.data
+        else:
+            assert res.status_code == 403
+            assert 'CSRF' in str(res.data)
 
-    @override_settings(
-        ALLOWED_HOSTS=['victim.sysre.pt', 'sibling.sysre.pt', 'testserver', 'localhost'],
-        CSRF_TRUSTED_ORIGINS=['http://victim.sysre.pt', 'https://victim.sysre.pt'],
-    )
-    def test_login_same_origin_form_allowed(self):
-        client = APIClient(enforce_csrf_checks=True)
-        res = client.post(
-            reverse('auth-login'),
-            data=f'username={self.user.username}&password={self.password}',
-            content_type='application/x-www-form-urlencoded',
-            HTTP_HOST='victim.sysre.pt',
-            HTTP_ORIGIN='http://victim.sysre.pt',
-        )
-        assert res.status_code == 200, res.data
-        assert res.data['status'] == 'success'
-
-    def test_json_post_without_csrf_allowed(self):
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @pytest.mark.parametrize(('headers', 'with_csrf_token', 'allowed'), [
+        # Origin fallback (no Sec-Fetch-Site)
+        ({'HTTP_ORIGIN': 'http://victim.example.com'}, False, True),
+        ({'HTTP_ORIGIN': 'http://sub.victim.example.com'}, False, False),
+        ({'HTTP_ORIGIN': 'http://sibling.example.com'}, False, False),
+        ({'HTTP_ORIGIN': 'http://evil.attacker.com'}, False, False),
+        # Sec-Fetch-Site
+        ({'HTTP_SEC_FETCH_SITE': 'same-origin'}, False, True),
+        ({'HTTP_SEC_FETCH_SITE': 'same-site'}, False, False),
+        ({'HTTP_SEC_FETCH_SITE': 'cross-site'}, False, False),
+        ({'HTTP_SEC_FETCH_SITE': 'none'}, False, False),
+        # Sec-Fetch-Site takes precedence over Origin
+        ({'HTTP_SEC_FETCH_SITE': 'cross-site', 'HTTP_ORIGIN': 'http://victim.example.com'}, False, False),
+        # Reverse-proxy case: Sec-Fetch-Site is trustworthy; Host/Origin may disagree
+        ({'HTTP_SEC_FETCH_SITE': 'same-origin', 'HTTP_ORIGIN': 'http://victim.example.com', 'HTTP_HOST': 'proxy.internal'}, False, True),
+        # Classic CSRF tokens are not accepted as fallback
+        ({}, True, False),
+        ({'HTTP_SEC_FETCH_SITE': 'same-site'}, True, False),
+    ])
+    def test_form_post(self, headers, with_csrf_token, allowed):
+        headers = {'HTTP_HOST': 'victim.example.com'} | headers
+        if with_csrf_token:
+            headers['HTTP_X_CSRFTOKEN'] = self.csrf_token
         res = self.client.post(
             self.csrf_url,
-            data={'title': 'json-no-csrf'},
-            format='json',
+            data='title=csrf-check',
+            content_type='application/x-www-form-urlencoded',
+            **headers,
         )
-        assert res.status_code == 201, res.data
-        assert res.data['title'] == 'json-no-csrf'
+        if allowed:
+            assert res.status_code == 201, res.data
+            assert res.data['title'] == 'csrf-check'
+        else:
+            assert res.status_code == 403
+            assert 'CSRF' in str(res.data)
+
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @pytest.mark.parametrize(('origin', 'allowed'), [
+        ('http://victim.example.com', True),
+        ('http://sibling.example.com', False),
+    ])
+    def test_login_form(self, origin, allowed):
+        # Anonymous request: checked by EnforceCsrfViewMixin
+        client = APIClient(enforce_csrf_checks=True)
+        res = client.post(
+            reverse('auth-login'),
+            data=f'username={self.user.username}&password={self.password}',
+            content_type='application/x-www-form-urlencoded',
+            HTTP_HOST='victim.example.com',
+            HTTP_ORIGIN=origin,
+        )
+        if allowed:
+            assert res.status_code == 200, res.data
+            assert res.data['status'] == 'success'
+        else:
+            assert res.status_code == 403
+            assert 'Origin checking failed' in str(res.data)
+            assert 'login_state' not in client.session
+
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @pytest.mark.parametrize(('headers', 'csrf_exempt', 'allowed'), [
+        ({'HTTP_SEC_FETCH_SITE': 'same-origin'}, False, True),
+        ({'HTTP_ORIGIN': 'http://victim.example.com'}, False, True),
+        ({'HTTP_SEC_FETCH_SITE': 'cross-site', 'HTTP_ORIGIN': 'http://victim.example.com'}, False, False),
+        ({'HTTP_ORIGIN': 'http://evil.attacker.com'}, False, False),
+        ({}, False, False),
+        ({}, True, True),
+    ])
+    def test_middleware_non_drf_view(self, headers, csrf_exempt, allowed):
+        def view(request):
+            return None
+        view.csrf_exempt = csrf_exempt
+        request = RequestFactory().post('/', data='a=b', content_type='application/x-www-form-urlencoded', HTTP_HOST='victim.example.com', **headers)
+        res = CsrfMiddleware(view).process_view(request, view, (), {})
+        if allowed:
+            assert res is None
+        else:
+            assert res.status_code == 403
+
+
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @pytest.mark.parametrize(('headers', 'scheme', 'allowed'), [
+        # Non-browser clients
+        ({}, 'ws', True),
+        # Origin fallback (no Sec-Fetch-Site)
+        ({'origin': 'http://victim.example.com'}, 'ws', True),
+        ({'origin': 'https://victim.example.com'}, 'wss', True),
+        ({'origin': 'http://victim.example.com'}, 'wss', False),
+        ({'origin': 'http://sub.victim.example.com'}, 'ws', False),
+        ({'origin': 'http://sibling.example.com'}, 'ws', False),
+        ({'origin': 'http://evil.attacker.com'}, 'ws', False),
+        ({'origin': 'null'}, 'ws', False),
+        # Host not in ALLOWED_HOSTS
+        ({'origin': 'http://evil.attacker.com', 'host': 'evil.attacker.com'}, 'ws', False),
+        ({'sec-fetch-site': 'same-origin', 'origin': 'http://evil.attacker.com', 'host': 'evil.attacker.com'}, 'ws', False),
+        ({'host': 'evil.attacker.com'}, 'ws', False),
+        ({'host': ''}, 'ws', False),
+        # Sec-Fetch-Site
+        ({'sec-fetch-site': 'same-origin', 'origin': 'http://victim.example.com'}, 'ws', True),
+        ({'sec-fetch-site': 'same-site', 'origin': 'http://sibling.example.com'}, 'ws', False),
+        ({'sec-fetch-site': 'cross-site', 'origin': 'http://victim.example.com'}, 'ws', False),
+        # Reverse-proxy case: Sec-Fetch-Site is trustworthy; Host/Origin may disagree
+        ({'sec-fetch-site': 'same-origin', 'origin': 'https://victim.example.com', 'host': 'proxy.internal'}, 'ws', True),
+    ])
+    @pytest.mark.asyncio()
+    async def test_websocket(self, headers, scheme, allowed):
+        async def app(scope, receive, send):
+            await send({'type': 'websocket.accept'})
+
+        headers = {'host': 'victim.example.com'} | headers
+        communicator = WebsocketCommunicator(
+            application=WebsocketCsrfMiddleware(app),
+            path='/',
+            headers=[(k.encode(), v.encode()) for k, v in headers.items()],
+        )
+        communicator.scope['scheme'] = scheme
+        connected, _ = await communicator.connect()
+        assert connected == allowed
+        await communicator.disconnect()

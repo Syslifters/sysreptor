@@ -11,9 +11,9 @@ from django.db.models import OrderBy, Q
 from django.http import FileResponse, Http404, StreamingHttpResponse
 from django.utils.functional import classproperty
 from rest_framework import exceptions, pagination, permissions, views
-from rest_framework.authentication import SessionAuthentication
 from rest_framework.response import Response
 
+from sysreptor.users.auth import SessionAuthentication
 from sysreptor.utils import license
 from sysreptor.utils.crypto import CryptoError
 
