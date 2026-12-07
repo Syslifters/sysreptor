@@ -7853,20 +7853,13 @@
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings">
 <agent>all</agent>
 <always_run>1</always_run>
-<description>This plugin displays, for each tested host, information about the scan itself :
+<description>Placeholder description covering scan metadata.
 
-  - The version of the plugin set.
-  - The type of scanner (Nessus or Nessus Home).
-  - The version of the Nessus Engine.
-  - The port scanner(s) used.
-  - The port range scanned.
-  - The ping round trip time 
-  - Whether credentialed or third-party patch management     checks are possible.
-  - Whether the display of superseded patches is enabled
-  - The date of the scan.
-  - The duration of the scan.
-  - The number of hosts scanned in parallel.
-  - The number of checks done in parallel.</description>
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
+  - Placeholder list item N</description>
 <fname>scan_info.nasl</fname>
 <plugin_modification_date>2023/07/31</plugin_modification_date>
 <plugin_name>Nessus Scan Information</plugin_name>
@@ -7874,8 +7867,8 @@
 <plugin_type>summary</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>1.119</script_version>
-<solution>n/a</solution>
-<synopsis>This plugin displays information about the Nessus scan.</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <thorough_tests>true</thorough_tests>
 <plugin_output>Information about this scan : 
 
@@ -7917,15 +7910,14 @@ Scan for malware : no
 </plugin_output>
 </ReportItem>
 <ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="10180" pluginName="Ping the remote host" pluginFamily="Port scanners">
-<description>Nessus was able to determine if the remote host is alive using one or more of the following ping types :
+<description>Placeholder description covering scan metadata.
 
-  - An ARP ping, provided the host is on the local subnet     and Nessus is running over Ethernet.
+  - Placeholder list item 1
+  - Placeholder list item 2
+  - Placeholder list item 3
+  - Placeholder list item 4
 
-  - An ICMP ping.
-
-  - A TCP ping, in which the plugin sends to the remote host     a packet with the flag SYN, and the host will reply with     a RST or a SYN/ACK.
-
-  - A UDP ping (e.g., DNS, RPC, and NTP).</description>
+  Additional placeholder paragraph.</description>
 <fname>ping_host.nasl</fname>
 <plugin_modification_date>2023/07/31</plugin_modification_date>
 <plugin_name>Ping the remote host</plugin_name>
@@ -7933,8 +7925,8 @@ Scan for malware : no
 <plugin_type>remote</plugin_type>
 <risk_factor>None</risk_factor>
 <script_version>2.37</script_version>
-<solution>n/a</solution>
-<synopsis>It was possible to identify the status of the remote host (alive or dead).</synopsis>
+<solution>Placeholder solution</solution>
+<synopsis>Placeholder synopsis</synopsis>
 <plugin_output>The remote host is up
 The remote host replied to a TCP SYN packet sent to port 80 with a SYN,ACK packet</plugin_output>
 </ReportItem>

@@ -171,14 +171,8 @@
 							<value>AV:N/AC:L/Au:N/C:C/I:C/A:C</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:C/I:C/A:C|summary=The Operating System (OS) on the remote host has reached the End
-  of Life (EOL) and should not be used anymore.|insight=|affected=|impact=An EOL version of an OS is not receiving any security updates
-  from the vendor. Unfixed security vulnerabilities might be leveraged by an attacker to compromise
-  the security of this host.|solution=Upgrade the OS on the remote host to a version which is still
-  supported and receiving security updates by the vendor.|vuldetect=Checks if an EOL version of an OS is present on the target
-  host.|solution_type=Mitigation</tags>
-					<solution type="Mitigation">Upgrade the OS on the remote host to a version which is still
-  supported and receiving security updates by the vendor.</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:C/I:C/A:C|summary=Placeholder summary|insight=Placeholder insight|affected=|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution</solution>
 				</nvt>
 				<scan_nvt_version>2022-04-05T13:00:52Z</scan_nvt_version>
 				<threat>High</threat>
@@ -246,24 +240,9 @@ EOL info:          https://en.wikipedia.org/wiki/List_of_Debian_releases#Release
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=Multiple flaws exist as,
-
-  - The mod_mime can read one byte past the end of a buffer when sending a malicious
-    Content-Type response header.
-
-  - The mod_ssl may dereference a NULL pointer when third-party modules call
-    ap_hook_process_connection() during an HTTP request to an HTTPS port.
-
-  - An use of the ap_get_basic_auth_pw() by third-party modules outside of the
-    authentication phase may lead to authentication requirements being
-    bypassed.|affected=Apache HTTP Server 2.2.x before 2.2.33 and
-  2.4.x before 2.4.26.|impact=Successful exploitation will allow remote
-  attackers to bypass authentication and perform unauthorized actions, cause
-  a denial-of-service condition and gain access to potentially sensitive
-  information.|solution=Update to Apache HTTP Server 2.2.33 or 2.4.26
-  or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to Apache HTTP Server 2.2.33 or 2.4.26
-  or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server 2.2.x before 2.2.33 and
+  2.4.x before 2.4.26.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2017-7679"></ref>
 						<ref type="cve" id="CVE-2017-3169"></ref>
@@ -368,16 +347,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2022-22719: mod_lua Use of uninitialized value of in r:parsebody
-
-  - CVE-2022-22720: HTTP request smuggling vulnerability
-
-  - CVE-2022-22721: Possible buffer overflow with very large or unlimited LimitXMLRequestBody
-
-  - CVE-2022-23943: mod_sed: Read/write beyond bounds|affected=Apache HTTP Server version 2.4.52 and prior.|impact=|solution=Update to version 2.4.53 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.53 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.52 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2022-22719"></ref>
 						<ref type="cve" id="CVE-2022-22720"></ref>
@@ -477,10 +448,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to a buffer overflow
-  vulnerability.|insight=A carefully crafted request body can cause a buffer overflow in
-  the mod_lua multipart parser (r:parsebody() called from Lua scripts).|affected=Apache HTTP Server versions through 2.4.51.|impact=|solution=Update to version 2.4.52 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.52 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions through 2.4.51.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2021-44790"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -569,25 +538,10 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=Multiple flaws exist due to:
-
-  - Apache HTTP Server fails to correctly generate the nonce sent to prevent
-    reply attacks.
-
-  - Misconfigured mod_session variable, HTTP_SESSION.
-
-  - Apache HTTP Server fails to sanitize the expression specified in &apos;&lt;FilesMatch&gt;&apos;.
-
-  - An error in Apache HTTP Server &apos;mod_authnz_ldap&apos; when configured with
-    AuthLDAPCharsetConfig.
-
-  - Apache HTTP Server fails to sanitize against a specially crafted request.|affected=Apache HTTP Server versions from 2.4.1 to
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos; &lt;Limit&gt;|affected=Apache HTTP Server versions from 2.4.1 to
   2.4.4, 2.4.6, 2.4.7, 2.4.9, 2.4.10, 2.4.12, 2.4.16 to 2.4.18, 2.4.20, 2.4.23,
-  2.4.25 to 2.4.29.|impact=Successful exploitation will allow an attacker
-  to replay HTTP requests across servers without detection, influence the user
-  content, upload a malicious file, crash the Apache HTTP Server and perform
-  denial of service attack.|solution=Update to version 2.4.30 or later. Please see the references for more information.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.30 or later. Please see the references for more information.</solution>
+  2.4.25 to 2.4.29.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2018-1312"></ref>
 						<ref type="cve" id="CVE-2018-1283"></ref>
@@ -681,21 +635,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2020-35452: mod_auth_digest possible stack overflow by one null byte
-
-  - CVE-2021-26690: mod_session NULL pointer dereference
-
-  - CVE-2021-26691: mod_session response handling heap overflow|affected=Apache HTTP Server versions 2.4.0 to 2.4.46 on Linux.|impact=- CVE-2020-35452: A specially crafted Digest nonce can cause a
-  stack overflow in mod_auth_digest.
-
-  - CVE-2021-26690: A specially crafted Cookie header handled by mod_session can cause a NULL
-  pointer dereference and crash, leading to a possible Denial Of Service.
-
-  - CVE-2021-26691: A specially crafted SessionHeader sent by an origin server could cause a heap
-  overflow.|solution=Update to version 2.4.48 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.48 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions 2.4.0 to 2.4.46 on Linux.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2020-35452"></ref>
 						<ref type="cve" id="CVE-2021-26690"></ref>
@@ -790,17 +731,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to a HTTP request smuggling
-  vulnerability.|insight=Some mod_proxy configurations allow a HTTP Request Smuggling
-  attack.
-
-  Configurations are affected when mod_proxy is enabled along with some form of RewriteRule or
-  ProxyPassMatch in which a non-specific pattern matches some portion of the user-supplied
-  request-target (URL) data and is then re-inserted into the proxied request-target using variable
-  substitution.|affected=Apache HTTP Server versions 2.4.0 through 2.4.55.|impact=Request splitting/smuggling could result in bypass of access
-  controls in the proxy server, proxying unintended URLs to existing origin servers, and cache
-  poisoning.|solution=Update to version 2.4.56 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.56 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions 2.4.0 through 2.4.55.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2023-25690"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html#2.4.56"></ref>
@@ -886,20 +818,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2022-26377: mod_proxy_ajp: Possible request smuggling
-
-  - CVE-2022-28614: Read beyond bounds via ap_rwrite()
-
-  - CVE-2022-28615: Read beyond bounds in ap_strcmp_match()
-
-  - CVE-2022-29404: Denial of service in mod_lua r:parsebody
-
-  - CVE-2022-30556: Information disclosure in mod_lua with websockets
-
-  - CVE-2022-31813: mod_proxy X-Forwarded-For dropped by hop-by-hop mechanism|affected=Apache HTTP Server version 2.4.53 and prior.|impact=|solution=Update to version 2.4.54 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.54 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.53 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2022-26377"></ref>
 						<ref type="cve" id="CVE-2022-28614"></ref>
@@ -995,14 +915,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2021-34798: NULL pointer dereference in httpd core
-
-  - CVE-2021-39275: ap_escape_quotes buffer overflow
-
-  - CVE-2021-40438: mod_proxy SSRF|affected=Apache HTTP Server version 2.4.48 and prior.|impact=|solution=Update to version 2.4.49 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.49 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.48 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2021-34798"></ref>
 						<ref type="cve" id="CVE-2021-39275"></ref>
@@ -1109,15 +1023,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The flaw exists due to error in Apache
-  &apos;mod_auth_digest&apos; which does not properly initialize memory used to process
-  &apos;Digest&apos; type HTTP Authorization headers.|affected=Apache HTTP Server 2.2.x before 2.2.34 and
-  2.4.x before 2.4.27.|impact=Successful exploitation will allow remote
-  attackers to cause the target service to crash. A remote user can obtain
-  potentially sensitive information as well on the target system.|solution=Update to Apache HTTP Server 2.2.34 or 2.4.27
-  or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to Apache HTTP Server 2.2.34 or 2.4.27
-  or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server 2.2.x before 2.2.34 and
+  2.4.x before 2.4.27.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2017-9788"></ref>
 						<ref type="url" id="http://www.securitytracker.com/id/1038906"></ref>
@@ -1221,14 +1129,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2006-20001: mod_dav out of bounds read, or write of zero byte
-
-  - CVE-2022-36760: Possible request smuggling in mod_proxy_ajp
-
-  - CVE-2022-37436: mod_proxy allows a backend to trigger HTTP response splitting|affected=Apache HTTP Server version 2.4.54 and prior.|impact=|solution=Update to version 2.4.55 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.55 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.54 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2006-20001"></ref>
 						<ref type="cve" id="CVE-2022-36760"></ref>
@@ -1312,11 +1214,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=A crafted URI sent to httpd configured as a forward proxy
-  (ProxyRequests on) can cause a crash (NULL pointer dereference) or, for configurations mixing
-  forward and reverse proxy declarations, can allow for requests to be directed to a declared Unix
-  Domain Socket endpoint (Server Side Request Forgery).|affected=Apache HTTP Server version 2.4.7 through 2.4.51.|impact=|solution=Update to version 2.4.52 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.52 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.7 through 2.4.51.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2021-44224"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -1401,14 +1300,10 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Apache HTTP Server is prone to a man-in-the-middle attack vulnerability.|insight=The flaw is due to &apos;CGI Servlet&apos; does not
-  protect applications from the presence of untrusted client data in the
-  &apos;HTTP_PROXY&apos; environment variable.|affected=Apache HTTP Server through 2.4.23.
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server through 2.4.23.
 
-  NOTE: Apache HTTP Server 2.2.32 is not vulnerable.|impact=Successful exploitation will allow remote
-  attackers to redirect an application&apos;s outbound HTTP traffic to an arbitrary
-  proxy server via a crafted proxy header in an HTTP request.|solution=Update to version 2.4.24, or 2.2.32, or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.24, or 2.2.32, or later.</solution>
+  NOTE: Apache HTTP Server 2.2.32 is not vulnerable.|impact=Placeholder impact with &apos;name&apos;|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-5387"></ref>
 						<ref type="url" id="https://www.apache.org/security/asf-httpoxy-response.txt"></ref>
@@ -1503,12 +1398,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Apache HTTP Server is prone to a vulnerability in mod_session_crypto.|insight=mod_sessioncrypto is encrypting its data/cookie using the
-  configured ciphers with possibly either CBC or ECB modes of operation (AES256-CBC by default),
-  hence no selectable or builtin authenticated encryption. This makes it vulnerable to padding
-  oracle attacks, particularly with CBC. An authentication tag (SipHash MAC) is now added to
-  prevent such attacks.|affected=Apache HTTP Server version 2.4.1 through 2.4.23.|impact=|solution=Update to version 2.4.25 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.25 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.1 through 2.4.23.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-0736"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -1593,10 +1484,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H|summary=In Apache HTTP Server, a race condition in mod_auth_digest when running in a
-  threaded server could allow a user with valid credentials to authenticate using another username, bypassing
-  configured access control restrictions.|insight=|affected=Apache HTTP Server version 2.4.38 and prior.|impact=|solution=Update to version 2.4.39 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.39 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.38 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2019-0217"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -1676,16 +1565,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Apache HTTP Server is prone to a NULL pointer dereference
-  vulnerability.|insight=Apache HTTP Server protocol handler for the HTTP/2 protocol
-  checks received request headers against the size limitations as configured for the server and
-  used for the HTTP/1 protocol as well. On violation of these restrictions an HTTP response is
-  sent to the client with a status code indicating why the request was rejected.
-
-  This rejection response was not fully initialised in the HTTP/2 protocol handler if the offending
-  header was the very first one received or appeared in a footer. This led to a NULL pointer
-  dereference on initialised memory, crashing reliably the child process.|affected=Apache HTTP Server before version 2.4.48 on Linux.|impact=Successful exploitation will allow an attacker to crash the server.|solution=Update to version 2.4.48 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.48 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server before version 2.4.48 on Linux.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2021-31618"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -1763,14 +1644,10 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Apache HTTP Server is prone to a denial of service (DoS) vulnerability.|insight=The flaw exists due to insufficient handling
-  of malicious input to &apos;mod_auth_digest&apos;.|affected=Apache HTTP Server versions 2.4.23, 2.4.20,
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server versions 2.4.23, 2.4.20,
   2.4.18, 2.4.17, 2.4.16, 2.4.12, 2.4.10, 2.4.9, 2.4.7, 2.4.6, 2.4.4, 2.4.3,
-  2.4.2 and 2.4.1.|impact=Successful exploitation will allow remote
-  attackers to cause a denial-of-service condition.|solution=Update to Apache HTTP Server 2.4.25 or
-  later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to Apache HTTP Server 2.4.25 or
-  later.</solution>
+  2.4.2 and 2.4.1.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-2161"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html#CVE-2016-2161"></ref>
@@ -1858,9 +1735,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Apache HTTP Server is prone to an out-of-bounds read
-  vulnerability in mod_macro.|insight=|affected=Apache HTTP Server version 2.4.57 and prior.|impact=|solution=Update to version 2.4.58 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.58 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.57 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2023-31122"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html#2.4.58"></ref>
@@ -1936,36 +1812,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Apache HTTP Server allows remote attackers to read
-  secret data from process memory if the Limit directive can be set in a user&apos;s .htaccess
-  file, or if httpd.conf has certain misconfigurations, aka Optionsbleed.|insight=Optionsbleed is a use after free error in the Apache
-  HTTP Server that causes a corrupted Allow header to be constructed in response to HTTP
-  OPTIONS requests. This can leak pieces of arbitrary memory from the server process that
-  may contain secrets. The memory pieces change after multiple requests, so for a vulnerable
-  host an arbitrary number of memory chunks can be leaked.
-
-  The bug appears if a webmaster tries to use the &apos;Limit&apos; directive with an invalid HTTP
-  method.
-
-  Example .htaccess:
-
-  &lt;Limit abcxyz&gt;
-  &lt;/Limit&gt;|affected=Apache HTTP Server 2.2.x versions up to 2.2.34 and
-  2.4.x below 2.4.28.|impact=The successful exploitation allows the attacker to read
-  chunks of the host&apos;s memory.|solution=Update to Apache HTTP Server 2.4.28. For Apache HTTP
-  Server running version 2.2.34 apply the patch linked in the references.
-
-  As a workaround the usage of .htaccess should be disabled completely via the
-  &apos;AllowOverride None&apos; directive within the webservers configuration. Furthermore all
-  &lt;Limit&gt; statements within the webserver configuration needs to be verified for
-  invalid HTTP methods.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to Apache HTTP Server 2.4.28. For Apache HTTP
-  Server running version 2.2.34 apply the patch linked in the references.
-
-  As a workaround the usage of .htaccess should be disabled completely via the
-  &apos;AllowOverride None&apos; directive within the webservers configuration. Furthermore all
-  &lt;Limit&gt; statements within the webserver configuration needs to be verified for
-  invalid HTTP methods.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight with &apos;name&apos; &lt;Limit&gt;|affected=Apache HTTP Server 2.2.x versions up to 2.2.34 and
+  2.4.x below 2.4.28.|impact=Placeholder impact with &apos;name&apos;|solution=Placeholder solution with &apos;name&apos; &lt;Limit&gt;|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution&lt;p&gt;Entities: &apos;apostrophe&apos;&lt;/p&gt;</solution>
 					<refs>
 						<ref type="cve" id="CVE-2017-9798"></ref>
 						<ref type="url" id="http://openwall.com/lists/oss-security/2017/09/18/2"></ref>
@@ -2069,12 +1918,10 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Apache HTTP Server is prone to a denial of service vulnerability.|insight=The flaw exists as the Apache HTTP Server
-  fails to sanitize against a specially crafted HTTP request header.|affected=Apache HTTP Server versions 2.4.6, 2.4.7,
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions 2.4.6, 2.4.7,
   2.4.9, 2.4.10, 2.4.12, 2.4.16 through 2.4.18, 2.4.20, 2.4.23, and 2.4.25 through
-  2.4.29.|impact=Successful exploitation will allow an attacker
-  to crash the Apache HTTP Server resulting in denial of service condition.|solution=Update to version 2.4.30 or later. Please see the references for more information.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.30 or later. Please see the references for more information.</solution>
+  2.4.29.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2018-1303"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -2153,21 +2000,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=Multiple flaws exist because the application accepted a
-  broad pattern of unusual whitespace patterns from the user-agent, including
-  bare CR, FF, VTAB in parsing the request line and request header lines, as
-  well as HTAB in parsing the request line. Any bare CR present in request
-  lines was treated as whitespace and remained in the request field member
-  &apos;the_request&apos;, while a bare CR in the request header field name would be
-  honored as whitespace, and a bare CR in the request header field value was
-  retained the input headers array. Implied additional whitespace was accepted
-  in the request line and prior to the &apos;:&apos; delimiter of any request header lines.|affected=Apache HTTP Server 2.2.x before 2.2.32 and
-  2.3.x through 2.4.24 prior to 2.4.25.|impact=Successful exploitation will allow remote
-  attackers to conduct request smuggling, response splitting and cache pollution
-  attacks.|solution=Update to Apache HTTP Server 2.2.32 or 2.4.25
-  or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to Apache HTTP Server 2.2.32 or 2.4.25
-  or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server 2.2.x before 2.2.32 and
+  2.3.x through 2.4.24 prior to 2.4.25.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-8743"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_22.html"></ref>
@@ -2268,10 +2103,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=In Apache HTTP Server mod_session checks the session expiry time before
-  decoding the session. This causes session expiry time to be ignored for mod_session_cookie sessions since the
-  expiry time is loaded when the session is decoded.|insight=|affected=Apache HTTP Server version 2.4.37 and prior.|impact=|solution=Update to version 2.4.38 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.38 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.37 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2018-17199"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -2352,27 +2185,9 @@ path / port:       8080/tcp
 							<value>AV:N/AC:M/Au:N/C:P/I:P/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:M/Au:N/C:P/I:P/A:P|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=The following vulnerabilities exist:
-
-  - CVE-2013-5704: HTTP trailers could be used to replace HTTP headers late during request
-  processing, potentially undoing or otherwise confusing modules that examined or modified
-  request headers earlier. This fix adds the &apos;MergeTrailers&apos; directive to restore legacy behavior.
-
-  - CVE-2014-0118: A resource consumption flaw was found in mod_deflate. If request body
-  decompression was configured (using the &apos;DEFLATE&apos; input filter), a remote attacker could cause
-  the server to consume significant memory and/or CPU resources. The use of request body
-  decompression is not a common configuration.
-
-  - CVE-2014-0226: A race condition was found in mod_status. An attacker able to access a public
-  server status page on a server using a threaded MPM could send a carefully crafted request which
-  could lead to a heap buffer overflow. Note that it is not a default or recommended configuration
-  to have a public accessible server status page.
-
-  - CVE-2014-0231: A flaw was found in mod_cgid. If a server using mod_cgid hosted CGI scripts
-  which did not consume standard input, a remote attacker could cause child processes to hang
-  indefinitely, leading to denial of service.|affected=Apache HTTP Server version 2.2.0 through 2.2.27 and 2.4.1
-  through 2.4.10.|impact=|solution=Update to version 2.2.29, 2.4.12 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.2.29, 2.4.12 or later.</solution>
+					<tags>cvss_base_vector=AV:N/AC:M/Au:N/C:P/I:P/A:P|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.2.0 through 2.2.27 and 2.4.1
+  through 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2013-5704"></ref>
 						<ref type="cve" id="CVE-2014-0118"></ref>
@@ -2493,11 +2308,9 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Apache HTTP Server is prone to a CRLF injection vulnerability.|insight=Possible CRLF injection allowing HTTP response splitting
-  attacks for sites which use mod_userdir. This issue was mitigated to prohibit CR or LF injection
-  into the &apos;Location&apos; or other outbound header key or value.|affected=Apache HTTP Server version 2.2.0 through 2.2.31 and 2.4.1
-  through 2.4.23.|impact=|solution=Update to version 2.2.32, 2.4.25 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.2.32, 2.4.25 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.2.0 through 2.2.31 and 2.4.1
+  through 2.4.23.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2016-4975"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_22.html"></ref>
@@ -2571,12 +2384,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=Apache HTTP Server is prone to multiple vulnerabilities:
-
-  - mod_rewrite CWE-601 open redirect (CVE-2020-1927)
-
-  - mod_proxy_ftp use of uninitialized value (CVE-2020-1934)|affected=Apache HTTP Server version 2.4.0 to 2.4.41.|impact=|solution=Update to version 2.4.42 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.42 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.0 to 2.4.41.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2020-1927"></ref>
 						<ref type="cve" id="CVE-2020-1934"></ref>
@@ -2667,17 +2476,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Apache HTTP Server is prone to multiple vulnerabilities.|insight=Apache HTTP server is prone to multiple vulnerabilities:
-
-  - A limited cross-site scripting issue affecting the mod_proxy error page. An attacker
-  could cause the link on the error page to be malformed and instead point to a page of
-  their choice. This would be exploitable where a server was set up with proxying enabled
-  but was misconfigured in such a way that the Proxy Error page was displayed. (CVE-2019-10092)
-
-  - Redirects configured with mod_rewrite that were intended to be self referential
-  might be fooled by encoded newlines and redirect instead to an unexpected URL within
-  the request URL. (CVE-2019-10098)|affected=Apache HTTP Server version 2.4.0 to 2.4.40.|impact=|solution=Update to version 2.4.41 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.41 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.0 to 2.4.40.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2019-10092"></ref>
 						<ref type="cve" id="CVE-2019-10098"></ref>
@@ -2766,12 +2566,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N|summary=Apache HTTP Server is prone to a tunneling misconfiguration
-  vulnerability.|insight=mod_proxy_wstunnel configured on an URL that is not necessarily
-  upgraded by the origin server was tunneling the whole connection regardless, thus allowing for
-  subsequent requests on the same connection to pass through with no HTTP validation,
-  authentication or authorization possibly configured.|affected=Apache HTTP Server versions 2.4.6 to 2.4.46 on Linux.|impact=|solution=Update to version 2.4.48 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.48 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions 2.4.6 to 2.4.46 on Linux.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2019-17567"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -2845,10 +2641,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N|summary=When the path component of a request URL contains multiple consecutive slashes
-  (&apos;/&apos;), directives such as LocationMatch and RewriteRule must account for duplicates in regular expressions while
-  other aspects of the servers processing will implicitly collapse them.|insight=|affected=Apache HTTP Server version 2.4.38 and prior.|impact=|solution=Update to version 2.4.39 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.39 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.38 and prior.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2019-0220"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -2934,9 +2728,8 @@ path / port:       8080/tcp
 							<value>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N|summary=Apache HTTP Server is prone to an IP address spoofing vulnerability when
-  proxying using mod_remoteip and mod_rewrite.|insight=|affected=Apache HTTP Server version 2.4.1 to 2.4.23.|impact=|solution=Update to version 2.4.24 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.24 or later.</solution>
+					<tags>cvss_base_vector=CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.1 to 2.4.23.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2020-11985"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -2987,20 +2780,8 @@ path / port:       8080/tcp
 							<value>AV:N/AC:L/Au:N/C:P/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:P/I:N/A:N|summary=The remote HTTP web server / application is missing to set the
-  &apos;HttpOnly&apos; cookie attribute for one or more sent HTTP cookie.|insight=The flaw exists if a session cookie is not using the &apos;HttpOnly&apos;
-  cookie attribute.
-
-  This allows a cookie to be accessed by JavaScript which could lead to session hijacking
-  attacks.|affected=Any web application with session handling in cookies.|impact=|solution=- Set the &apos;HttpOnly&apos; cookie attribute for any session cookie
-
-  - Evaluate / do an own assessment of the security impact on the web server / application and create
-  an override for this result if there is none (this can&apos;t be checked automatically by this VT)|vuldetect=Checks all cookies sent by the remote HTTP web server /
-  application for a missing &apos;HttpOnly&apos; cookie attribute.|solution_type=Mitigation</tags>
-					<solution type="Mitigation">- Set the &apos;HttpOnly&apos; cookie attribute for any session cookie
-
-  - Evaluate / do an own assessment of the security impact on the web server / application and create
-  an override for this result if there is none (this can&apos;t be checked automatically by this VT)</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:P/I:N/A:N|summary=Placeholder summary with &apos;name&apos;|insight=Placeholder insight with &apos;name&apos;|affected=Any web application with session handling in cookies.|impact=Placeholder impact|solution=Placeholder solution with &apos;name&apos;|vuldetect=Placeholder vuldetect with &apos;name&apos;|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution with &apos;quoted&apos;</solution>
 					<refs>
 						<ref type="url" id="https://www.rfc-editor.org/rfc/rfc6265#section-5.2.6"></ref>
 						<ref type="url" id="https://owasp.org/www-community/HttpOnly"></ref>
@@ -3071,11 +2852,9 @@ is/are missing the &quot;HttpOnly&quot; cookie attribute.
 							<value>AV:N/AC:L/Au:N/C:N/I:N/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Apache HTTP Server is prone to a denial of service vulnerability.|insight=Flaw is due to vulnerability in
-  lua_websocket_read function in lua_request.c in the mod_lua module.|affected=Apache HTTP Server versions through
-  2.4.12.|impact=Successful exploitation will allow a remote
-  attacker to cause a denial of service via some crafted dimension.|solution=Update to version 2.4.13 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.13 or later.</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server versions through
+  2.4.12.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2015-0228"></ref>
 						<ref type="url" id="https://bugs.mageia.org/show_bug.cgi?id=15428"></ref>
@@ -3157,12 +2936,8 @@ path / port:       8080/tcp
 							<value>AV:N/AC:L/Au:N/C:N/I:N/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Apache HTTP Server is prone to a denial of service vulnerability.|insight=Flaw is due to an out-of-bounds read
-  condition in the &apos;handle_headers&apos; function in mod_proxy_fcgi that is triggered
-  as user-supplied input is not properly validated when handling responses from
-  FastCGI servers.|affected=Apache HTTP Server version 2.4.10.|impact=Successful exploitation will allow a remote
-  attacker to cause a denial of service via specially crafted response.|solution=Update to version 2.4.12 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.12 or later.</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Placeholder summary|insight=Placeholder insight with &apos;name&apos;|affected=Apache HTTP Server version 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2014-3583"></ref>
 						<ref type="url" id="https://bugzilla.redhat.com/show_bug.cgi?id=1163555"></ref>
@@ -3242,11 +3017,8 @@ path / port:       8080/tcp
 							<value>AV:N/AC:L/Au:N/C:N/I:N/A:P</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Apache HTTP Server is prone to a denial of service (DoS)
-  vulnerability.|insight=A NULL pointer deference was found in mod_cache. A malicious
-  HTTP server could cause a crash in a caching forward proxy configuration. This crash would only
-  be a denial of service if using a threaded MPM.|affected=Apache HTTP Server version 2.4.1 through 2.4.10.|impact=|solution=Update to version 2.4.12 or later.|vuldetect=Checks if a vulnerable version is present on the target host.|solution_type=VendorFix</tags>
-					<solution type="VendorFix">Update to version 2.4.12 or later.</solution>
+					<tags>cvss_base_vector=AV:N/AC:L/Au:N/C:N/I:N/A:P|summary=Placeholder summary|insight=Placeholder insight|affected=Apache HTTP Server version 2.4.1 through 2.4.10.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=VendorFix</tags>
+					<solution type="VendorFix">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-2014-3581"></ref>
 						<ref type="url" id="https://httpd.apache.org/security/vulnerabilities_24.html"></ref>
@@ -3306,23 +3078,9 @@ path / port:       8080/tcp
 							<value>AV:A/AC:L/Au:N/C:P/I:P/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:A/AC:L/Au:N/C:P/I:P/A:N|summary=The host / application transmits sensitive information (username, passwords) in
-  cleartext via HTTP.|insight=|affected=Hosts / applications which doesn&apos;t enforce the transmission of sensitive data via an
-  encrypted SSL/TLS connection.|impact=An attacker could use this situation to compromise or eavesdrop on the
-  HTTP communication between the client and the server using a man-in-the-middle attack to get access to
-  sensitive data like usernames or passwords.|solution=Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.
-  Additionally make sure the host / application is redirecting all users to the secured SSL/TLS connection before
-  allowing to input sensitive data into the mentioned functions.|vuldetect=Evaluate previous collected information and check if the host / application is not
-  enforcing the transmission of sensitive data via an encrypted SSL/TLS connection.
-
-  The script is currently checking the following:
-
-  - HTTP Basic Authentication (Basic Auth)
-
-  - HTTP Forms (e.g. Login) with input field of type &apos;password&apos;|solution_type=Workaround</tags>
-					<solution type="Workaround">Enforce the transmission of sensitive data via an encrypted SSL/TLS connection.
-  Additionally make sure the host / application is redirecting all users to the secured SSL/TLS connection before
-  allowing to input sensitive data into the mentioned functions.</solution>
+					<tags>cvss_base_vector=AV:A/AC:L/Au:N/C:P/I:P/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=Hosts / applications which doesn&apos;t enforce the transmission of sensitive data via an
+  encrypted SSL/TLS connection.|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect with &apos;name&apos;|solution_type=Workaround</tags>
+					<solution type="Workaround">Placeholder solution</solution>
 					<refs>
 						<ref type="url" id="https://www.owasp.org/index.php/Top_10_2013-A2-Broken_Authentication_and_Session_Management"></ref>
 						<ref type="url" id="https://www.owasp.org/index.php/Top_10_2013-A6-Sensitive_Data_Exposure"></ref>
@@ -3369,37 +3127,8 @@ http://10.20.0.125:8080/login.php:password
 							<value>AV:N/AC:H/Au:N/C:P/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:N/AC:H/Au:N/C:P/I:N/A:N|summary=The remote host implements TCP timestamps and therefore allows
-  to compute the uptime.|insight=The remote host implements TCP timestamps, as defined by
-  RFC1323/RFC7323.|affected=TCP implementations that implement RFC1323/RFC7323.|impact=A side effect of this feature is that the uptime of the remote
-  host can sometimes be computed.|solution=To disable TCP timestamps on linux add the line
-  &apos;net.ipv4.tcp_timestamps = 0&apos; to /etc/sysctl.conf. Execute &apos;sysctl -p&apos; to apply the settings at
-  runtime.
-
-  To disable TCP timestamps on Windows execute &apos;netsh int tcp set global timestamps=disabled&apos;
-
-  Starting with Windows Server 2008 and Vista, the timestamp can not be completely disabled.
-
-  The default behavior of the TCP/IP stack on this Systems is to not use the Timestamp options when
-  initiating TCP connections, but use them if the TCP peer that is initiating communication includes
-  them in their synchronize (SYN) segment.
-
-  See the references for more information.|vuldetect=Special IP packets are forged and sent with a little delay in
-  between to the target IP. The responses are searched for a timestamps. If found, the timestamps
-  are reported.|solution_type=Mitigation</tags>
-					<solution type="Mitigation">To disable TCP timestamps on linux add the line
-  &apos;net.ipv4.tcp_timestamps = 0&apos; to /etc/sysctl.conf. Execute &apos;sysctl -p&apos; to apply the settings at
-  runtime.
-
-  To disable TCP timestamps on Windows execute &apos;netsh int tcp set global timestamps=disabled&apos;
-
-  Starting with Windows Server 2008 and Vista, the timestamp can not be completely disabled.
-
-  The default behavior of the TCP/IP stack on this Systems is to not use the Timestamp options when
-  initiating TCP connections, but use them if the TCP peer that is initiating communication includes
-  them in their synchronize (SYN) segment.
-
-  See the references for more information.</solution>
+					<tags>cvss_base_vector=AV:N/AC:H/Au:N/C:P/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=TCP implementations that implement RFC1323/RFC7323.|impact=Placeholder impact|solution=Placeholder solution with &apos;name&apos;|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution with &apos;quoted&apos;</solution>
 					<refs>
 						<ref type="url" id="https://datatracker.ietf.org/doc/html/rfc1323"></ref>
 						<ref type="url" id="https://datatracker.ietf.org/doc/html/rfc7323"></ref>
@@ -3449,22 +3178,8 @@ Packet 2: 4143429312
 							<value>AV:L/AC:L/Au:N/C:P/I:N/A:N</value>
 						</severity>
 					</severities>
-					<tags>cvss_base_vector=AV:L/AC:L/Au:N/C:P/I:N/A:N|summary=The remote host responded to an ICMP timestamp request.|insight=The Timestamp Reply is an ICMP message which replies to a
-  Timestamp message. It consists of the originating timestamp sent by the sender of the Timestamp as
-  well as a receive timestamp and a transmit timestamp.|affected=|impact=This information could theoretically be used to exploit weak
-  time-based random number generators in other services.|solution=Various mitigations are possible:
-
-  - Disable the support for ICMP timestamp on the remote host completely
-
-  - Protect the remote host by a firewall, and block ICMP packets passing through the firewall in
-  either direction (either completely or only for untrusted networks)|vuldetect=Sends an ICMP Timestamp (Type 13) request and checks if a
-  Timestamp Reply (Type 14) is received.|solution_type=Mitigation</tags>
-					<solution type="Mitigation">Various mitigations are possible:
-
-  - Disable the support for ICMP timestamp on the remote host completely
-
-  - Protect the remote host by a firewall, and block ICMP packets passing through the firewall in
-  either direction (either completely or only for untrusted networks)</solution>
+					<tags>cvss_base_vector=AV:L/AC:L/Au:N/C:P/I:N/A:N|summary=Placeholder summary|insight=Placeholder insight|affected=|impact=Placeholder impact|solution=Placeholder solution|vuldetect=Placeholder vuldetect|solution_type=Mitigation</tags>
+					<solution type="Mitigation">Placeholder solution</solution>
 					<refs>
 						<ref type="cve" id="CVE-1999-0524"></ref>
 						<ref type="url" id="https://datatracker.ietf.org/doc/html/rfc792"></ref>

@@ -13,7 +13,7 @@
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -33436,7 +33436,7 @@ Content-Length: 58596
 							
 						</instances>
 						<count>34</count>
-						<solution>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>200</cweid>
@@ -33480,7 +33480,7 @@ Content-Length: 58596
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page &#x2014; covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -181949,7 +181949,7 @@ Content-Length: 54090
 							
 						</instances>
 						<count>117</count>
-						<solution>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>The following directives either allow wildcard sources (or ancestors), are not defined, or are overly broadly defined: 
 script-src, style-src, img-src, connect-src, frame-src, font-src, media-src, object-src, manifest-src, worker-src, prefetch-src, form-action
 
@@ -181989,7 +181989,7 @@ https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page &#x2014; covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -330107,7 +330107,7 @@ Content-Length: 54090
 							
 						</instances>
 						<count>117</count>
-						<solution>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>script-src includes unsafe-inline.</otherinfo>
 						<reference>http://www.w3.org/TR/CSP2/
 http://www.w3.org/TR/CSP/
@@ -330144,7 +330144,7 @@ https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_
 						<confidence>3</confidence>
 						<riskdesc>Medium (High)</riskdesc>
 						<confidencedesc>High</confidencedesc>
-						<desc>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks. Including (but not limited to) Cross Site Scripting (XSS), and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page &#x2014; covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -484616,7 +484616,7 @@ Content-Length: 54090
 							
 						</instances>
 						<count>122</count>
-						<solution>Ensure that your web server, application server, load balancer, etc. is properly configured to set the Content-Security-Policy header.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>style-src includes unsafe-inline.</otherinfo>
 						<reference>http://www.w3.org/TR/CSP2/
 http://www.w3.org/TR/CSP/
@@ -484653,7 +484653,7 @@ https://developers.google.com/web/fundamentals/security/csp#policy_applies_to_a_
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>The identified library jquery, version 1.8.3 is vulnerable.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -494167,7 +494167,7 @@ if ( typeof define === &quot;function&quot; &amp;&amp; define.amd &amp;&amp; def
 							
 						</instances>
 						<count>1</count>
-						<solution>Please upgrade to the latest version of jquery.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>CVE-2020-11023
 CVE-2020-11022
 CVE-2015-9251
@@ -494261,12 +494261,9 @@ https://blog.jquery.com/2020/04/10/jquery-3-5-0-released/
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>Cross-site Scripting (XSS) is an attack technique that involves echoing attacker-supplied code into a user&apos;s browser instance. A browser instance can be a standard web browser client, or a browser object embedded in a software product such as the browser within WinAmp, an RSS reader, or an email client. The code itself is usually written in HTML/JavaScript, but may also extend to VBScript, ActiveX, Java, Flash, or any other browser-supported technology.
-When an attacker gets a user&apos;s browser to execute his/her code, the code will run within the security context (or zone) of the hosting web site. With this level of privilege, the code has the ability to read, modify and transmit any sensitive data accessible by the browser. A Cross-site Scripted user could have his/her account hijacked (cookie theft), their browser redirected to another location, or possibly shown fraudulent content delivered by the web site they are visiting. Cross-site Scripting attacks essentially compromise the trust relationship between a user and the web site. Applications utilizing browser object instances which load content from the file system may execute code under the local machine zone allowing for system compromise.
+						<desc>Placeholder desc paragraph one.
 
-There are three types of Cross-site Scripting attacks: non-persistent, persistent and DOM-based.
-Non-persistent attacks and DOM-based attacks require a user to either visit a specially crafted link laced with malicious code, or visit a malicious web page containing a web form, which when posted to the vulnerable site, will mount the attack. Using a malicious form will oftentimes take place when the vulnerable resource only accepts HTTP POST requests. In such a case, the form can be submitted automatically, without the victim&apos;s knowledge (e.g. by using JavaScript). Upon clicking on the malicious link or submitting the malicious form, the XSS payload will get echoed back and will get interpreted by the user&apos;s browser and execute. Another technique to send almost arbitrary requests (GET and POST) is by using an embedded client, such as Adobe Flash.
-Persistent attacks occur when the malicious code is submitted to a web site where it&apos;s stored for a period of time. Examples of an attacker&apos;s favorite targets often include message board posts, web mail messages, and web chat software. The unsuspecting user is not required to interact with any additional site/link (e.g. an attacker site or a malicious link sent via email), just simply view the web page containing the code.</desc>
+Placeholder desc paragraph two with more detail. with &apos;quoted&apos;</desc>
 						<instances>
 							
 								<instance>
@@ -509211,30 +509208,11 @@ Content-Length: 50508
 							
 						</instances>
 						<count>15</count>
-						<solution>Phase: Architecture and Design
-Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.
-Examples of libraries and frameworks that make it easier to generate properly encoded output include Microsoft&apos;s Anti-XSS library, the OWASP ESAPI Encoding module, and Apache Wicket.
+						<solution>Placeholder solution paragraph one.
 
-Phases: Implementation; Architecture and Design
-Understand the context in which your data will be used and the encoding that will be expected. This is especially important when transmitting data between different components, or when generating outputs that can contain multiple encodings at the same time, such as web pages or multi-part mail messages. Study all expected communication protocols and data representations to determine the required encoding strategies.
-For any data that will be output to another web page, especially any data that was received from external inputs, use the appropriate encoding on all non-alphanumeric characters.
-Consult the XSS Prevention Cheat Sheet for more details on the types of encoding and escaping that are needed.
+Placeholder solution paragraph two with more detail.
 
-Phase: Architecture and Design
-For any security checks that are performed on the client side, ensure that these checks are duplicated on the server side, in order to avoid CWE-602. Attackers can bypass the client-side checks by modifying values after the checks have been performed, or by changing the client to remove the client-side checks entirely. Then, these modified values would be submitted to the server.
-
-If available, use structured mechanisms that automatically enforce the separation between data and code. These mechanisms may be able to provide the relevant quoting, encoding, and validation automatically, instead of relying on the developer to provide this capability at every point where output is generated.
-
-Phase: Implementation
-For every web page that is generated, use and specify a character encoding such as ISO-8859-1 or UTF-8. When an encoding is not specified, the web browser may choose a different encoding by guessing which encoding is actually being used by the web page. This can cause the web browser to treat certain sequences as special, opening up the client to subtle XSS attacks. See CWE-116 for more mitigations related to encoding/escaping.
-
-To help mitigate XSS attacks against the user&apos;s session cookie, set the session cookie to be HttpOnly. In browsers that support the HttpOnly feature (such as more recent versions of Internet Explorer and Firefox), this attribute can prevent the user&apos;s session cookie from being accessible to malicious client-side scripts that use document.cookie. This is not a complete solution, since HttpOnly is not supported by all browsers. More importantly, XMLHTTPRequest and other powerful browser technologies provide read access to HTTP headers, including the Set-Cookie header in which the HttpOnly flag is set.
-
-Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.
-
-When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;
-
-Ensure that you perform input validation at well-defined interfaces within the application. This will help protect the application even if a component is reused or moved elsewhere.</solution>
+Placeholder solution paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</solution>
 						<otherinfo></otherinfo>
 						<reference>http://projects.webappsec.org/Cross-Site-Scripting
 http://cwe.mitre.org/data/definitions/79.html</reference>
@@ -509273,13 +509251,11 @@ http://cwe.mitre.org/data/definitions/79.html</reference>
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>The Path Traversal attack technique allows an attacker access to files, directories, and commands that potentially reside outside the web document root directory. An attacker may manipulate a URL in such a way that the web site will execute or reveal the contents of arbitrary files anywhere on the web server. Any device that exposes an HTTP-based interface is potentially vulnerable to Path Traversal.
+						<desc>Placeholder desc paragraph one.
 
-Most web sites restrict user access to a specific portion of the file-system, typically called the &quot;web document root&quot; or &quot;CGI root&quot; directory. These directories contain the files intended for user access and the executable necessary to drive web application functionality. To access files or execute commands anywhere on the file-system, Path Traversal attacks will utilize the ability of special-characters sequences.
+Placeholder desc paragraph two with more detail.
 
-The most basic Path Traversal attack uses the &quot;../&quot; special-character sequence to alter the resource location requested in the URL. Although most popular web servers will prevent this technique from escaping the web document root, alternate encodings of the &quot;../&quot; sequence may help bypass the security filters. These method variations include valid and invalid Unicode-encoding (&quot;..%u2216&quot; or &quot;..%c0%af&quot;) of the forward slash character, backslash characters (&quot;..\&quot;) on Windows-based servers, URL encoded characters &quot;%2e%2e%2f&quot;), and double URL encoding (&quot;..%255c&quot;) of the backslash character.
-
-Even if the web server properly restricts Path Traversal attempts in the URL path, a web application itself may still be vulnerable due to improper handling of user-supplied input. This is a common problem of web applications that use template mechanisms or load static text from files. In variations of the attack, the original URL parameter value is substituted with the file name of one of the web application&apos;s dynamic scripts. Consequently, the results can reveal source code because the file is interpreted as text instead of an executable script. These techniques often employ additional special characters such as the dot (&quot;.&quot;) to reveal the listing of the current working directory, or &quot;%00&quot; NULL characters in order to bypass rudimentary file extension checks.</desc>
+Placeholder desc paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</desc>
 						<instances>
 							
 								<instance>
@@ -520084,27 +520060,11 @@ phinius:x:1000:1000::/home/phinius:/bin/sh
 							
 						</instances>
 						<count>9</count>
-						<solution>Assume all input is malicious. Use an &quot;accept known good&quot; input validation strategy, i.e., use an allow list of acceptable inputs that strictly conform to specifications. Reject any input that does not strictly conform to specifications, or transform it into something that does. Do not rely exclusively on looking for malicious or malformed inputs (i.e., do not rely on a deny list). However, deny lists can be useful for detecting potential attacks or determining which inputs are so malformed that they should be rejected outright.
+						<solution>Placeholder solution paragraph one.
 
-When performing input validation, consider all potentially relevant properties, including length, type of input, the full range of acceptable values, missing or extra inputs, syntax, consistency across related fields, and conformance to business rules. As an example of business rule logic, &quot;boat&quot; may be syntactically valid because it only contains alphanumeric characters, but it is not valid if you are expecting colors such as &quot;red&quot; or &quot;blue.&quot;
+Placeholder solution paragraph two with more detail.
 
-For filenames, use stringent allow lists that limit the character set to be used. If feasible, only allow a single &quot;.&quot; character in the filename to avoid weaknesses, and exclude directory separators such as &quot;/&quot;. Use an allow list of allowable file extensions.
-
-Warning: if you attempt to cleanse your data, then do so that the end result is not in the form that can be dangerous. A sanitizing mechanism can remove characters such as &apos;.&apos; and &apos;;&apos; which may be required for some exploits. An attacker can try to fool the sanitizing mechanism into &quot;cleaning&quot; data into a dangerous form. Suppose the attacker injects a &apos;.&apos; inside a filename (e.g. &quot;sensi.tiveFile&quot;) and the sanitizing mechanism removes the character resulting in the valid filename, &quot;sensitiveFile&quot;. If the input data are now assumed to be safe, then the file may be compromised. 
-
-Inputs should be decoded and canonicalized to the application&apos;s current internal representation before being validated. Make sure that your application does not decode the same input twice. Such errors could be used to bypass allow list schemes by introducing dangerous inputs after they have been checked.
-
-Use a built-in path canonicalization function (such as realpath() in C) that produces the canonical version of the pathname, which effectively removes &quot;..&quot; sequences and symbolic links.
-
-Run your code using the lowest privileges that are required to accomplish the necessary tasks. If possible, create isolated accounts with limited privileges that are only used for a single task. That way, a successful attack will not immediately give the attacker access to the rest of the software or its environment. For example, database applications rarely need to run as the database administrator, especially in day-to-day operations.
-
-When the set of acceptable objects, such as filenames or URLs, is limited or known, create a mapping from a set of fixed input values (such as numeric IDs) to the actual filenames or URLs, and reject all other inputs.
-
-Run your code in a &quot;jail&quot; or similar sandbox environment that enforces strict boundaries between the process and the operating system. This may effectively restrict which files can be accessed in a particular directory or which commands can be executed by your software.
-
-OS-level examples include the Unix chroot jail, AppArmor, and SELinux. In general, managed code may provide some protection. For example, java.io.FilePermission in the Java SecurityManager allows you to specify restrictions on file operations.
-
-This may not be a feasible solution, and it only limits the impact to the operating system; the rest of your application may still be subject to compromise.</solution>
+Placeholder solution paragraph three. with &apos;quoted&apos; &quot;quoted&quot;</solution>
 						<otherinfo></otherinfo>
 						<reference>http://projects.webappsec.org/Path-Traversal
 http://cwe.mitre.org/data/definitions/22.html</reference>
@@ -520143,7 +520103,7 @@ http://cwe.mitre.org/data/definitions/22.html</reference>
 						<confidence>2</confidence>
 						<riskdesc>High (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>SQL injection may be possible.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -520639,18 +520599,9 @@ Content-Type: text/html; charset=UTF-8
 							
 						</instances>
 						<count>2</count>
-						<solution>Do not trust client side input, even if there is client side validation in place.
-In general, type check all data on the server side.
-If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by &apos;?&apos;
-If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.
-If database Stored Procedures can be used, use them.
-Do *not* concatenate strings into queries in the stored procedure, or use &apos;exec&apos;, &apos;exec immediate&apos;, or equivalent functionality!
-Do not create dynamic SQL queries using simple string concatenation.
-Escape all data received from the client.
-Apply an &apos;allow list&apos; of allowed characters, or a &apos;deny list&apos; of disallowed characters in user input.
-Apply the principle of least privilege by using the least privileged database user possible.
-In particular, avoid using the &apos;sa&apos; or &apos;db-owner&apos; database users. This does not eliminate SQL injection, but minimizes its impact.
-Grant the minimum database access that is necessary for the application.</solution>
+						<solution>Placeholder solution that spans
+multiple wrapped lines like the original export.
+Further wrapped placeholder text continues here. with &apos;quoted&apos;</solution>
 						<otherinfo>The original page results were successfully replicated using the expression [13-2] as the parameter value
 The parameter value being modified was stripped from the HTML output for the purposes of the comparison</otherinfo>
 						<reference>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</reference>
@@ -520689,7 +520640,7 @@ The parameter value being modified was stripped from the HTML output for the pur
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -538897,7 +538848,7 @@ Content-Type: text/html;charset=UTF-8
 							
 						</instances>
 						<count>126</count>
-						<solution>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo></otherinfo>
 						<reference></reference>
 						<cweid>200</cweid>
@@ -538941,7 +538892,7 @@ Content-Type: text/html;charset=UTF-8
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>It is possible to view a listing of the directory contents. Directory listings may reveal hidden scripts, include files, backup source files, etc., which can be accessed to reveal sensitive information.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -545216,7 +545167,7 @@ Content-Type: text/html;charset=UTF-8
 							
 						</instances>
 						<count>106</count>
-						<solution>Configure the web server to disable directory browsing.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>Web server identified: Apache 2</otherinfo>
 						<reference>https://cwe.mitre.org/data/definitions/548.html</reference>
 						<cweid>548</cweid>
@@ -545248,7 +545199,7 @@ Content-Type: text/html;charset=UTF-8
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>This check looks for insecure HTTP pages that host HTTPS forms. The issue is that an insecure HTTP page can easily be hijacked through MITM and the secure HTTPS form can be replaced or spoofed.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -557816,7 +557767,7 @@ var lValidateInput = &quot;FALSE&quot;
 							
 						</instances>
 						<count>10</count>
-						<solution>Use HTTPS for landing pages that host secure forms.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>The response to the following request over HTTP included an HTTPS form tag action attribute value:
 
 http://localhostThe context was:
@@ -557863,7 +557814,7 @@ http://localhostThe context was:
 						<confidence>2</confidence>
 						<riskdesc>Medium (Medium)</riskdesc>
 						<confidencedesc>Medium</confidencedesc>
-						<desc>The identified library jquery, version 1.3.2 is vulnerable.</desc>
+						<desc>Placeholder desc</desc>
 						<instances>
 							
 								<instance>
@@ -567433,7 +567384,7 @@ if ( typeof define === &quot;function&quot; &amp;&amp; define.amd &amp;&amp; def
 							
 						</instances>
 						<count>2</count>
-						<solution>Please upgrade to the latest version of jquery.</solution>
+						<solution>Placeholder solution</solution>
 						<otherinfo>CVE-2011-4969
 CVE-2020-11023
 CVE-2020-11022
