@@ -1294,7 +1294,7 @@ class TestCsrfProtection:
             assert res.status_code == 403
 
 
-    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS)
+    @override_settings(ALLOWED_HOSTS=CSRF_TEST_ALLOWED_HOSTS, USE_X_FORWARDED_HOST=True, USE_X_FORWARDED_PORT=True)
     @pytest.mark.parametrize(('headers', 'scheme', 'allowed'), [
         # Non-browser clients
         ({}, 'ws', True),
@@ -1315,8 +1315,20 @@ class TestCsrfProtection:
         ({'sec-fetch-site': 'same-origin', 'origin': 'http://victim.example.com'}, 'ws', True),
         ({'sec-fetch-site': 'same-site', 'origin': 'http://sibling.example.com'}, 'ws', False),
         ({'sec-fetch-site': 'cross-site', 'origin': 'http://victim.example.com'}, 'ws', False),
-        # Reverse-proxy case: Sec-Fetch-Site is trustworthy; Host/Origin may disagree
+        # Reverse-proxy test cases: Sec-Fetch-Site is trustworthy; Host/Origin may disagree
         ({'sec-fetch-site': 'same-origin', 'origin': 'https://victim.example.com', 'host': 'proxy.internal'}, 'ws', True),
+        # X-Forwarded-Proto selects the scheme. SECURE_PROXY_SSL_HEADER is always configured.
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'https'}, 'ws', True),
+        ({'origin': 'http://victim.example.com', 'x-forwarded-proto': 'https'}, 'ws', False),
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'http'}, 'wss', False),
+        # Host from X-Forwarded-Host
+        ({'origin': 'https://victim.example.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', True),
+        ({'origin': 'https://victim.example.com', 'host': 'upstream.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', True),
+        ({'origin': 'https://evil.attacker.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', False),
+        ({'origin': 'https://evil.attacker.com', 'host': 'proxy.internal', 'x-forwarded-host': 'evil.attacker.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', False),
+        # Sec-Fetch-Site stays authoritative when the forwarded host matches Origin
+        ({'sec-fetch-site': 'cross-site', 'origin': 'https://victim.example.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', False),
+        ({'sec-fetch-site': 'same-origin', 'origin': 'https://evil.attacker.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', True),
     ])
     @pytest.mark.asyncio()
     async def test_websocket(self, headers, scheme, allowed):
