@@ -1,5 +1,9 @@
 # Changelog
 
+## v2026.118 - 2026-12-09
+* Fix WebSocket origin validation behind reverse proxies
+
+
 ## v2026.117 - 2026-12-09
 * AI agent: search titles in agent history
 * Fix findings not sorted in report search results

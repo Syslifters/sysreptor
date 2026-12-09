@@ -5,8 +5,8 @@ from urllib.parse import urlsplit
 from channels.security.websocket import WebsocketDenier
 from django.conf import settings
 from django.core.exceptions import DisallowedHost
+from django.core.handlers.asgi import ASGIRequest
 from django.http import HttpResponseNotFound
-from django.http.request import split_domain_port, validate_host
 from django.middleware import csrf
 from django.utils import cache, deprecation, timezone
 from django.utils.http import parse_header_parameters
@@ -188,19 +188,19 @@ class WebsocketCsrfMiddleware:
 
     @staticmethod
     def check_scope(scope):
-        headers = {name.decode('latin1').lower(): value.decode('latin1') for name, value in scope.get('headers', [])}
-        host = headers.get('host') or ''
-        domain, _ = split_domain_port(host)
-        if not domain or not validate_host(domain, settings.ALLOWED_HOSTS):
+        request = ASGIRequest({**scope, 'method': scope.get('method', 'GET')}, None)
+        try:
+            host = request.get_host()
+        except DisallowedHost:
             return False
 
-        sec_fetch_site = headers.get('sec-fetch-site')
-        origin = headers.get('origin')
+        sec_fetch_site = request.META.get('HTTP_SEC_FETCH_SITE')
+        origin = request.META.get('HTTP_ORIGIN')
         if sec_fetch_site is None and origin is None:
             return True
         return CsrfMiddleware.is_same_origin(
             sec_fetch_site=sec_fetch_site,
             origin=origin,
-            scheme=scope.get('scheme', 'ws'),
+            scheme=request.scheme,
             host=host,
         )
