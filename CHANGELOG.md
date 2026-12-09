@@ -1,13 +1,14 @@
 # Changelog
 
-## Upcoming
+## v2026.117 - 2026-12-09
 * AI agent: search titles in agent history
 * Fix findings not sorted in report search results
 * Update `project.updated` when subresources change
+* Fix auto-assign current user when creating findings from templates
+* Fix history timeline query error
 * Plugin `jira`: increase jira request timeouts
 * Plugin `jira`: search jira project list
-* Fix auto-assign current user when creating findings from templates
-* Fix jira plugin permissions
+* Plugin `jira`: Fix jira plugin permissions
 
 
 ## v2026.113 - 2026-12-02
