@@ -1,8 +1,9 @@
 # Changelog
 
 ## Upcoming
-* Markdown editor: Improve search match highlighting of selected result
+* Allow exporting and importing findings
 * Validate JSON schema and regex in subprocesses
+* Markdown editor: Improve search match highlighting of selected result
 
 
 ## v2026.123 - 2026-12-16

@@ -12,6 +12,10 @@
         @update:findings="sortFindings"
         @create:finding="createFindingDialogRef?.open"
         @delete:findings="deleteFindings"
+        :perform-findings-import="performFindingsImport"
+        :findings-export-url="`/api/v1/pentestprojects/${project.id}/findings/export/`"
+        :findings-export-name="'findings-' + project.name"
+        :can-export-findings="auth.hasPermission(UserPermission.PROJECT_EXPORT)"
         v-model:search="reportingCollab.search.value"
         :override-finding-order="project.override_finding_order"
         @update:override-finding-order="toggleOverrideFindingOrder"
@@ -113,6 +117,18 @@ async function sortFindings(findings: PentestFinding[]) {
 }
 async function deleteFindings(findingsToDelete: PentestFinding[]) {
   await bulkAction(findingsToDelete, f => projectStore.deleteFinding(project.value, f), f => `Failed to delete finding "${f.data.title}"`);
+}
+async function performFindingsImport(files: File[]) {
+  const results = await bulkAction(
+    files,
+    file => uploadFileHelper<PentestFinding[]>(`/api/v1/pentestprojects/${project.value.id}/findings/import/`, file),
+    f => `Import failed for "${f.name}"`,
+  );
+  const finding = results.find(r => r)?.[0];
+  if (!finding) {
+    return;
+  }
+  await navigateTo(`/projects/${project.value.id}/reporting/findings/${finding.id}/`);
 }
 async function toggleOverrideFindingOrder() {
   if (!wasOverrideFindingOrder.value) {

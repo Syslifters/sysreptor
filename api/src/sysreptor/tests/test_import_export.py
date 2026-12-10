@@ -1,17 +1,20 @@
+import copy
 import io
 import json
 import tarfile
 
 import pytest
-from django.db.models import ProtectedError, QuerySet, RestrictedError
+from django.db.models import Max, ProtectedError, QuerySet, RestrictedError
 from rest_framework.exceptions import ValidationError
 
 from sysreptor.pentests.collab.text_transformations import SelectionRange
 from sysreptor.pentests.import_export import (
+    export_findings,
     export_notes,
     export_project_types,
     export_projects,
     export_templates,
+    import_findings,
     import_notes,
     import_project_types,
     import_projects,
@@ -558,6 +561,85 @@ class TestImportExport:
         assert imported[1].excalidraw_data == self.p_note2.excalidraw_data
         assert {(i.name, i.file.read()) for i in self.project.images.all()} == set()
         assert {(f.name, f.file.read()) for f in self.project.files.all()} == files
+
+    def test_export_import_findings(self):
+        finding1 = self.project.findings.order_by('order').first()
+        update(finding1, data=finding1.data | {
+            'description': '![](/images/name/image.png) [](/files/name/file.txt)',
+        })
+        findings = list(self.project.findings.order_by('order'))
+        images = {(i.name, i.file.read()) for i in self.project.images.all() if self.project.is_file_referenced(i, findings=True, sections=False, notes=False)}
+        files = {(f.name, f.file.read()) for f in self.project.files.all() if self.project.is_file_referenced(f, findings=True, sections=False, notes=False)}
+        assert images == {(i.name, i.file.read()) for i in [self.project.images.filter_name('image.png').get()]}
+        assert files == {(f.name, f.file.read()) for f in [self.project.files.filter_name('file.txt').get()]}
+
+        archive = archive_to_file(export_findings(self.project))
+        target = create_project(project_type=self.project_type, members=[self.user], findings_kwargs=[{}], images_kwargs=[], files_kwargs=[])
+        existing_max_order = target.findings.aggregate(max_order=Max('order'))['max_order'] or 0
+
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == len(findings)
+        for idx, (i, f) in enumerate(zip(sorted(imported, key=lambda x: x.order), findings, strict=True), start=1):
+            assertKeysEqual(i, f, ['finding_id', 'created', 'status', 'template_id', 'assignee_id'])
+            assert i.data == f.data
+            assert i.order == existing_max_order + idx
+        assert {(i.name, i.file.read()) for i in target.images.all()} == images
+        assert {(f.name, f.file.read()) for f in target.files.all()} == files
+
+        # Import again: ID and file name collision prevention
+        archive.seek(0)
+        imported2 = import_findings(archive, context={'project': target})
+        assert len(imported2) == len(findings)
+        for i, f in zip(sorted(imported2, key=lambda x: x.order), findings, strict=True):
+            assertKeysEqual(i, f, ['status', 'template_id', 'assignee_id'])
+            assert i.finding_id != f.finding_id
+            assert i.order > existing_max_order + len(findings)
+            assert i.data['description'] == self.update_references(
+                f.data['description'], images.union(files), list(target.images.all()) + list(target.files.all()),
+            )
+        assert target.images.count() == len(images) * 2
+        assert target.files.count() == len(files) * 2
+
+    def test_export_import_findings_partial(self):
+        finding = self.project.findings.order_by('order').first()
+        update(finding, data=finding.data | {
+            'description': '![](/images/name/image.png)',
+        })
+        archive = archive_to_file(export_findings(self.project, findings=[finding]))
+        images = {(i.name, i.file.read()) for i in [self.project.images.filter_name('image.png').get()]}
+
+        target = create_project(project_type=self.project_type, findings_kwargs=[], images_kwargs=[], files_kwargs=[])
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == 1
+        assertKeysEqual(imported[0], finding, ['finding_id', 'created', 'status', 'template_id'])
+        assert imported[0].data == finding.data
+        assert {(i.name, i.file.read()) for i in target.images.all()} == images
+        assert target.files.count() == 0
+
+    def test_export_import_findings_incompatible_design(self):
+        finding = create_finding(self.project, data={
+            'title': 'Incompatible finding',
+            'field_markdown': '# markdown',
+            'field_enum': 'enum1',
+            'field_string': 'keep me',
+        })
+        archive = archive_to_file(export_findings(self.project, findings=[finding]))
+
+        # Target design: type change, removed enum choice, removed field
+        finding_fields = copy.deepcopy(self.project_type.finding_fields)
+        next(f for f in finding_fields if f['id'] == 'field_markdown').update({'type': 'number', 'default': 1})
+        next(f for f in finding_fields if f['id'] == 'field_enum')['choices'] = [{'value': 'enum2', 'label': 'Enum Value 2'}]
+        finding_fields = [f for f in finding_fields if f['id'] != 'field_string']
+        target = create_project(
+            project_type=create_project_type(finding_fields=finding_fields),
+            findings_kwargs=[], images_kwargs=[], files_kwargs=[],
+        )
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == 1
+        data = imported[0].data_all
+        assert data.get('field_markdown') is None
+        assert data.get('field_enum') is None
+        assert data.get('field_string') == 'keep me'
 
 
 @pytest.mark.django_db()
