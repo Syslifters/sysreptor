@@ -1321,6 +1321,13 @@ class TestCsrfProtection:
         ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'https'}, 'ws', True),
         ({'origin': 'http://victim.example.com', 'x-forwarded-proto': 'https'}, 'ws', False),
         ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'http'}, 'wss', False),
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'wss'}, 'ws', True),
+        ({'origin': 'http://victim.example.com', 'x-forwarded-proto': 'wss'}, 'ws', False),
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'HTTPS'}, 'ws', True),
+        ({'origin': 'http://victim.example.com', 'x-forwarded-proto': 'HTTPS'}, 'ws', False),
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'WSS'}, 'ws', True),
+        ({'origin': 'https://victim.example.com', 'x-forwarded-proto': 'http,https'}, 'ws', False),
+        ({'origin': 'https://victim.example.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'wss'}, 'ws', True),
         # Host from X-Forwarded-Host
         ({'origin': 'https://victim.example.com', 'host': 'proxy.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', True),
         ({'origin': 'https://victim.example.com', 'host': 'upstream.internal', 'x-forwarded-host': 'victim.example.com', 'x-forwarded-proto': 'https', 'x-forwarded-port': '443'}, 'ws', True),

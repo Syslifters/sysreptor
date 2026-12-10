@@ -188,7 +188,7 @@ class WebsocketCsrfMiddleware:
 
     @staticmethod
     def check_scope(scope):
-        request = ASGIRequest({**scope, 'method': scope.get('method', 'GET')}, None)
+        request = ASGIRequest({'method': scope.get('method', 'GET')} | scope, None)
         try:
             host = request.get_host()
         except DisallowedHost:
@@ -198,9 +198,19 @@ class WebsocketCsrfMiddleware:
         origin = request.META.get('HTTP_ORIGIN')
         if sec_fetch_site is None and origin is None:
             return True
+
+        scheme = request.scheme
+        if (
+            settings.SECURE_PROXY_SSL_HEADER and
+            (header_value := request.META.get(settings.SECURE_PROXY_SSL_HEADER[0])) and
+            header_value.split(',', 1)[0].strip().lower() in {'https', 'wss'}
+        ):
+            # Normalize scheme: wss to https
+            scheme = 'https'
+
         return CsrfMiddleware.is_same_origin(
             sec_fetch_site=sec_fetch_site,
             origin=origin,
-            scheme=request.scheme,
+            scheme=scheme,
             host=host,
         )
