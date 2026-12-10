@@ -21,7 +21,7 @@ services:
       retries: 30
     stop_grace_period: 120s
   redis:
-    image: redis:8.0-alpine
+    image: redis:8.12-alpine
     command: sh -c 'exec redis-server --requirepass "$${REDIS_PASSWORD:-}"'
     environment:
       REDIS_PASSWORD: reportcreator
