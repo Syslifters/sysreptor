@@ -526,6 +526,58 @@ class TestAPITokenCreate:
 
 
 @pytest.mark.django_db()
+class TestAPITokenCreateWithApiTokenAuth:
+    @pytest.fixture(autouse=True)
+    def setUp(self):
+        self.user = create_user(is_superuser=True)
+        self.other = create_user(apitoken=True)
+        self.admin_token = create_api_token(self.user, admin_permissions_enabled=True)
+        self.client = api_client_with_token(self.admin_token)
+
+    @pytest.mark.parametrize(('token_kwargs', 'target', 'expected'), [
+        ({'admin_permissions_enabled': True}, 'self', 201),
+        ({'admin_permissions_enabled': True}, 'other', 403),
+        ({'admin_permissions_enabled': False}, 'self', 403),
+        ({'permissions': [Permission.USER_EDIT]}, 'self', 403),
+    ])
+    def test_create(self, token_kwargs, target, expected):
+        res = api_client_with_token(create_api_token(self.user, **token_kwargs)).post(
+            reverse('apitoken-list', kwargs={'pentestuser_pk': 'self' if target == 'self' else self.other.pk}),
+            data={'name': 'token', 'admin_permissions_enabled': expected == 201},
+        )
+        assert res.status_code == expected, res.data
+        if expected == 201:
+            assert res.data['token']
+            assert res.data['admin_permissions_enabled'] is True
+
+    def test_admin_token_can_list_and_revoke(self):
+        # Revoke the other user first. Deleting the authenticating token makes the next request fail.
+        for user_pk, token_pk in [(self.other.pk, self.other.api_tokens.get().pk), ('self', self.admin_token.pk)]:
+            assert self.client.get(reverse('apitoken-list', kwargs={'pentestuser_pk': user_pk})).status_code == 200
+            assert self.client.delete(reverse('apitoken-detail', kwargs={'pentestuser_pk': user_pk, 'pk': token_pk})).status_code == 204
+
+    @pytest.mark.parametrize(('owner', 'token_kwargs', 'target'), [
+        ('admin', {'admin_permissions_enabled': False}, 'self'),
+        ('admin', {'permissions': [Permission.USER_EDIT]}, 'self'),
+        ('admin', {'permissions': [Permission.USER_EDIT]}, 'other'),
+        ('manager', {}, 'self'),
+        ('manager', {}, 'other'),
+    ])
+    def test_non_admin_token_cannot_read_or_revoke(self, owner, token_kwargs, target):
+        user = self.user if owner == 'admin' else create_user(roles=['user_manager'])
+        auth_token = create_api_token(user, **token_kwargs)
+        target_user = user if target == 'self' else self.other
+        victim = target_user.api_tokens.exclude(pk=auth_token.pk).first() or APIToken.objects.create(user=target_user, name='victim')
+        client = api_client_with_token(auth_token)
+        user_pk = 'self' if target == 'self' else target_user.pk
+
+        assert client.get(reverse('apitoken-list', kwargs={'pentestuser_pk': user_pk})).status_code == 403
+        assert client.get(reverse('apitoken-detail', kwargs={'pentestuser_pk': user_pk, 'pk': victim.pk})).status_code == 403
+        assert client.delete(reverse('apitoken-detail', kwargs={'pentestuser_pk': user_pk, 'pk': victim.pk})).status_code == 403
+        assert APIToken.objects.filter(pk=victim.pk).exists()
+
+
+@pytest.mark.django_db()
 class TestRestrictedApiToken:
     @pytest.fixture(autouse=True)
     def setUp(self):
