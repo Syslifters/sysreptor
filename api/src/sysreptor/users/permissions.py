@@ -4,7 +4,7 @@ from django.conf import settings
 from django.utils import timezone
 from rest_framework import authentication, exceptions, permissions
 
-from sysreptor.users.auth import forbidden_with_apitoken_auth, is_restricted_api_token
+from sysreptor.users.auth import forbidden_with_apitoken_auth, get_api_token, is_restricted_api_token
 from sysreptor.users.models import PentestUser
 from sysreptor.users.roles import Permission
 from sysreptor.utils import license
@@ -136,9 +136,14 @@ class AuthIdentityViewSetPermissions(permissions.BasePermission):
 
 class APITokenViewSetPermissions(permissions.BasePermission):
     def has_permission(self, request, view):
-        forbidden_with_apitoken_auth(request)
+        if get_api_token(request) and not request.user.is_admin:
+            # Admin API tokens should have all permissions, so they can also manage other API tokens.
+            forbidden_with_apitoken_auth(request)
         user = view.get_user()
         if user == request.user:
+            if request.user.is_admin and get_api_token(request):
+                # Admin API tokens have no browser session to re-authenticate.
+                return True
             return check_sensitive_operation_timeout(request)
         if request.method in permissions.SAFE_METHODS:
             return UserSubresourcePermissions.has_read_permissions(target_user=user, user=request.user)
