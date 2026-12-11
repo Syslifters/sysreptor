@@ -1,4 +1,10 @@
 <template>
+  <file-drop-area
+    multiple
+    @drop="importBtnRef?.performImport($event)"
+    :disabled="props.readonly || !props.performFindingsImport"
+    class="h-100"
+  >
   <v-list 
     select-strategy="single-leaf"
     density="compact" 
@@ -70,6 +76,7 @@
               </v-list-item>
               <btn-import
                 v-if="props.performFindingsImport"
+                ref="importBtnRef"
                 :import="props.performFindingsImport"
                 :disabled="props.readonly"
                 button-variant="list-item"
@@ -297,6 +304,7 @@
       </v-list-item>
     </div>
   </v-list>
+  </file-drop-area>
 </template>
 
 <script setup lang="ts">
@@ -329,6 +337,7 @@ const emit = defineEmits<{
 const router = useRouter();
 const auth = useAuth();
 const apiSettings = useApiSettings();
+const importBtnRef = useTemplateRef('importBtnRef');
 const canExportFindings = computed(() => props.findingsExportUrl && props.canExportFindings !== false);
 
 function sectionUrl(section: ReportSection, trailingSlash = true) {
