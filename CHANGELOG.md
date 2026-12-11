@@ -2,6 +2,7 @@
 
 ## v2026.118 - 2026-12-09
 * Fix WebSocket origin validation behind reverse proxies
+* Plugin `scanimport`: add product field to openvas notes
 
 
 ## v2026.117 - 2026-12-09

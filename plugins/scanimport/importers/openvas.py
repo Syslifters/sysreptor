@@ -68,6 +68,7 @@ class OpenVASImporter(BaseImporter):
                 finding['target'] = finding['host']['hostname'] or finding['host']['ip']
                 finding['affected_components'] = [f"{finding['target']}{':' + finding['host']['port'] if finding['host']['port'] and not finding['host']['port'].startswith('general') else ''}"]
                 finding['references'] = result_xml.xpath('nvt/refs/ref[@type="url"]/@id')
+                finding['product'] = result_xml.findtext('detection/result/details/detail[name="product"]/value')
 
                 findings.append(finding)
 
@@ -126,6 +127,7 @@ class OpenVASImporter(BaseImporter):
                         **OID:** <!--{{ nvt.oid }}-->  
                         **Severity:** <!--{{ severity }}-->  
                         **Port:** <!--{{ port }}-->  
+                        **Product:** <!--{{ product|default:"n/a" }}-->  
 
                         ## Description
                         <!--{{ summary }}-->

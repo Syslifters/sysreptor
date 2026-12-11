@@ -42,7 +42,7 @@ class TestOpenVASImporter:
         assert len(findings) > 0
         for finding in findings:
             # Check required fields
-            required_fields = {'oid', 'title', 'cvss', 'severity', 'host', 'target', 'affected_components', 'references'}
+            required_fields = {'oid', 'title', 'cvss', 'severity', 'host', 'target', 'affected_components', 'references', 'product'}
             assert required_fields - set(finding.keys()) == set([])
             
             # Check data types and values
@@ -50,6 +50,7 @@ class TestOpenVASImporter:
             assert isinstance(finding['affected_components'], list)
             assert isinstance(finding['references'], list)
             assert isinstance(finding['host'], dict)
+            assert isinstance(finding['product'], str|None)
             assert 'ip' in finding['host']
 
     def test_parse_openvas_findings_severity_mapping(self):
@@ -263,8 +264,69 @@ class TestOpenVASImporter:
                 assert 'OID:' in finding_note.text
                 assert 'Severity:' in finding_note.text
                 assert 'Port:' in finding_note.text
+                assert 'Product:' in finding_note.text
                 assert '## Description' in finding_note.text
                 assert '## Solution' in finding_note.text
+
+    def test_parse_notes_product_in_header(self):
+        """Detected product is shown in the finding note header."""
+        test_xml = SimpleUploadedFile("test.xml", b"""
+        <report>
+            <report_format><name>XML</name></report_format>
+            <report>
+                <results>
+                    <result>
+                        <name>Apache finding</name>
+                        <host>10.20.0.125</host>
+                        <port>8080/tcp</port>
+                        <nvt oid="1.3.6.1.4.1.25623.1.0.111111">
+                            <name>Apache finding</name>
+                            <tags>summary=Test</tags>
+                        </nvt>
+                        <detection>
+                            <result id="d1">
+                                <details>
+                                    <detail>
+                                        <name>product</name>
+                                        <value>cpe:/a:apache:http_server:2.4.10</value>
+                                    </detail>
+                                    <detail>
+                                        <name>product</name>
+                                        <value>cpe:/a:apache:http_server:2.4.25</value>
+                                    </detail>
+                                    <detail>
+                                        <name>location</name>
+                                        <value>8080/tcp</value>
+                                    </detail>
+                                </details>
+                            </result>
+                        </detection>
+                        <severity>9.8</severity>
+                    </result>
+                    <result>
+                        <name>Generic finding</name>
+                        <host>10.20.0.125</host>
+                        <port>80/tcp</port>
+                        <nvt oid="1.3.6.1.4.1.25623.1.0.222222">
+                            <name>Generic finding</name>
+                            <tags>summary=Test</tags>
+                        </nvt>
+                        <severity>5.0</severity>
+                    </result>
+                </results>
+            </report>
+        </report>
+        """)
+
+        findings = {f['title']: f['product'] for f in self.importer.parse_openvas_findings([test_xml])}
+        assert findings['Apache finding'] == 'cpe:/a:apache:http_server:2.4.10'
+        assert findings['Generic finding'] is None
+
+        test_xml.seek(0)
+        notes = self.importer.parse_notes([test_xml])
+        finding_notes = {n.title.split(' ', 1)[1]: n.text for n in notes if n.parent and n.parent.title == '10.20.0.125'}
+        assert '**Product:** cpe:/a:apache:http_server:2.4.10' in finding_notes['Apache finding']
+        assert '**Product:** n/a' in finding_notes['Generic finding']
 
     def test_parse_findings_integration(self):
         """Test full findings parsing with template selection"""
