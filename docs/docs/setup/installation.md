@@ -99,6 +99,11 @@ cp -n .env.example .env
 printf "POSTGRES_PASSWORD=$(openssl rand -hex 32 | tr -d '\r\n')\nREDIS_PASSWORD=$(openssl rand -hex 32 | tr -d '\r\n')\n"
 ```
 
+Set the PostgreSQL version for new installations in `.env` (SysReptor requires PostgreSQL 15 or later):
+```shell
+printf "SYSREPTOR_POSTGRES_VERSION=18\n"
+```
+
 Optional: If you want to encrypt sensitive data at rest (data in the database and uploaded files and images), generate encryption keys and add to `app.env`:
 ```shell
 KEY_ID=$(uuidgen | tr -d '\r\n') && printf "ENCRYPTION_KEYS=[{\"id\": \"${KEY_ID}\", \"key\": \"$(openssl rand -base64 32 | tr -d '\r\n')\", \"cipher\": \"AES-GCM\", \"revoked\": false}]\nDEFAULT_ENCRYPTION_KEY_ID=\"${KEY_ID}\"\n"
