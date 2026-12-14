@@ -301,10 +301,7 @@ async function onPrefillPrompt(event: any) {
   const tab = chatTabs.open();
   const state = chatTabs.ensureThread(tab.id);
   state.draftMessage = text;
-
-  if (apiSettings.isProfessionalLicense) {
-    state.agent = AiAgentMode.PROJECT_AGENT;
-  }
+  state.agent = AiAgentMode.PROJECT_AGENT;
 
   await nextTick();
   threadRef.value?.focus?.();

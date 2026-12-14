@@ -472,7 +472,7 @@ function createEmptyAiAgentStoreState(partial?: Partial<AiAgentStoreState>): AiA
     messageHistory: [],
     interrupts: [],
     error: null,
-    agent: useApiSettings().isProfessionalLicense ? AiAgentMode.PROJECT_AGENT : AiAgentMode.PROJECT_ASK,
+    agent: AiAgentMode.PROJECT_AGENT,
     model: useLocalSettings().reportingChatModel,
     run: null,
     currentRequest: null,

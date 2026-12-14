@@ -1,7 +1,12 @@
 # Changelog
 
 ## Upcoming
+* AI agent: unlock agent mode with write access in community edition
+* AI agent: review and revert agent changes in community edition
+* Unlock version history in community edition
+* Allow admin API tokens to manage other API tokens
 * Plugin `jira`: Embed images inline in Jira issue descriptions instead of rendering markdown image syntax as text
+* Plugin `scanimport`: parse OpenVAS `product` field and add to notes
 
 
 ## v2026.118 - 2026-12-09
