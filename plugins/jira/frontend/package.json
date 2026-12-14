@@ -18,7 +18,7 @@
     "@sysreptor/markdown": "../../../packages/markdown",
 
     "nuxt": "~4.7",
-    "vuetify": "~4.3",
+    "vuetify": "~4.4",
     "pinia": "^4.0"
   },
   "devDependencies": {

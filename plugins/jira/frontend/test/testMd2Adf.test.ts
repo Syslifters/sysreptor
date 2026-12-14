@@ -143,7 +143,7 @@ describe('Test markdown to ADF', () => {
       content: [
         { type: 'listItem', content: [
           { type: 'paragraph', content: [{ type: 'text', text: 'Intro' }] },
-          { type: 'codeBlock', attrs: { language: 'http' }, content: [{ type: 'text', text: 'POST /api/v1/pentestusers/' }] },
+          { type: 'codeBlock', attrs: { language: 'http' }, content: [{ type: 'text', text: 'POST /example' }] },
         ]},
         { type: 'listItem', content: [
           { type: 'paragraph', content: [{ type: 'text', text: 'Next' }] },

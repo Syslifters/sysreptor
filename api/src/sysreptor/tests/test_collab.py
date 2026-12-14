@@ -48,7 +48,6 @@ from sysreptor.tests.mock import (
     create_user,
     create_usernotebookpage,
     mock_time,
-    override_configuration,
     update,
     websocket_client,
 )
