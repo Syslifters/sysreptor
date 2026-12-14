@@ -527,7 +527,7 @@ SILENCED_SYSTEM_CHECKS = [
 
 
 # Monkey-Patch pillow and django ImageField to restrict image formats
-from sysreptor.utils.files import install_django_image_field_restrictions
+from sysreptor.utils.files import install_django_image_field_restrictions  # noqa: E402
 
 install_django_image_field_restrictions()
 
@@ -611,7 +611,7 @@ BACKUP_KEY = config('BACKUP_KEY', default=None)
 BACKUP_FILE_PREFETCH_WORKERS = config('BACKUP_FILE_PREFETCH_WORKERS', cast=int, default=4)
 BACKUP_FILE_PREFETCH_SIZE = config('BACKUP_FILE_PREFETCH_SIZE', cast=int, default=10)
 
-from sysreptor.utils.crypto import EncryptionKey
+from sysreptor.utils.crypto import EncryptionKey  # noqa: E402
 
 ENCRYPTION_KEYS = config('ENCRYPTION_KEYS', cast=EncryptionKey.from_json_list, default='')
 DEFAULT_ENCRYPTION_KEY_ID = config('DEFAULT_ENCRYPTION_KEY_ID', default=None)

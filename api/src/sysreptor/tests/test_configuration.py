@@ -7,7 +7,6 @@ from django.core import mail
 from django.core.management import CommandError, call_command
 from django.test import override_settings
 from django.urls import reverse
-from django.utils.crypto import get_random_string
 
 from sysreptor.api_utils.models import DbConfigurationEntry
 from sysreptor.management.commands import sendtestemail

@@ -19,7 +19,7 @@ from django.core.validators import RegexValidator
 from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
-from fido2.server import Fido2Server, _verify_origin_for_rp
+from fido2.server import Fido2Server, _verify_origin_for_rp, reject_cross_origin
 from fido2.webauthn import PublicKeyCredentialRpEntity
 
 from sysreptor.users import querysets
@@ -275,4 +275,5 @@ class MFAMethod(BaseModel):
         return Fido2Server(
             rp=PublicKeyCredentialRpEntity(id=rp_id, name=settings.MFA_SERVER_NAME),
             verify_origin=verify_origin,
+            verify_top_origin=reject_cross_origin,
         )

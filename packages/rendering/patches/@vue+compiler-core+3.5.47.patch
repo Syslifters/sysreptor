@@ -14,10 +14,10 @@ index 9e9cdcd..9fedae8 100644
       * Elements that should ignore the first newline token per parinsg spec
       * e.g. `<textarea>` and `<pre>`
 diff --git a/node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js b/node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
-index 87f461b..0836529 100644
+index 814b879..d27abf6 100644
 --- a/node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
 +++ b/node_modules/@vue/compiler-core/dist/compiler-core.esm-bundler.js
-@@ -1984,6 +1984,7 @@ const defaultParserOptions = {
+@@ -1985,6 +1985,7 @@ const defaultParserOptions = {
    getNamespace: () => 0,
    isVoidTag: NO,
    isPreTag: NO,
@@ -25,7 +25,7 @@ index 87f461b..0836529 100644
    isIgnoreNewlineTag: NO,
    isCustomElement: NO,
    onError: defaultOnError,
-@@ -2380,6 +2381,11 @@ function endOpenTag(end) {
+@@ -2381,6 +2382,11 @@ function endOpenTag(end) {
    if (ns === 0 && currentOptions.isPreTag(tag)) {
      inPre++;
    }
@@ -37,7 +37,7 @@ index 87f461b..0836529 100644
    if (currentOptions.isVoidTag(tag)) {
      onCloseTag(currentOpenTag, end);
    } else {
-@@ -2393,7 +2399,7 @@ function endOpenTag(end) {
+@@ -2394,7 +2400,7 @@ function endOpenTag(end) {
  function onText(content, start, end) {
    {
      const tag = stack[0] && stack[0].tag;

@@ -28,8 +28,8 @@ from langchain.agents.middleware import (
 from langchain.messages import AIMessage, AIMessageChunk, AnyMessage, HumanMessage, ToolMessage
 from langchain_core._api import suppress_langchain_beta_warning
 from langchain_core.exceptions import LangChainException
+from langgraph._internal._constants import CONFIG_KEY_STREAM_MESSAGES_V2
 from langgraph.config import get_config
-from langgraph.stream import UpdatesTransformer
 from rest_framework.exceptions import ValidationError as DRFValidationError
 
 from sysreptor.ai.agents.checkpointer import DjangoModelCheckpointer
@@ -247,11 +247,12 @@ async def agent_stream(agent, input, thread: ChatThread, context: dict[str, str]
         namespace_to_tool_call_id = {}
         message_id_by_run: dict[str, str] = {}
         with suppress_langchain_beta_warning():
-            stream = await agent.astream_events(
+            stream = agent.astream(
                 input,
                 config={
                     'configurable': {
                         'thread_id': str(thread.id),
+                        CONFIG_KEY_STREAM_MESSAGES_V2: True,
                     },
                 },
                 context=agent.context_schema(**(context or {}) | {
@@ -260,14 +261,15 @@ async def agent_stream(agent, input, thread: ChatThread, context: dict[str, str]
                     'model': model or get_default_model_id(),
                 }),
                 durability='async',
-                version='v3',
-                transformers=[UpdatesTransformer],
+                stream_mode=['messages', 'updates'],
+                subgraphs=True,
+                version='v2',
                 **kwargs,
             )
-            async for event in stream:
-                method = event['method']
-                namespace = event['params']['namespace']
-                chunk = event['params']['data']
+            async for part in stream:
+                method = part['type']
+                namespace = part['ns']
+                chunk = part['data']
 
                 # Map subagent namespace to tool call id
                 # https://github.com/langchain-ai/langgraph/issues/6714

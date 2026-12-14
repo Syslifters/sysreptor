@@ -109,8 +109,8 @@ class ReadOnlyBackend(BackendProtocol):
         return self.ls(path)
 
     @database_sync_to_async
-    def agrep(self, pattern: str, path: str | None = None, glob: str | None = None) -> GrepResult:
-        return self.grep(pattern, path, glob)
+    def agrep(self, *args, **kwargs) -> GrepResult:
+        return self.grep(*args, **kwargs)
 
     @database_sync_to_async
     def aglob(self, pattern: str, path: str | None = None) -> GlobResult:
@@ -271,8 +271,8 @@ class ProjectFilesystemBackend(ReadOnlyBackend):
         set_tool_output(output)
         return _slice_read_result(create_file_data(content), offset, limit)
 
-    def grep(self, pattern: str, path: str | None = None, glob: str | None = None) -> GrepResult:
-        return grep_matches_from_files(self._build_index()[0], pattern, path if path is not None else '/', glob)
+    def grep(self, pattern: str, path: str | None = None, glob: str | None = None, **kwargs) -> GrepResult:
+        return grep_matches_from_files(self._build_index()[0], pattern, path if path is not None else '/', glob, **kwargs)
 
     def glob(self, pattern: str, path: str | None = None) -> GlobResult:
         return _glob_files(self._build_index()[0], pattern, path)
@@ -433,8 +433,8 @@ class NotesAgentsDirBackend(ReadOnlyBackend):
             return ReadResult(error=FILE_NOT_FOUND)
         return _slice_read_result(file_data, offset, limit)
 
-    def grep(self, pattern: str, path: str | None = None, glob: str | None = None) -> GrepResult:
-        return grep_matches_from_files(self._build_files(), pattern, path if path is not None else '/', glob)
+    def grep(self, pattern: str, path: str | None = None, glob: str | None = None, **kwargs) -> GrepResult:
+        return grep_matches_from_files(self._build_files(), pattern, path if path is not None else '/', glob, **kwargs)
 
     def glob(self, pattern: str, path: str | None = None) -> GlobResult:
         return _glob_files(self._build_files(), pattern, path)

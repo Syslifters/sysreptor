@@ -53,7 +53,7 @@ dependencies = [
   "langchain[anthropic,openai,deepseek,ollama,mistralai] (~=1.0)",
   "deepagents (~=0.7)",
 
-  "django-debug-toolbar (~=8.0)",
+  "django-debug-toolbar (~=9.0)",
   "elastic-apm (~=6.20)",
   "debugpy (~=1.6)",
   "watchdog (~=6.0)",
