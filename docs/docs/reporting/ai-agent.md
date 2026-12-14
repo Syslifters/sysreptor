@@ -27,8 +27,8 @@ It **cannot**:
 
 ## Agent Mode
 
+- **Agent**: Full write access in this project. In addition to everything in Ask mode, the agent can create findings and notes and update section, finding, and note fields.
 - **Ask**: Read-only. The agent can view the project and answer questions or suggest text. It does not create or edit any data; you copy and apply suggestions yourself.
-- **Agent** (<BadgePro />): Full write access in this project. In addition to everything in Ask mode, the agent can create findings and notes and update section, finding, and note fields.
 
 
 ## Asking clarifying questions

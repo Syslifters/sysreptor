@@ -1,5 +1,4 @@
 # Version History
-<BadgePro />
 
 The Version History allows you to view previous versions of objects (such as Projects, Findings, Notes, Templates, Designs) and shows you who made changes and when. (Personal notes do not have a version history.)
 

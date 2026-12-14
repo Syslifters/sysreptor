@@ -59,7 +59,6 @@
     <div class="pa-2">
       <s-card density="compact" variant="tonal" class="chat-compose-card">
         <chat-changes-panel
-          v-if="apiSettings.isProfessionalLicense"
           :project="props.project"
           :changed-pages="runChangedPages"
           :readonly="props.readonly"
@@ -112,10 +111,10 @@
           <template #details>
             <div class="d-flex align-center flex-wrap ga-2">
               <v-select
-                v-model="selectedAgent"
+                v-model="agent.agent"
                 :items="[
-                  { value: AiAgentMode.PROJECT_ASK, title: 'Ask', icon: 'mdi-comment-question-outline', proOnly: false },
-                  { value: AiAgentMode.PROJECT_AGENT, title: 'Agent', icon: 'mdi-robot-outline', proOnly: true },
+                  { value: AiAgentMode.PROJECT_AGENT, title: 'Agent', icon: 'mdi-robot-outline' },
+                  { value: AiAgentMode.PROJECT_ASK, title: 'Ask', icon: 'mdi-comment-question-outline' },
                 ]"
                 item-value="value"
                 item-title="title"
@@ -132,15 +131,11 @@
                   <v-list-item
                     v-bind="itemProps"
                     density="compact"
-                    :disabled="item.proOnly && !apiSettings.isProfessionalLicense"
                   >
                     <template #prepend>
                       <v-icon :icon="item.icon" />
                     </template>
-                    <template #title>
-                      <pro-info v-if="item.proOnly">{{ item.title }}</pro-info>
-                      <span v-else>{{ item.title }}</span>
-                    </template>
+                    <template #title>{{ item.title }}</template>
                   </v-list-item>
                 </template>
               </v-select>
@@ -191,10 +186,6 @@ const projectStore = useProjectStore();
 
 const agent = useProjectAiChatTab({ project: props.project, tabId: props.tabId });
 
-const selectedAgent = computed({
-  get: () => (agent.agent === AiAgentMode.PROJECT_AGENT && !apiSettings.isProfessionalLicense) ? AiAgentMode.PROJECT_ASK : agent.agent,
-  set: (value: AiAgentMode) => { agent.agent = value; },
-});
 const selectedModel = computed({
   get: () => {
     const models = apiSettings.settings?.ai_agent_models || [];
@@ -303,7 +294,7 @@ async function sendMessage() {
   const promise = agent.submitMessage({
     message,
     context: props.context,
-    agent: selectedAgent.value,
+    agent: agent.agent,
     model: selectedModel.value,
   });
 
@@ -318,7 +309,7 @@ async function sendMessage() {
 function onResume(resumePayload: Record<string, any>) {
   agent.resume(resumePayload, {
     context: props.context,
-    agent: selectedAgent.value,
+    agent: agent.agent,
     model: selectedModel.value,
   });
 }
