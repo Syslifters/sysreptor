@@ -11,7 +11,7 @@ export { vueLanguage } from '@codemirror/lang-vue';
 export { cssLanguage } from '@codemirror/lang-css';
 export { json, jsonLanguage, jsonParseLinter } from '@codemirror/lang-json';
 export { markdown, compareTree, markdownHighlightStyle } from './language';
-export { createEditorExtensionToggler } from './utils';
+export { createEditorExtensionToggler, createEditorCompartment } from './utils';
 export { spellcheck, spellcheckTheme } from './spellcheck';
 export { highlightTodos } from './todos';
 export { jsonSchemaLinter } from './jsonSchemaLinter';

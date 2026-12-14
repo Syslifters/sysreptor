@@ -35,7 +35,6 @@ class Language(models.TextChoices):
 
     # Languages without official LanguageTool support, but supported via hunspell dictionaries
     ALBANIAN = 'sq-AL', 'sq', 'Albanian (sq-AL)'
-    BULGARIAN = 'bg-BG', 'bg', 'Bulgarian (bg-BG)'
     CROATIAN = 'hr-HR', 'hr', 'Croatian (hr-HR)'
     CZECH = 'cs-CZ', 'cs', 'Czech (cs-CZ)'
     ESTONIAN = 'et-EE', 'et', 'Estonian (et-EE)'
@@ -43,10 +42,20 @@ class Language(models.TextChoices):
     LATVIAN = 'lv-LV', 'lv', 'Latvian (lv-LV)'
     LITHUANIAN = 'lt-LT', 'lt', 'Lithuanian (lt-LT)'
     NORWEGIAN = 'nb-NO', 'nb', 'Norwegian (nb-NO)'
-    SERBIAN = 'sr-SP', 'sr', 'Serbian (sr-SP)'
     TURKISH = 'tr-TR', 'tr', 'Turkish (tr-TR)'
 
     # Languages without spellcheck support
+    # LanguageTool only spellchecks words containing latin characters for hunspell-only languages.
+    # Spellchecking non-latin scripts via hunspell dictionaries silently does nothing.
+    BULGARIAN = 'bg-BG', False, 'Bulgarian (bg-BG)'
+    HINDI = 'hi-IN', False, 'Hindi (hi-IN)'
+    KOREAN = 'ko-KR', False, 'Korean (ko-KR)'
+    SERBIAN = 'sr-SP', False, 'Serbian (sr-SP)'
+    THAI = 'th-TH', False, 'Thai (th-TH)'
+    # Chinese and Japanese are in LanguageTool but have no spell checker
+    CHINESE_CN = 'zh-CN', False, 'Chinese Simplified (zh-CN)'
+    CHINESE_TW = 'zh-TW', False, 'Chinese Traditional (zh-TW)'
+    JAPANESE = 'ja-JP', False, 'Japanese (ja-JP)'
     FINNISH = 'fi-FI', False, 'Finnish (fi-FI)'
     MALTESE = 'mt-MT', False, 'Maltese (mt-MT)'
 
