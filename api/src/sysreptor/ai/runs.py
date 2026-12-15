@@ -323,21 +323,19 @@ class AgentRunWorker:
         Uses database_sync_to_async so the pool connection is released afterwards
         (same pattern as websocket consumers).
         """
-        user = PentestUser.objects \
-            .only_active() \
-            .filter(pk=self.thread.user_id) \
-            .first()
-        if not user:
+        try:
+            self.thread.user.refresh_from_db()
+            self._apply_user_permissions(self.thread.user)
+        except PentestUser.DoesNotExist:
             return False
-
-        self._apply_user_permissions(user)
-        self.thread.user = user
+        if not self.thread.user.is_active:
+            return False
 
         current = ChatThread.objects \
             .filter(id=self.thread.id) \
             .filter(run_id=self.run_id) \
             .filter(run_status=AgentRunStatus.RUNNING) \
-            .only_permitted(user) \
+            .only_permitted(self.thread.user) \
             .first()
         if not current:
             return False
