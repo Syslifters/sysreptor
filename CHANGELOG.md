@@ -7,6 +7,7 @@
 * Allow admin API tokens to manage other API tokens
 * Plugin `jira`: Embed images inline in Jira issue descriptions instead of rendering markdown image syntax as text
 * Plugin `scanimport`: parse OpenVAS `product` field and add to notes
+* Plugin `rendersections`: Fix PDF password encryption on download
 
 
 ## v2026.118 - 2026-12-09
