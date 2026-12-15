@@ -16,7 +16,7 @@
             <v-col cols="auto">
               <s-btn-secondary
                 :loading="renderingInProgress"
-                :disabled="renderingInProgress"
+                :disabled="renderingInProgress || downloadInProgress"
                 @click="refreshPdfPreview"
                 prepend-icon="mdi-cached"
                 text="Refresh PDF"
@@ -30,10 +30,16 @@
             <v-col cols="auto">
               <s-btn-secondary
                 @click="downloadPdf"
-                :disabled="!pdfPreviewRef?.pdfData"
+                :loading="downloadInProgress"
+                :disabled="!pdfPreviewRef?.pdfData || downloadInProgress || renderingInProgress"
                 prepend-icon="mdi-download"
                 text="Download"
-              />
+              >
+                <template #loader>
+                  <s-saving-loader-spinner />
+                  Download
+                </template>
+              </s-btn-secondary>
             </v-col>
             <v-col cols="auto" class="flex-grow-1">
               <s-select
@@ -50,6 +56,7 @@
             <v-col cols="auto" class="flex-grow-1">
               <s-pdf-password-field
                 v-model="renderPassword"
+                filename="section.pdf"
               />
             </v-col>
           </v-row>
@@ -152,8 +159,9 @@ onMounted(async () => {
 });
 const pdfPreviewRef = useTemplateRef<InstanceType<typeof PdfPreview>>('pdfPreviewRef');
 const renderingInProgress = computed(() => pdfPreviewRef.value?.renderingInProgress);
+const downloadInProgress = ref(false);
 function refreshPdfPreview() {
-  if (renderingInProgress.value) {
+  if (renderingInProgress.value || downloadInProgress.value) {
     return;
   }
 
@@ -191,7 +199,35 @@ async function fetchPreviewPdf(fetchOptions: { signal: AbortSignal }, allowEncry
   return res;
 }
 
+async function handleRateLimit(details: string | undefined | null) {
+  const waitTime = details?.match(/available in (\d+) seconds/)?.[1];
+  if (waitTime) {
+    await wait((Number.parseInt(waitTime) + 1) * 1000);
+    return 'retry' as const;
+  }
+  return 'error' as const;
+}
+
 async function refreshAndDownloadPdf(filename: string) {
+  // Encrypted PDFs cannot be shown in the preview viewer, so fetch them
+  // separately. Unencrypted downloads go through the preview for visual feedback.
+  if (renderPassword.value) {
+    try {
+      const res = await fetchPreviewPdf({ signal: new AbortController().signal }, true);
+      if (res.pdf) {
+        fileDownload(base64decode(res.pdf), filename);
+        return 'success';
+      }
+      return 'error';
+    } catch (error: any) {
+      const details = error?.data?.detail;
+      if (typeof details === 'string' && details.startsWith('Request was throttled')) {
+        return await handleRateLimit(details);
+      }
+      return 'error';
+    }
+  }
+
   pdfPreviewRef.value!.reloadImmediate();
 
   // wait until rendered
@@ -199,11 +235,8 @@ async function refreshAndDownloadPdf(filename: string) {
     await wait(200);
   }
   const rateLimitMessage = (pdfPreviewRef.value?.messages || []).find((m: ErrorMessage) => m.details?.startsWith('Request was throttled'));
-  const waitTime = rateLimitMessage?.details?.match(/available in (\d+) seconds/)?.[1];
-  if (Number.isInteger(waitTime)) {
-    // handle rate limit
-    await wait((Number.parseInt(waitTime!) + 1) * 1000);
-    return 'retry';
+  if (rateLimitMessage) {
+    return await handleRateLimit(rateLimitMessage.details);
   } else if (pdfPreviewRef.value?.pdfData) {
     // download PDF
     fileDownload(base64decode(pdfPreviewRef.value.pdfData), filename);
@@ -215,41 +248,46 @@ async function refreshAndDownloadPdf(filename: string) {
 }
 
 async function downloadPdf() {
-  if (renderMode.value === RenderSectionsMode.COMBINED) {
-    if (!pdfPreviewRef.value?.pdfData) {
-      return;
-    }
+  if (downloadInProgress.value || !pdfPreviewRef.value?.pdfData) {
+    return;
+  }
 
-    while (true) {
-      const res = await refreshAndDownloadPdf('section.pdf');
-      if (res === 'error') {
-        errorToast('Failed to render PDF');
-        break;
-      } else if (res === 'retry') {
-        // retry
-        continue;
-      } else {
-        // success
-        break;
+  downloadInProgress.value = true;
+  try {
+    if (renderMode.value === RenderSectionsMode.COMBINED) {
+      while (true) {
+        const res = await refreshAndDownloadPdf('section.pdf');
+        if (res === 'error') {
+          errorToast('Failed to render PDF');
+          break;
+        } else if (res === 'retry') {
+          // retry
+          continue;
+        } else {
+          // success
+          break;
+        }
       }
-    }
-  } else {
-    // Get sections in order of list
-    const sectionsToRender = sections.value.filter(f => selectedSections.value.includes(f));
-    for (let i = 0; i < sectionsToRender.length; i++) {
-      selectedSections.value = [sectionsToRender[i]!];
-      const res = await refreshAndDownloadPdf(`section-${i + 1}.pdf`);
-      if (res === 'error') {
-        errorToast(`Failed to render PDF for section ${i + 1} "${sectionsToRender[i]!.name}"`);
-        break;
-      } else if (res === 'retry') {
-        // retry current section
-        i--;
-      } else {
-        // success, continue with next section
+    } else {
+      // Get sections in order of list
+      const sectionsToRender = sections.value.filter(f => selectedSections.value.includes(f));
+      for (let i = 0; i < sectionsToRender.length; i++) {
+        selectedSections.value = [sectionsToRender[i]!];
+        const res = await refreshAndDownloadPdf(`section-${i + 1}.pdf`);
+        if (res === 'error') {
+          errorToast(`Failed to render PDF for section ${i + 1} "${sectionsToRender[i]!.name}"`);
+          break;
+        } else if (res === 'retry') {
+          // retry current section
+          i--;
+        } else {
+          // success, continue with next section
+        }
       }
+      selectedSections.value = sectionsToRender;
     }
-    selectedSections.value = sectionsToRender;
+  } finally {
+    downloadInProgress.value = false;
   }
 }
 </script>
