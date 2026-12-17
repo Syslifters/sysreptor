@@ -49,10 +49,12 @@ body {
 // CodeMirror overrides
 .cm-searchMatch {
   background-color: color-mix(in srgb, rgb(var(--v-theme-search-match)) 30%, transparent) !important;
-  color: rgb(var(--v-theme-on-search-match)) !important;
 }
 .cm-searchGlobalMatch {
   background-color: color-mix(in srgb, rgb(var(--v-theme-search-match)) 30%, transparent) !important;
+}
+.cm-searchMatch-selected {
+  background-color: rgb(var(--v-theme-search-match)) !important;
   color: rgb(var(--v-theme-on-search-match)) !important;
 }
 
