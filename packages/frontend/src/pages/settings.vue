@@ -53,7 +53,7 @@
 
         <v-divider class="mt-8 mb-8" />
 
-        <s-card v-for="plugin in configurationDefinition.plugins" :key="plugin.plugin_id" class="mt-4">
+        <s-card v-for="plugin in configurationDefinition.plugins" :key="plugin.id" class="mt-4">
           <v-card-title>
             <component :is="plugin.professional_only ? ProInfo : 'span'">
               <v-icon start icon="mdi-puzzle" />
@@ -90,8 +90,39 @@
                 </v-tooltip>
               </template>
             </s-checkbox>
-            <div v-for="field in plugin.fields" :key="field.id">
+            <div v-if="plugin.configuration_helper_url && isPluginEnabled(plugin)" class="d-flex align-center flex-wrap ga-4 mb-4">
+              <s-btn-secondary
+                @click="testPluginConnection(plugin)"
+                :loading="pluginConnection[plugin.id]?.loading"
+                prepend-icon="mdi-connection"
+                text="Test Connection"
+              />
+              <span v-if="pluginConnection[plugin.id]?.success === true" class="text-success">
+                <v-icon icon="mdi-check-circle" start />{{ pluginConnection[plugin.id]?.message }}
+              </span>
+              <span v-else-if="pluginConnection[plugin.id]?.success === false" class="text-error">
+                <v-icon icon="mdi-alert-circle" start />{{ pluginConnection[plugin.id]?.message }}
+              </span>
+            </div>
+            <div v-for="field in plugin.fields.filter(f => isPluginFieldVisible(plugin, f))" :key="field.id">
+              <div v-if="field.choices_source && field.type === FieldDataType.STRING" class="mt-4">
+                <s-autocomplete
+                  v-model="configurationValues[field.id]"
+                  :items="pluginFieldChoices(field)"
+                  item-title="title"
+                  item-value="value"
+                  :label="field.id"
+                  :loading="fieldChoicesLoading[field.id]"
+                  :disabled="field.read_only || field.set_in_env || ((plugin.professional_only || field.professional_only) && !apiSettings.isProfessionalLicense)"
+                  :hint="fieldChoicesError[field.id] || field.help_text || undefined"
+                  :error-messages="errorMessages?.[field.id]"
+                  persistent-hint
+                  clearable
+                  @update:model-value="configurationValues[field.id] = $event ?? ''"
+                />
+              </div>
               <dynamic-input-field 
+                v-else
                 v-model="configurationValues[field.id]"
                 :definition="field"
                 :disabled="field.read_only || field.set_in_env || ((plugin.professional_only || field.professional_only) && !apiSettings.isProfessionalLicense)"
@@ -118,6 +149,14 @@
                 </template>
               </dynamic-input-field>
             </div>
+            <v-alert
+              v-if="plugin.fields.some(f => !isPluginFieldVisible(plugin, f)) && isPluginEnabled(plugin)"
+              type="info"
+              variant="tonal"
+              density="compact"
+              class="mt-4"
+              text="Test the connection to configure further settings."
+            />
           </v-card-text>
         </s-card>
 
@@ -127,7 +166,7 @@
 </template>
 
 <script setup lang="ts">
-import { cloneDeep, isEqual, sortBy } from 'lodash-es';
+import { cloneDeep, debounce, isEqual, sortBy } from 'lodash-es';
 import { VForm } from 'vuetify/components';
 import ProInfo from '@base/components/ProInfo.vue';
 import { wait } from '@base/utils/helpers';
@@ -137,15 +176,21 @@ export type ConfigurationFieldDefinition = FieldDefinition & {
   set_in_env?: boolean;
   professional_only?: boolean;
   read_only?: boolean;
+  requires_connection_test?: boolean;
+  choices_source?: boolean;
+  choices_depends_on?: string[];
 }
 
+type ConfigurationChoice = { value: string; title: string };
+
 export type PluginConfigurationDefinition = {
-  plugin_id: string;
+  id: string;
   name: string;
   description?: string|null;
   professional_only: boolean;
   enabled: boolean;
   fields: ConfigurationFieldDefinition[];
+  configuration_helper_url?: string|null;
 }
 
 export type ConfigurationDefinition = {
@@ -176,7 +221,7 @@ function isPluginEnabled(plugin: PluginConfigurationDefinition): boolean {
     return false;
   }
   return enabledPlugins.value.includes(plugin.name) || 
-         enabledPlugins.value.includes(plugin.plugin_id) || 
+         enabledPlugins.value.includes(plugin.id) || 
          enabledPlugins.value.includes('*');
 }
 
@@ -192,10 +237,100 @@ function setPluginEnabled(plugin: PluginConfigurationDefinition, enabled: boolea
       current = [...current, plugin.name];
     }
   } else {
-    current = current.filter(p => ![plugin.name, plugin.plugin_id].includes(p));
+    current = current.filter(p => ![plugin.name, plugin.id].includes(p));
   }
   configurationValues.value['ENABLED_PLUGINS'] = sortBy(current);
 }
+// Plugin configuration helper: test connection and load choices from the plugin API
+const pluginConnection = ref<Record<string, { loading: boolean; success: boolean|null; message: string|null }>>({});
+const fieldChoices = ref<Record<string, ConfigurationChoice[]>>({});
+const fieldChoicesLoading = ref<Record<string, boolean>>({});
+const fieldChoicesError = ref<Record<string, string|null>>({});
+
+function pluginHelperUrl(plugin: PluginConfigurationDefinition, action: string) {
+  return `/api/plugins/${plugin.id}/api/${plugin.configuration_helper_url}${action}/`;
+}
+function pluginValues(plugin: PluginConfigurationDefinition) {
+  return Object.fromEntries(plugin.fields.map(f => [f.id, configurationValues.value[f.id]]));
+}
+function isPluginFieldVisible(plugin: PluginConfigurationDefinition, field: ConfigurationFieldDefinition) {
+  return !field.requires_connection_test || !plugin.configuration_helper_url || pluginConnection.value[plugin.id]?.success === true;
+}
+function pluginFieldChoices(field: ConfigurationFieldDefinition): ConfigurationChoice[] {
+  const choices = fieldChoices.value[field.id] || [];
+  const value = configurationValues.value[field.id];
+  // Keep the current value selectable, even if it is not (or not yet) in the loaded choices
+  if (value && !choices.some(c => c.value === value)) {
+    return [{ value, title: value }, ...choices];
+  }
+  return choices;
+}
+
+async function testPluginConnection(plugin: PluginConfigurationDefinition) {
+  pluginConnection.value[plugin.id] = { loading: true, success: null, message: null };
+  try {
+    const res = await $fetch<{ success: boolean; message: string }>(pluginHelperUrl(plugin, 'test'), {
+      method: 'POST',
+      body: { values: pluginValues(plugin) },
+    });
+    pluginConnection.value[plugin.id] = { loading: false, success: res.success, message: res.message };
+    if (res.success) {
+      await Promise.all(plugin.fields.filter(f => f.choices_source).map(f => loadFieldChoices(plugin, f)));
+    }
+  } catch (error: any) {
+    const data = error?.data;
+    const message = data?.detail || (Array.isArray(data) ? data.join(' ') : null) || error?.message || String(error);
+    pluginConnection.value[plugin.id] = { loading: false, success: false, message };
+  }
+}
+
+async function loadFieldChoices(plugin: PluginConfigurationDefinition, field: ConfigurationFieldDefinition) {
+  loadedChoicesDeps[field.id] = choicesDeps(field);
+  fieldChoicesLoading.value[field.id] = true;
+  try {
+    const res = await $fetch<{ choices: ConfigurationChoice[]; error?: string }>(pluginHelperUrl(plugin, 'choices'), {
+      method: 'POST',
+      body: { field: field.id, values: pluginValues(plugin) },
+    });
+    fieldChoices.value[field.id] = res.choices;
+    fieldChoicesError.value[field.id] = res.error || null;
+  } catch (error: any) {
+    fieldChoices.value[field.id] = [];
+    fieldChoicesError.value[field.id] = error?.data?.detail || error?.message || String(error);
+  } finally {
+    fieldChoicesLoading.value[field.id] = false;
+  }
+}
+
+// Reload choices when a field they depend on changes
+const loadedChoicesDeps: Record<string, string> = {};
+function choicesDeps(field: ConfigurationFieldDefinition) {
+  return JSON.stringify((field.choices_depends_on || []).map(d => configurationValues.value[d] ?? null));
+}
+const reloadChangedChoices = debounce(() => {
+  for (const plugin of configurationDefinition.value.plugins) {
+    if (!plugin.configuration_helper_url || !pluginConnection.value[plugin.id]?.success) {
+      continue;
+    }
+    for (const field of plugin.fields.filter(f => f.choices_source && f.choices_depends_on?.length)) {
+      if (loadedChoicesDeps[field.id] !== choicesDeps(field)) {
+        loadFieldChoices(plugin, field);
+      }
+    }
+  }
+}, 500);
+watch(
+  () => configurationDefinition.value.plugins.flatMap(p => p.fields.filter(f => f.choices_depends_on?.length).map(choicesDeps)).join('|'),
+  () => reloadChangedChoices(),
+);
+
+onMounted(async () => {
+  // Test the connection of configured plugins to show their connection-dependent settings
+  await Promise.all(configurationDefinition.value.plugins
+    .filter(p => p.configuration_helper_url && isPluginEnabled(p))
+    .map(p => testPluginConnection(p)));
+});
+
 const coreConfigGroups = computed(() => {
   const coreGroups = [
     {

@@ -317,9 +317,13 @@ class ConfigurationViewSet(viewsets.ViewSet):
                 'professional_only': p.professional_only,
                 'enabled': any(p.plugin_id == ep.plugin_id for ep in plugins.enabled_plugins),
                 'fields': self.serialize_settings_definition((p.configuration_definition or FieldDefinition()).keys()),
+                'configuration_helper_url': p.configuration_helper_url,
             } for p in plugins.available_plugins],
         })
 
     def serialize_settings_definition(self, fields):
         definition = FieldDefinition(fields=[f for f in configuration.definition.fields if f.id in fields and not f.extra_info.get('internal')])
-        return serialize_field_definition(definition, extra_info=['group', 'set_in_env', 'professional_only', 'read_only'])
+        return serialize_field_definition(definition, extra_info=[
+            'group', 'set_in_env', 'professional_only', 'read_only',
+            'requires_connection_test', 'choices_source', 'choices_depends_on',
+        ])

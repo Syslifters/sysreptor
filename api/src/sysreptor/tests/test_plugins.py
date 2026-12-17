@@ -127,6 +127,7 @@ class TestPluginLoading:
         assert configuration.PLUGIN_DEMOPLUGIN_SETTING == app_config.configuration_definition['PLUGIN_DEMOPLUGIN_SETTING'].default
         res = client_admin.get(reverse('configuration-definition'))
         assert any(d['id'] == 'PLUGIN_DEMOPLUGIN_SETTING' for d in next(filter(lambda p: p['id'] == DEMOPLUGIN_ID, res.data['plugins']))['fields'])
+        assert next(filter(lambda p: p['id'] == DEMOPLUGIN_ID, res.data['plugins']))['configuration_helper_url'] is None
         assert client_admin.get(reverse('configuration-list')).data['PLUGIN_DEMOPLUGIN_SETTING'] == configuration.PLUGIN_DEMOPLUGIN_SETTING
 
 
