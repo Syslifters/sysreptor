@@ -70,6 +70,18 @@ class PluginConfig(AppConfig):
     Definition of the plugin's configurations. Settings are loaded from env variables or from the database and can be edited via the settings page in the UI.
     """
 
+    configuration_helper_url: str|None = None
+    """
+    Optional API endpoint of the plugin (relative to the plugin's API URL `/api/plugins/<plugin_id>/api/`)
+    that helps admins to fill in the configuration on the settings page:
+    * `POST <configuration_helper_url>test/` with `{"values": {...}}` (current unsaved values of the plugin's fields)
+      returns `{"success": bool, "message": str}`. A "Test connection" button is shown when this is set.
+      Fields with `extra_info={'requires_connection_test': True}` are hidden until the test succeeded.
+    * `POST <configuration_helper_url>choices/` with `{"field": "<field_id>", "values": {...}}`
+      returns `{"choices": [{"value": str, "title": str}]}` for fields with `extra_info={'choices_source': True}`.
+      Choices are reloaded when a field listed in `extra_info={'choices_depends_on': [...]}` changes.
+    """
+
     def __init__(self, *args, **kwargs) -> None:
         if not self.plugin_id:
             raise ImproperlyConfigured('PluginConfig must have a plugin_id attribute')

@@ -46,5 +46,62 @@ class JiraIssueTypesResponseSerializer(serializers.Serializer):
 
 class JiraExportSerializer(serializers.Serializer):
     jira_project = serializers.CharField(validators=[validate_jira_project_id_or_key])
-    issue_type = serializers.CharField()
+    issue_type = serializers.CharField(validators=[validate_jira_project_id_or_key])
     issues = JiraIssueSerializer(many=True)
+    extra_fields = serializers.DictField(required=False, default=dict)
+
+
+class JiraFieldOptionSerializer(serializers.Serializer):
+    value = serializers.CharField()
+    title = serializers.CharField()
+
+
+class JiraCreateFieldSerializer(serializers.Serializer):
+    key = serializers.CharField()
+    name = serializers.CharField()
+    required = serializers.BooleanField()
+    control = serializers.ChoiceField(choices=['user', 'multiuser', 'select', 'multiselect', 'cascading', 'date', 'datetime', 'labels', 'team', 'text', 'textarea', 'number'])
+    auto = serializers.ChoiceField(choices=['start_date', 'due_date', 'priority'], allow_null=True)
+    schema_type = serializers.CharField(allow_null=True)
+    options = JiraFieldOptionSerializer(many=True, required=False)
+
+
+class JiraUnsupportedFieldSerializer(serializers.Serializer):
+    key = serializers.CharField()
+    name = serializers.CharField()
+
+
+class JiraCreateFieldsResponseSerializer(serializers.Serializer):
+    fields = JiraCreateFieldSerializer(many=True)
+    unsupported_required = JiraUnsupportedFieldSerializer(many=True)
+
+
+class JiraFindingDefaultsSerializer(serializers.Serializer):
+    finding = serializers.UUIDField()
+    severity = serializers.CharField(allow_null=True)
+    priority = serializers.CharField(allow_null=True)
+    sla_days = serializers.IntegerField(allow_null=True)
+    start_date = serializers.DateField()
+    due_date = serializers.DateField(allow_null=True)
+
+
+class JiraSettingsResponseSerializer(serializers.Serializer):
+    selection_mode = serializers.ChoiceField(choices=['default', 'locked', 'manual'])
+    default_project = serializers.CharField(allow_blank=True)
+    default_issue_type = serializers.CharField(allow_blank=True)
+    default_target = serializers.DictField(allow_null=True)
+    sla_day_mode = serializers.CharField()
+    findings = JiraFindingDefaultsSerializer(many=True)
+
+
+
+class JiraConfigurationTestSerializer(serializers.Serializer):
+    values = serializers.DictField(required=False, default=dict)
+
+
+class JiraConfigurationChoicesSerializer(serializers.Serializer):
+    field = serializers.ChoiceField(choices=[
+        'JIRA_DEFAULT_PROJECT', 'JIRA_DEFAULT_ISSUE_TYPE', 'JIRA_START_DATE_FIELD',
+        'JIRA_PRIORITY_CRITICAL', 'JIRA_PRIORITY_HIGH', 'JIRA_PRIORITY_MEDIUM', 'JIRA_PRIORITY_LOW', 'JIRA_PRIORITY_INFO',
+    ])
+    values = serializers.DictField(required=False, default=dict)

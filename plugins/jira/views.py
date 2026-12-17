@@ -1,16 +1,20 @@
 import base64
+import contextvars
 import itertools
 import logging
 
 import httpx
 from asgiref.sync import sync_to_async
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.utils import timezone
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework.decorators import action
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.settings import api_settings
+from sysreptor.api_utils.permissions import IsAdmin
 from sysreptor.pentests.models import PentestProject
+from sysreptor.pentests.models.common import get_risk_score_from_data
 from sysreptor.pentests.permissions import (
     ProjectPermissions,
     ProjectSubresourcePermissions,
@@ -29,13 +33,29 @@ from .adfmedia import (
     replace_image_placeholders,
     strip_image_placeholders,
 )
+from .fields import (
+    AutoValue,
+    get_unsupported_required_fields,
+    parse_create_fields,
+    resolve_priority_id,
+    to_jira_value,
+)
 from .serializers import (
+    JiraConfigurationChoicesSerializer,
+    JiraConfigurationTestSerializer,
+    JiraCreateFieldsResponseSerializer,
     JiraExportSerializer,
     JiraIssueTypesResponseSerializer,
     JiraProjectsResponseSerializer,
+    JiraSettingsResponseSerializer,
     quote_jql_string,
     validate_jira_project_id_or_key,
 )
+from .sla import SEVERITY_LEVELS, SlaDayMode, add_sla_days, get_sla_days, normalize_severity
+
+# Credentials used instead of the stored configuration (for testing unsaved settings on the settings page)
+jira_credentials_override: contextvars.ContextVar[dict | None] = contextvars.ContextVar('jira_credentials_override', default=None)
+REDACTED = '*** REDACTED ***'
 
 
 def format_jira_errors(data: dict | None) -> str | None:
@@ -67,9 +87,10 @@ def format_validation_error(e: ValidationError) -> str:
 
 
 async def get_jira_config() -> tuple[str, dict]:
-    base_url = (await configuration.aget('JIRA_URL') or '').rstrip('/')
-    username = await configuration.aget('JIRA_USERNAME')
-    api_token = await configuration.aget('JIRA_API_TOKEN')
+    override = jira_credentials_override.get() or {}
+    base_url = (override.get('url') or await configuration.aget('JIRA_URL') or '').rstrip('/')
+    username = override.get('username') or await configuration.aget('JIRA_USERNAME')
+    api_token = override.get('api_token') or await configuration.aget('JIRA_API_TOKEN')
 
     if not all([base_url, username, api_token]):
         raise ValidationError(
@@ -339,7 +360,7 @@ async def update_jira_issues(client: httpx.AsyncClient, existing_issues: list, i
     return updated_issues, unchanged_issues, failed_issues
 
 
-async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, jira_project: str, issue_type: str, images_by_name: dict) -> tuple[list, list]:
+async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, jira_project: str, issue_type: str, images_by_name: dict, extra_fields_by_finding: dict | None = None) -> tuple[list, list]:
     """
     Create new Jira issues in batches, upload images as attachments and embed them inline.
     
@@ -363,9 +384,13 @@ async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, 
                     'issueUpdates': [
                         {
                             'fields': {
+                                **(extra_fields_by_finding or {}).get(issue['finding'].finding_id, {}),
                                 'project': {'id': jira_project},
                                 'issuetype': {'id': issue_type},
-                                'labels': [f'sysreptor:finding:{issue["finding"].finding_id}'],
+                                'labels': [
+                                    f'sysreptor:finding:{issue["finding"].finding_id}',
+                                    *(extra_fields_by_finding or {}).get(issue['finding'].finding_id, {}).get('labels', []),
+                                ],
                                 'summary': issue['summary'],
                                 # Images can only be embedded after they are uploaded as attachments
                                 'description': strip_image_placeholders(issue['description']),
@@ -428,6 +453,178 @@ async def create_jira_issues(client: httpx.AsyncClient, issues_to_create: list, 
     return created_issues, failed_issues
 
 
+async def get_jira_settings() -> dict:
+    """Non-secret plugin settings that control the export defaults."""
+    return {
+        'default_project': (await configuration.aget('JIRA_DEFAULT_PROJECT') or '').strip(),
+        'default_issue_type': (await configuration.aget('JIRA_DEFAULT_ISSUE_TYPE') or '').strip(),
+        'selection_mode': await configuration.aget('JIRA_SELECTION_MODE') or 'default',
+        'priority_mapping': {level: (await configuration.aget(f'JIRA_PRIORITY_{level.upper()}') or '').strip() for level in SEVERITY_LEVELS},
+        'sla_days': await configuration.aget('JIRA_SLA_DAYS') or {},
+        'sla_day_mode': await configuration.aget('JIRA_SLA_DAY_MODE') or SlaDayMode.BUSINESS_DAYS,
+        'start_date_field': (await configuration.aget('JIRA_START_DATE_FIELD') or '').strip(),
+    }
+
+
+def get_finding_severity(finding) -> str | None:
+    data = finding.data
+    severity = normalize_severity(get_risk_score_from_data(data).get('level'))
+    if not severity and ('cvss' in data or 'severity' in data):
+        # Empty CVSS vector: same as the risk level shown in the frontend (score 0 = info)
+        severity = 'info'
+    return severity
+
+
+def get_finding_defaults(finding, jira_settings: dict, today=None) -> dict:
+    """Severity based values that are set automatically for new Jira issues."""
+    today = today or timezone.localdate()
+    severity = get_finding_severity(finding)
+    sla_days = get_sla_days(jira_settings['sla_days'], severity)
+    return {
+        'finding': finding.finding_id,
+        'severity': severity,
+        'priority': jira_settings['priority_mapping'].get(severity) or None if severity else None,
+        'sla_days': sla_days,
+        'start_date': today,
+        'due_date': add_sla_days(today, sla_days, jira_settings['sla_day_mode']) if sla_days is not None else None,
+    }
+
+
+async def fetch_create_meta(client: httpx.AsyncClient, jira_project: str, issue_type: str) -> list[dict]:
+    """Fetch the fields available on the create screen of an issue type, following pagination."""
+    fields = []
+    start_at = 0
+    while True:
+        data = await jira_request(
+            client,
+            method='GET',
+            endpoint=f'/rest/api/3/issue/createmeta/{jira_project}/issuetypes/{issue_type}',
+            params={'startAt': start_at, 'maxResults': 100},
+        )
+        values = data.get('fields') or data.get('values') or []
+        fields.extend(values)
+        total = data.get('total')
+        start_at += len(values)
+        if not values or total is None or start_at >= total:
+            break
+    return fields
+
+
+async def fetch_project_issue_types(client: httpx.AsyncClient, jira_project: str) -> tuple[dict, list[dict]]:
+    project = await jira_request(client, method='GET', endpoint=f'/rest/api/3/project/{jira_project}')
+    issue_types = [
+        {'id': it['id'], 'name': it['name']}
+        for it in project.get('issueTypes', [])
+        if not it.get('subtask')
+    ]
+    return project, issue_types
+
+
+async def resolve_default_target(client: httpx.AsyncClient, jira_settings: dict) -> dict | None:
+    """Resolve the configured default project key and issue type name to Jira IDs."""
+    if not jira_settings['default_project']:
+        return None
+    project, issue_types = await fetch_project_issue_types(client, jira_settings['default_project'])
+    issue_type = None
+    if jira_settings['default_issue_type']:
+        name = jira_settings['default_issue_type'].lower()
+        issue_type = next((it for it in issue_types if it['name'].lower() == name or it['id'] == jira_settings['default_issue_type']), None)
+    return {
+        'project': {'id': str(project['id']), 'key': project.get('key'), 'name': project.get('name')},
+        'issue_type': issue_type,
+    }
+
+
+def build_extra_fields(create_fields: list[dict], extra_fields: dict, finding_defaults: dict) -> dict:
+    """
+    Build the Jira "fields" payload for one issue from the values entered in the export form
+    and the automatic values (start date, due date, priority) of the finding.
+    Explicitly entered values take precedence over automatic values.
+    """
+    out = {}
+    fields_by_key = {f['key']: f for f in create_fields}
+    for key, value in (extra_fields or {}).items():
+        field = fields_by_key.get(key)
+        if not field:
+            raise ValidationError(f'Field "{key}" cannot be set for this issue type.')
+        try:
+            jira_value = to_jira_value(field, value)
+        except ValueError as e:
+            raise ValidationError(str(e)) from e
+        if jira_value is not None:
+            out[key] = jira_value
+
+    for field in create_fields:
+        if field['key'] in out or not field.get('auto'):
+            continue
+        if field['auto'] == AutoValue.START_DATE:
+            out[field['key']] = finding_defaults['start_date'].isoformat()
+        elif field['auto'] == AutoValue.DUE_DATE and finding_defaults.get('due_date'):
+            out[field['key']] = finding_defaults['due_date'].isoformat()
+        elif field['auto'] == AutoValue.PRIORITY and (priority_id := resolve_priority_id(create_fields, finding_defaults.get('priority'))):
+            out[field['key']] = {'id': priority_id}
+    return out
+
+
+async def search_users(client: httpx.AsyncClient, jira_project: str, query: str, field: str | None = None) -> list[dict]:
+    if field in [None, '', 'assignee'] or not query:
+        endpoint = '/rest/api/3/user/assignable/search'
+        params = {'project': jira_project, 'query': query or '', 'maxResults': 50}
+    else:
+        endpoint = '/rest/api/3/user/search'
+        params = {'query': query, 'maxResults': 50}
+    users = await jira_request(client, method='GET', endpoint=endpoint, params=params) or []
+    return [
+        {'accountId': u['accountId'], 'displayName': u.get('displayName') or u['accountId']}
+        for u in users
+        if u.get('accountId') and u.get('active', True) and u.get('accountType', 'atlassian') == 'atlassian'
+    ]
+
+
+async def search_teams(client: httpx.AsyncClient, jira_project: str, field: str, query: str) -> list[dict]:
+    """
+    Jira has no public REST API to list teams without the organization ID.
+    Collect the teams used in recent issues of the project instead.
+    """
+    if not field.startswith('customfield_') or not field.removeprefix('customfield_').isdigit():
+        raise ValidationError('Invalid team field')
+    result = await jira_request(
+        client,
+        method='POST',
+        endpoint='/rest/api/3/search/jql',
+        json={
+            'jql': f'project = {quote_jql_string(jira_project)} AND cf[{field.removeprefix("customfield_")}] is not EMPTY ORDER BY updated DESC',
+            'fields': [field],
+            'maxResults': 100,
+        },
+    )
+    teams = {}
+    for issue in result.get('issues') or []:
+        value = (issue.get('fields') or {}).get(field)
+        if isinstance(value, dict) and value.get('id'):
+            teams.setdefault(str(value['id']), str(value.get('name') or value.get('title') or value['id']))
+    query = (query or '').lower()
+    return sorted(
+        [{'id': k, 'name': v} for k, v in teams.items() if query in v.lower()],
+        key=lambda t: t['name'].lower(),
+    )
+
+
+def validate_jira_project_param(value: str | None, name='jira_project') -> str:
+    if not value:
+        raise ValidationError(f'{name} query parameter is required')
+    try:
+        validate_jira_project_id_or_key(value)
+    except DjangoValidationError as e:
+        raise ValidationError(e.messages) from e
+    return value
+
+
+def validate_jira_id_param(value: str | None, name: str) -> str:
+    return validate_jira_project_param(value, name=name)
+
+
+
 class JiraPermissions(ProjectSubresourcePermissions):
     def has_permission(self, request, view):
         return ProjectPermissions.has_export_permissions(project=view.get_project(), user=request.user)
@@ -446,64 +643,263 @@ class JiraExportViewSet(ProjectSubresourceMixin, ViewSetAsync):
             projects = await fetch_jira_projects(client)
             return Response({'projects': projects})
         
+    @extend_schema(responses=JiraSettingsResponseSerializer)
+    @action(detail=False, methods=['get'], url_path='settings', url_name='settings')
+    async def export_settings(self, request, *args, **kwargs):
+        """Export defaults and the automatic values (priority, start and due date) of each finding."""
+        project = await sync_to_async(self.get_project)()
+        jira_settings = await get_jira_settings()
+        today = timezone.localdate()
+        findings = [get_finding_defaults(f, jira_settings, today=today) async for f in project.findings.all()]
+        findings = [f | {
+            'start_date': f['start_date'].isoformat(),
+            'due_date': f['due_date'].isoformat() if f['due_date'] else None,
+        } for f in findings]
+
+        default_target = None
+        if jira_settings['selection_mode'] != 'manual' and jira_settings['default_project']:
+            async with httpx.AsyncClient() as client:
+                try:
+                    default_target = await resolve_default_target(client, jira_settings)
+                except ValidationError as e:
+                    default_target = {'error': f'Default Jira project "{jira_settings["default_project"]}" not found: {format_validation_error(e)}'}
+
+        return Response({
+            'selection_mode': jira_settings['selection_mode'],
+            'default_project': jira_settings['default_project'],
+            'default_issue_type': jira_settings['default_issue_type'],
+            'default_target': default_target,
+            'sla_day_mode': jira_settings['sla_day_mode'],
+            'findings': findings,
+        })
+
     @extend_schema(parameters=[OpenApiParameter(name='jira_project', type=str, location=OpenApiParameter.QUERY, required=True)], responses=JiraIssueTypesResponseSerializer)
     @action(detail=False, methods=['get'])
     async def issuetypes(self, request, *args, **kwargs):
         await sync_to_async(self.get_project)()
-
-        jira_project = request.query_params.get('jira_project')
-        if not jira_project:
-            raise ValidationError('jira_project query parameter is required')
-        try:
-            validate_jira_project_id_or_key(jira_project)
-        except DjangoValidationError as e:
-            raise ValidationError(e.messages) from e
+        jira_project = validate_jira_project_param(request.query_params.get('jira_project'))
 
         async with httpx.AsyncClient() as client:
-            project = await jira_request(client, method='GET', endpoint=f'/rest/api/3/project/{jira_project}')
-            issue_types = [
-                {'id': it['id'], 'name': it['name']}
-                for it in project.get('issueTypes', [])
-                if not it.get('subtask')
-            ]
+            _, issue_types = await fetch_project_issue_types(client, jira_project)
             return Response({'issueTypes': issue_types})
+
+    @extend_schema(parameters=[
+        OpenApiParameter(name='jira_project', type=str, location=OpenApiParameter.QUERY, required=True),
+        OpenApiParameter(name='issue_type', type=str, location=OpenApiParameter.QUERY, required=True),
+    ], responses=JiraCreateFieldsResponseSerializer)
+    @action(detail=False, methods=['get'])
+    async def createfields(self, request, *args, **kwargs):
+        """Fields that can be set when creating issues of the selected issue type."""
+        await sync_to_async(self.get_project)()
+        jira_project = validate_jira_project_param(request.query_params.get('jira_project'))
+        issue_type = validate_jira_id_param(request.query_params.get('issue_type'), 'issue_type')
+        jira_settings = await get_jira_settings()
+
+        async with httpx.AsyncClient() as client:
+            raw_fields = await fetch_create_meta(client, jira_project, issue_type)
+        fields = parse_create_fields(raw_fields, start_date_field=jira_settings['start_date_field'])
+        return Response({
+            'fields': fields,
+            'unsupported_required': get_unsupported_required_fields(raw_fields),
+        })
+
+    @extend_schema(parameters=[
+        OpenApiParameter(name='jira_project', type=str, location=OpenApiParameter.QUERY, required=True),
+        OpenApiParameter(name='field', type=str, location=OpenApiParameter.QUERY, required=False),
+        OpenApiParameter(name='query', type=str, location=OpenApiParameter.QUERY, required=False),
+    ])
+    @action(detail=False, methods=['get'])
+    async def users(self, request, *args, **kwargs):
+        await sync_to_async(self.get_project)()
+        jira_project = validate_jira_project_param(request.query_params.get('jira_project'))
+        async with httpx.AsyncClient() as client:
+            users = await search_users(client, jira_project, request.query_params.get('query', ''), field=request.query_params.get('field'))
+        return Response({'users': users})
+
+    @extend_schema(parameters=[
+        OpenApiParameter(name='jira_project', type=str, location=OpenApiParameter.QUERY, required=True),
+        OpenApiParameter(name='field', type=str, location=OpenApiParameter.QUERY, required=True),
+        OpenApiParameter(name='query', type=str, location=OpenApiParameter.QUERY, required=False),
+    ])
+    @action(detail=False, methods=['get'])
+    async def teams(self, request, *args, **kwargs):
+        await sync_to_async(self.get_project)()
+        jira_project = validate_jira_project_param(request.query_params.get('jira_project'))
+        field = request.query_params.get('field') or ''
+        async with httpx.AsyncClient() as client:
+            try:
+                teams = await search_teams(client, jira_project, field, request.query_params.get('query', ''))
+            except ValidationError:
+                if field and not field.startswith('customfield_'):
+                    raise
+                teams = []
+        return Response({'teams': teams})
 
     @action(detail=False, methods=['post'], serializer_class=JiraExportSerializer)
     async def export(self, request, *args, **kwargs):
         serializer = await self.aget_valid_serializer(data=request.data)
         validated_data = serializer.validated_data
         project = serializer.context['project']
+        jira_settings = await get_jira_settings()
         images_by_name = {}
         async for image in project.images.all():
             # Same normalization as the description URL, so the stored file is found under the name Jira accepts.
             if key := image_name_from_url(f'{SYSREPTOR_IMAGE_PREFIX}{image.name}'):
                 images_by_name.setdefault(key, image)
-        
+
         async with httpx.AsyncClient() as client:
+            jira_project = validated_data['jira_project']
+            issue_type = validated_data['issue_type']
+            if jira_settings['selection_mode'] == 'locked' and jira_settings['default_project']:
+                # Prevent creating issues in other projects than the configured one
+                default_target = await resolve_default_target(client, jira_settings)
+                allowed_projects = {default_target['project']['id'], default_target['project']['key']}
+                if jira_project not in allowed_projects or \
+                   (default_target['issue_type'] and issue_type != default_target['issue_type']['id']):
+                    raise ValidationError('Exporting is only allowed to the configured default Jira project and issue type.')
+
+            # Fields of the create screen: validate extra fields and set automatic values
+            create_fields = parse_create_fields(
+                await fetch_create_meta(client, jira_project, issue_type),
+                start_date_field=jira_settings['start_date_field'],
+            )
+            today = timezone.localdate()
+            extra_fields_by_finding = {}
+            for issue in validated_data['issues']:
+                finding_defaults = get_finding_defaults(issue['finding'], jira_settings, today=today)
+                extra_fields_by_finding[issue['finding'].finding_id] = build_extra_fields(
+                    create_fields, validated_data.get('extra_fields') or {}, finding_defaults)
+
             # Search for existing issues
             existing_issues, issues_to_create = await search_existing_issues(
-                client, 
-                validated_data['jira_project'], 
+                client,
+                jira_project,
                 validated_data['issues']
             )
-            
+
             # Update existing issues (only if changed)
+            # Only summary and description are updated. Fields like due date, priority or assignee
+            # may have been changed in Jira and are not overwritten.
             updated_issues, unchanged_issues, failed_issues = await update_jira_issues(client, existing_issues, images_by_name)
-            
+
             # Create new issues
             create_results = await create_jira_issues(
-                client, 
-                issues_to_create, 
-                validated_data['jira_project'],
-                validated_data['issue_type'],
+                client,
+                issues_to_create,
+                jira_project,
+                issue_type,
                 images_by_name,
+                extra_fields_by_finding=extra_fields_by_finding,
             )
             created_issues = create_results[0]
             failed_issues.extend(create_results[1])
-        
+
         return Response({
             'created': created_issues,
             'updated': updated_issues,
             'unchanged': unchanged_issues,
             'failed': failed_issues,
         })
+
+
+async def fetch_priority_names(client: httpx.AsyncClient) -> list[str]:
+    """All priorities of the Jira instance (used when no project and issue type is selected)."""
+    names = []
+    start_at = 0
+    while True:
+        data = await jira_request(client, method='GET', endpoint='/rest/api/3/priority/search', params={'startAt': start_at, 'maxResults': 100})
+        values = data.get('values') or []
+        names.extend(p['name'] for p in values if p.get('name'))
+        if data.get('isLast', True) or not values:
+            break
+        start_at += len(values)
+    return names
+
+
+class JiraConfigurationViewSet(ViewSetAsync):
+    """
+    Configuration helper for the settings page (admins only):
+    test the connection with the entered (unsaved) values and load choices for the Jira default fields.
+    """
+    permission_classes = api_settings.DEFAULT_PERMISSION_CLASSES + [IsAdmin]
+
+    async def _set_credentials_override(self, values: dict):
+        stored_url = (await configuration.aget('JIRA_URL') or '').rstrip('/')
+        url = (values.get('JIRA_URL') or '').strip().rstrip('/')
+        username = (values.get('JIRA_USERNAME') or '').strip()
+        api_token = values.get('JIRA_API_TOKEN') or ''
+        if api_token == REDACTED:
+            api_token = ''
+        if url and url != stored_url and not api_token:
+            # Never send the stored API token to another server
+            raise ValidationError('Enter the API token to connect to a different Jira URL.')
+        self._override_token = jira_credentials_override.set({
+            k: v for k, v in {'url': url, 'username': username, 'api_token': api_token}.items() if v
+        })
+
+    def finalize_response(self, request, response, *args, **kwargs):
+        if token := getattr(self, '_override_token', None):
+            jira_credentials_override.reset(token)
+            self._override_token = None
+        return super().finalize_response(request, response, *args, **kwargs)
+
+    @extend_schema(request=JiraConfigurationTestSerializer)
+    @action(detail=False, methods=['post'])
+    async def test(self, request, *args, **kwargs):
+        serializer = JiraConfigurationTestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        await self._set_credentials_override(serializer.validated_data['values'])
+        async with httpx.AsyncClient() as client:
+            try:
+                myself = await jira_request(client, method='GET', endpoint='/rest/api/3/myself')
+                projects = await fetch_jira_projects(client)
+            except ValidationError as e:
+                return Response({'success': False, 'message': format_validation_error(e)})
+        user = (myself or {}).get('displayName') or (myself or {}).get('emailAddress') or 'unknown user'
+        return Response({'success': True, 'message': f'Connected as {user} ({len(projects)} projects)'})
+
+    @extend_schema(request=JiraConfigurationChoicesSerializer)
+    @action(detail=False, methods=['post'])
+    async def choices(self, request, *args, **kwargs):
+        serializer = JiraConfigurationChoicesSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        field = serializer.validated_data['field']
+        values = serializer.validated_data['values']
+        await self._set_credentials_override(values)
+
+        jira_project = (values.get('JIRA_DEFAULT_PROJECT') or '').strip()
+        issue_type_name = (values.get('JIRA_DEFAULT_ISSUE_TYPE') or '').strip().lower()
+        async with httpx.AsyncClient() as client:
+            try:
+                if field == 'JIRA_DEFAULT_PROJECT':
+                    projects = sorted(await fetch_jira_projects(client), key=lambda p: p['name'].lower())
+                    return Response({'choices': [{'value': p['key'], 'title': f"{p['name']} ({p['key']})"} for p in projects]})
+
+                if not jira_project:
+                    if field.startswith('JIRA_PRIORITY_'):
+                        return Response({'choices': [{'value': n, 'title': n} for n in await fetch_priority_names(client)]})
+                    return Response({'choices': []})
+                validate_jira_project_param(jira_project)
+                _, issue_types = await fetch_project_issue_types(client, jira_project)
+                if field == 'JIRA_DEFAULT_ISSUE_TYPE':
+                    return Response({'choices': [{'value': it['name'], 'title': it['name']} for it in issue_types]})
+
+                issue_type = next((it for it in issue_types if it['name'].lower() == issue_type_name), None)
+                if not issue_type:
+                    if field.startswith('JIRA_PRIORITY_'):
+                        return Response({'choices': [{'value': n, 'title': n} for n in await fetch_priority_names(client)]})
+                    return Response({'choices': []})
+                raw_fields = await fetch_create_meta(client, jira_project, issue_type['id'])
+                fields = parse_create_fields(raw_fields)
+                if field.startswith('JIRA_PRIORITY_'):
+                    priority_field = next((f for f in fields if f['key'] == 'priority'), None)
+                    return Response({'choices': [{'value': o['title'], 'title': o['title']} for o in (priority_field or {}).get('options', [])]})
+                if field == 'JIRA_START_DATE_FIELD':
+                    detected = next((f for f in fields if f['auto'] == AutoValue.START_DATE), None)
+                    return Response({'choices': [
+                        {'value': '', 'title': f"Auto-detect ({detected['name']})" if detected else 'Auto-detect ("Start date")'},
+                        *[{'value': f['key'], 'title': f"{f['name']} ({f['key']})"} for f in fields if f['control'] == 'date' and f['key'] != 'duedate'],
+                    ]})
+            except ValidationError as e:
+                return Response({'choices': [], 'error': format_validation_error(e)})
+        raise ValidationError(f'No choices available for field {field}')
