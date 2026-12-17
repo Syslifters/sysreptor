@@ -1,8 +1,11 @@
+from django.contrib.auth import SESSION_KEY, update_session_auth_hash
 from django.db.models import signals
 from django.dispatch import receiver
 
 from sysreptor.users.models import APIToken, PentestUser, Session
 from sysreptor.utils import license
+from sysreptor.utils.history import HistoricalRecords
+from sysreptor.utils.models import disable_for_loaddata
 
 
 @receiver(signals.pre_save, sender=PentestUser)
@@ -12,9 +15,26 @@ def user_reset_failed_mfa_attempts_on_reactivate(sender, instance, *args, **kwar
 
 
 @receiver(signals.post_save, sender=PentestUser)
-def user_clear_sessions_on_deactivate(sender, instance, *args, **kwargs):
-    if instance.get_field_diff('is_active') == (True, False):
-        Session.objects.clear_for_user(instance)
+@disable_for_loaddata
+def user_clear_sessions_on_auth_change(sender, instance, created, **kwargs):
+    if created:
+        return
+
+    deactivated = instance.get_field_diff('is_active') == (True, False)
+    password_changed = 'password' in instance.changed_fields
+    if not (deactivated or password_changed):
+        return
+
+    keep_session_key = None
+    if not deactivated:
+        request = getattr(HistoricalRecords.context, 'request', None)
+        session = getattr(request, 'session', None) if request else None
+        if session and session.session_key and str(session.get(SESSION_KEY)) == str(instance.pk):
+            if password_changed:
+                update_session_auth_hash(request, instance)
+            keep_session_key = session.session_key
+
+    Session.objects.clear_for_user(instance, keep_session_key=keep_session_key)
 
 
 @receiver(signals.pre_save, sender=PentestUser)
