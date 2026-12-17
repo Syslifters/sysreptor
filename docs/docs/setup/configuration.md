@@ -504,6 +504,14 @@ Provide a custom system prompt to prime the AI Agent with specific instructions 
 AI_AGENT_SYSTEM_PROMPT='Customized system prompt.'
 ```
 
+Provide [agent skills](/reporting/ai-agent#global-skills) for all projects from a directory on the server. The directory contains one sub-directory per skill with a `SKILL.md` file.
+The directory must be available inside the `app` container (e.g. via a read-only volume mount).
+This setting can only be configured as environment variable, not via the settings page.
+
+```dotenv title="Example:"
+AI_AGENT_SKILLS_DIR=/app/agent-skills/
+```
+
 
 #### LLM models {#llm-models}
 Configure LLM models for AI-assisted report writing and analysis.

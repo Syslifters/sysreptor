@@ -7,6 +7,7 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 from channels.db import database_sync_to_async
+from deepagents.backends.filesystem import FilesystemBackend
 from deepagents.backends.protocol import (
     FILE_NOT_FOUND,
     PERMISSION_DENIED,
@@ -315,6 +316,18 @@ class ProjectFilesystemBackend(ReadOnlyBackend):
             return DeleteResult(error=FILE_NOT_FOUND)
 
         return DeleteResult(error=FILE_NOT_FOUND)
+
+
+class GlobalSkillsDirBackend(ReadOnlyBackend, FilesystemBackend):
+    """
+    Read-only local directory `AI_AGENT_SKILLS_DIR` mapped to `/.global/skills/`.
+    Skills in this directory are available in all projects.
+    """
+
+    SKILLS_ROOT = '/.global/skills/'
+
+    def __init__(self, root_dir: str):
+        super().__init__(root_dir=root_dir, virtual_mode=True)
 
 
 class NotesAgentsDirBackend(ReadOnlyBackend):

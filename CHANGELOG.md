@@ -1,6 +1,7 @@
 # Changelog
 
 ## Upcoming
+* AI agent: Support global skills for all projects via `AI_AGENT_SKILLS_DIR`
 * Markdown editor: Improve search match highlighting of selected result
 
 

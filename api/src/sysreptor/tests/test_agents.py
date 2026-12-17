@@ -29,6 +29,7 @@ from sysreptor.ai.agents.base import (
 )
 from sysreptor.ai.agents.checkpointer import DjangoModelCheckpointer
 from sysreptor.ai.agents.filesystem import (
+    GlobalSkillsDirBackend,
     NotesAgentsDirBackend,
     ProjectFilesystemBackend,
 )
@@ -1969,6 +1970,169 @@ class TestNotesAgentDirAgent:
             assert memory_text not in content
             assert '(No memory loaded)' in content
 
+
+
+GLOBAL_SKILL_MD = textwrap.dedent("""\
+    ---
+    name: global-skill
+    description: Use when writing findings in the company style.
+    ---
+
+    # Global skill
+
+    Write findings in the company style.
+    """).strip()
+
+
+def create_global_skills_dir(root, skills: dict):
+    for path, content in skills.items():
+        file = root / path
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(content)
+    return root
+
+
+class TestGlobalSkillsDirBackend:
+    @pytest.fixture(autouse=True)
+    def setUp(self, tmp_path):
+        self.root = create_global_skills_dir(tmp_path / 'skills', {
+            'global-skill/SKILL.md': GLOBAL_SKILL_MD,
+            'global-skill/references/style.md': '# Style\nNested docs.',
+            'tests/readme.md': 'not a skill',
+        })
+        (tmp_path / 'secret.txt').write_text('outside')
+        (self.root / 'global-skill' / 'link.md').symlink_to(tmp_path / 'secret.txt')
+        self.backend = CompositeBackend(
+            default=StateBackend(),
+            routes={GlobalSkillsDirBackend.SKILLS_ROOT: GlobalSkillsDirBackend(root_dir=str(self.root))},
+        )
+
+    def test_ls_and_read(self):
+        paths = [e['path'] for e in (self.backend.ls('/.global/skills/').entries or [])]
+        assert '/.global/skills/global-skill/' in paths
+        for path, expected in [
+            ('/.global/skills/global-skill/SKILL.md', 'company style'),
+            ('/.global/skills/global-skill/references/style.md', 'Nested docs.'),
+        ]:
+            read = self.backend.read(path)
+            assert read.error is None
+            assert expected in read.file_data['content']
+
+    @pytest.mark.parametrize('path', [
+        '/.global/skills/../secret.txt',
+        '/.global/skills/global-skill/link.md',
+    ])
+    def test_no_access_outside_root(self, path):
+        with pytest.raises(ValueError, match='(?i)traversal|outside root'):
+            self.backend.read(path)
+
+    def test_read_only(self):
+        path = '/.global/skills/global-skill/SKILL.md'
+        assert 'read-only' in self.backend.write('/.global/skills/new/SKILL.md', 'x').error.lower()
+        assert 'read-only' in self.backend.edit(path, 'company', 'hacked').error.lower()
+        assert 'read-only' in self.backend.delete(path).error.lower()
+        assert self.backend.upload_files([(path, b'hacked')])[0].error is not None
+        assert (self.root / 'global-skill' / 'SKILL.md').read_text() == GLOBAL_SKILL_MD
+        assert not (self.root / 'new').exists()
+
+
+@pytest.mark.django_db(transaction=True)
+class TestGlobalSkillsAgent:
+    @pytest.fixture(autouse=True)
+    def setUp(self, tmp_path, settings):
+        self.root = create_global_skills_dir(tmp_path / 'skills', {
+            'global-skill/SKILL.md': GLOBAL_SKILL_MD,
+            'demo-skill/SKILL.md': GLOBAL_SKILL_MD.replace('global-skill', 'demo-skill').replace('company style', 'global demo style'),
+        })
+        settings.AI_AGENT_SKILLS_DIR = str(self.root)
+        self.user = create_user()
+        self.project = create_project(members=[self.user], notes_kwargs=[])
+        yield
+        get_agent.cache_clear()
+
+    def test_global_skills_in_system_prompt(self):
+        content = get_agent_system_prompt(self.project, self.user)
+        assert '/.global/skills/global-skill/SKILL.md' in content
+        assert 'writing findings in the company style' in content
+        assert 'Cannot load skills' not in content
+
+    def test_project_skill_overrides_global_skill(self):
+        create_skills_note_tree(self.project, {'demo-skill': {'SKILL.md': DEMO_SKILL_MD}})
+        content = get_agent_system_prompt(self.project, self.user)
+        assert '/.agents/skills/demo-skill/SKILL.md' in content
+        assert 'writing demo finding summaries' in content
+        assert '/.global/skills/demo-skill/SKILL.md' not in content
+        assert 'global demo style' not in content
+        assert '/.global/skills/global-skill/SKILL.md' in content
+
+    def test_without_setting(self, settings):
+        settings.AI_AGENT_SKILLS_DIR = ''
+        content = get_agent_system_prompt(self.project, self.user)
+        assert '/.global/skills/' not in content
+        assert 'company style' not in content
+
+    def test_agent_read_global_skill(self):
+        llm_messages = [
+            AIMessage(content='', tool_calls=[
+                ToolCall(id='tool_call_1', name='read_file', args={'file_path': '/.global/skills/global-skill/SKILL.md', 'limit': 1000}),
+            ]),
+            AIMessage(content='Loaded the global skill.'),
+        ]
+        with mock_llm_response(messages=llm_messages):
+            res, events = post_chat(api_client(user=self.user), {
+                'agent': 'project_ask',
+                'project': self.project.id,
+                'messages': ['Load the global skill'],
+                'context': {},
+            })
+            assert res.status_code == 200
+            tool_status = next(e for e in events if e['type'] == 'tool_call_status')
+            assert tool_status['content']['name'] == 'read_file'
+            assert tool_status['content']['status'] == 'success'
+
+    def test_agent_read_symlink_outside_root(self, tmp_path):
+        (tmp_path / 'secret.txt').write_text('top secret content')
+        (self.root / 'global-skill' / 'link.md').symlink_to(tmp_path / 'secret.txt')
+        llm_messages = [
+            AIMessage(content='', tool_calls=[
+                ToolCall(id='tool_call_1', name='read_file', args={'file_path': '/.global/skills/global-skill/link.md'}),
+            ]),
+            AIMessage(content='Cannot read it.'),
+        ]
+        model = FakeChatModel(messages=iter(llm_messages))
+        with mock_llm_response(model=model):
+            res, events = post_chat(api_client(user=self.user), {
+                'agent': 'project_ask',
+                'project': self.project.id,
+                'messages': ['Read the link'],
+                'context': {},
+            })
+            assert res.status_code == 200
+            tool_status = next(e for e in events if e['type'] == 'tool_call_status')
+            assert tool_status['content']['status'] == 'error'
+        tool_messages = [m for m in model.message_log[-1]['messages'] if m.type == 'tool']
+        assert tool_messages
+        assert all('top secret content' not in str(m.content) for m in tool_messages)
+
+    def test_agent_write_global_skill_read_only(self):
+        llm_messages = [
+            AIMessage(content='', tool_calls=[
+                ToolCall(id='tool_call_1', name='write_file', args={'file_path': '/.global/skills/new-skill/SKILL.md', 'content': 'hacked'}),
+            ]),
+            AIMessage(content='I cannot write there.'),
+        ]
+        with mock_llm_response(messages=llm_messages):
+            res, events = post_chat(api_client(user=self.user), {
+                'agent': 'project_agent',
+                'project': self.project.id,
+                'messages': ['Create a global skill'],
+                'context': {},
+            })
+            assert res.status_code == 200
+            tool_status = next(e for e in events if e['type'] == 'tool_call_status')
+            assert tool_status['content']['name'] == 'write_file'
+            assert tool_status['content']['status'] == 'error'
+        assert not (self.root / 'new-skill').exists()
 
 @pytest.mark.django_db(transaction=True)
 class TestDjangoModelCheckpointer:

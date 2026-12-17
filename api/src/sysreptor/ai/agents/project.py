@@ -10,6 +10,7 @@ from deepagents.middleware._utils import append_to_system_message
 from deepagents.middleware.filesystem import FilesystemMiddleware, FilesystemPermission
 from deepagents.middleware.memory import MemoryMiddleware
 from deepagents.middleware.skills import SkillsMiddleware
+from django.conf import settings
 from django.db.models import Prefetch
 from django.utils import timezone
 from langchain.agents.middleware import (
@@ -24,7 +25,7 @@ from sysreptor.ai.agents.base import (
     to_inline_context,
     to_yaml,
 )
-from sysreptor.ai.agents.filesystem import NotesAgentsDirBackend, ProjectFilesystemBackend
+from sysreptor.ai.agents.filesystem import GlobalSkillsDirBackend, NotesAgentsDirBackend, ProjectFilesystemBackend
 from sysreptor.pentests.fielddefinition.sort import group_findings
 from sysreptor.pentests.models import (
     FindingTemplate,
@@ -436,12 +437,18 @@ def init_agent_project_base(
     if configuration.AI_AGENT_SYSTEM_PROMPT:
         system_prompt += '\n\n' + configuration.AI_AGENT_SYSTEM_PROMPT
 
+    filesystem_routes = {
+        ProjectFilesystemBackend.PROJECT_ROOT: ProjectFilesystemBackend(),
+        NotesAgentsDirBackend.AGENTS_ROOT: NotesAgentsDirBackend(),
+    }
+    # Later skill sources override earlier ones: project skills take precedence over global skills
+    skill_sources = [NotesAgentsDirBackend.SKILLS_ROOT]
+    if settings.AI_AGENT_SKILLS_DIR:
+        filesystem_routes[GlobalSkillsDirBackend.SKILLS_ROOT] = GlobalSkillsDirBackend(root_dir=settings.AI_AGENT_SKILLS_DIR)
+        skill_sources.insert(0, (GlobalSkillsDirBackend.SKILLS_ROOT, 'Global'))
     filesystem_backend = CompositeBackend(
         default=StateBackend(),
-        routes={
-            ProjectFilesystemBackend.PROJECT_ROOT: ProjectFilesystemBackend(),
-            NotesAgentsDirBackend.AGENTS_ROOT: NotesAgentsDirBackend(),
-        },
+        routes=filesystem_routes,
         artifacts_root='/scratch/',
     )
     return create_sysreptor_agent(
@@ -458,7 +465,7 @@ def init_agent_project_base(
             FilesystemMiddleware(backend=filesystem_backend, permissions=permissions),
             SkillsMiddleware(
                 backend=filesystem_backend,
-                sources=[NotesAgentsDirBackend.SKILLS_ROOT],
+                sources=skill_sources,
             ),
             MemoryMiddleware(
                 backend=filesystem_backend,

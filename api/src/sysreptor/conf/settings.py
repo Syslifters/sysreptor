@@ -1033,6 +1033,9 @@ CONFIGURATION_DEFINITION_CORE = FieldDefinition(fields=[
 LOAD_CONFIGURATIONS_FROM_ENV = True
 LOAD_CONFIGURATIONS_FROM_DB = config('LOAD_CONFIGURATIONS_FROM_DB', cast=bool, default=True)
 
+# AI agent skills available in all projects: directory containing <skill-name>/SKILL.md
+AI_AGENT_SKILLS_DIR = config('AI_AGENT_SKILLS_DIR', default='')
+
 
 # Plugins
 PLUGIN_DIRS = config('PLUGIN_DIRS', cast=Csv(cast=Path, post_process=remove_empty_items), default='')
