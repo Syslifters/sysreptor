@@ -87,6 +87,14 @@ Optional sibling notes and nested notes under the skill folder are available as 
 
 The skill catalog is loaded when the thread starts; new or changed skills may not appear until you start a new chat. Skill notes are normal notes: edit them in the notes UI.
 
+### Global skills
+Skills that should be available in all projects can be provided as a directory on the server instead of copying them into every project.
+Set [`AI_AGENT_SKILLS_DIR`](/setup/configuration#ai-agent) to a directory that contains one sub-directory per skill with a `SKILL.md` file (e.g. `<AI_AGENT_SKILLS_DIR>/my-skill/SKILL.md`).
+Supporting files in the skill directory (e.g. `references/api.md`) can be read by the agent.
+
+The agent sees global skills under `/.global/skills/` (read-only).
+If a project defines a skill with the same name in its `.agents/skills` notes, the project skill takes precedence.
+
 
 ## Example Use Cases
 
