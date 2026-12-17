@@ -1,5 +1,9 @@
 # Changelog
 
+## Upcoming
+* Markdown editor: Improve search match highlighting of selected result
+
+
 ## v2026.123 - 2026-12-16
 * AI agent: unlock agent mode with write access in community edition
 * AI agent: review and revert agent changes in community edition
