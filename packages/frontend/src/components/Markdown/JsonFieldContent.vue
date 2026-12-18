@@ -17,6 +17,7 @@ import {
   jsonEditorDefaultExtensions,
   useMarkdownEditor,
 } from '@/composables/markdown';
+import { useJsonSchemaValidation } from '@/composables/jsonSchema';
 
 const props = defineProps({
   ...makeMarkdownProps({
@@ -29,12 +30,14 @@ const props = defineProps({
 });
 const emit = defineEmits(makeMarkdownEmits());
 
+const { validate: validateJsonSchema } = useJsonSchemaValidation();
+
 const { onIntersect, focus, blur, editorView } = useMarkdownEditor({
   props: computed(() => props),
   emit,
   extensions: [
     ...jsonEditorDefaultExtensions(),
-    jsonSchemaLinter(() => props.schema),
+    jsonSchemaLinter(text => props.schema ? validateJsonSchema(text, props.schema) : null),
   ],
   fileUploadSupported: false,
 });
