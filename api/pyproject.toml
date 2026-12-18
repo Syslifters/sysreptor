@@ -29,7 +29,6 @@ dependencies = [
   "requests (~=2.28)",
   "httpx (~=0.29)",
   "tenacity (~=9.0)",
-  "regex (~=2026.1)",
   "jsonschema (~=4.17)",
   "python-decouple (~=3.8)",
   "pycryptodomex (~=3.17)",

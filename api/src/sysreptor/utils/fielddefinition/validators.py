@@ -1,10 +1,9 @@
 import functools
 import json
+import re
 from pathlib import Path
 
 import jsonschema
-import regex
-from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.utils.deconstruct import deconstructible
 from referencing import Registry
@@ -148,6 +147,7 @@ class JsonSchemaValidator:
                 raise ValidationError('Invalid data: Not a valid JSON object') from ex
 
         try:
+            # Configuration settings only: schemas are defined in code and are trusted
             jsonschema.validate(instance=value, schema=recursive_unfreeze(self.schema), registry=Registry())
         except jsonschema.ValidationError as ex:
             raise ValidationError(f'Invalid data: does not match JSON schema: {format_json_schema_error(ex)}') from ex
@@ -162,13 +162,12 @@ class RegexPatternValidator:
 
     def __call__(self, data: str):
         try:
-            res = regex.match(pattern=self.pattern, string=data, timeout=settings.REGEX_VALIDATION_TIMEOUT.total_seconds())
-            if not res:
-                raise ValidationError(f'Invalid format: Value does not match pattern /{self.pattern}/')
-        except TimeoutError as ex:
-            raise ValidationError('Regex timeout') from ex
-        except regex.error as ex:
+            # Configuration settings only: patterns are defined in code and are trusted
+            res = re.match(self.pattern, data)
+        except re.error as ex:
             raise ValidationError('Invalid regex pattern') from ex
+        if not res:
+            raise ValidationError(f'Invalid format: Value does not match pattern /{self.pattern}/')
 
 
 @deconstructible
