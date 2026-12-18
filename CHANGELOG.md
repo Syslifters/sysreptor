@@ -9,6 +9,7 @@
 * Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
 * Allow plugins to register public pages accessible without authentication (https://docs.sysreptor.com/setup/plugins#public-pages)
 * Fix notification creator only set for the first notified user
+* Fix deleting files of models with file fields not named `file`
 
 
 ## v2026.123 - 2026-12-16
