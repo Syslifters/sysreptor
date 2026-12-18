@@ -34,7 +34,7 @@ export function usePluginHelpers(pluginHelperOptions: { pluginConfig: PluginConf
   function addRoute(options: {
     scope: PluginRouteScope;
     route: RouteRecordRaw;
-    menu?: Pick<PluginMenuEntry, 'title'|'icon'|'attrs'>;
+    menu?: Pick<PluginMenuEntry, 'title'|'icon'|'attrs'|'permission'>;
   }) {
     const routeOptions = {
       ...options.route,

@@ -8,6 +8,7 @@
 * Allow plugins to define user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
 * Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
 * Allow plugins to register public pages accessible without authentication (https://docs.sysreptor.com/setup/plugins#public-pages)
+* Allow plugins to hide menu entries for users without a permission (https://docs.sysreptor.com/setup/plugins#menu-entries)
 * Fix notification creator only set for the first notified user
 * Fix deleting files of models with file fields not named `file`
 

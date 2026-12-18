@@ -153,6 +153,7 @@ export type PluginMenuEntry = {
   title: string;
   icon?: string;
   attrs?: Record<string, any>;
+  permission?: UserPermission|string;
   scope: PluginRouteScope;
   to: { name: string };
   pluginConfig: PluginConfig;

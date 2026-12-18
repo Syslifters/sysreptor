@@ -259,6 +259,7 @@ CUSTOM_USER_ROLES='[
 
 Plugins have to enforce their permissions in API views via `request.user.has_permission()`.
 In frontend pages of plugins, load the current user via `await useAuth().fetchUser()` and check permissions via `useAuth().hasPermission()`.
+Menu entries can be [hidden](#menu-entries) for users without a permission.
 
 Plugin permissions can be selected for restricted API tokens.
 API views of plugins reject restricted API tokens by default. Set `allow_restricted_api_token = True` on views that enforce permissions for every action.
@@ -389,6 +390,28 @@ Routes are registered in one of the following scopes:
 | `main` | `/plugins/<plugin_id>/...` | Pages for logged-in users. Menu entries are added to the main menu |
 | `project` | `/projects/<project_id>/plugins/<plugin_id>/...` | Pages of a project for logged-in users. Menu entries are added to the project menu |
 | `public` | `/public/plugins/<plugin_id>/...` | Pages accessible without authentication. Menu entries are not supported |
+
+
+#### Menu Entries
+Routes with the `menu` option are added to the main menu or the project menu.
+Set `permission` to only show a menu entry to users that have a [permission](#permissions).
+
+```js title="plugin.js example"
+options.pluginHelpers.addRoute({
+  scope: 'main',
+  route: { /* ... */ },
+  menu: {
+    title: 'Demo Plugin',
+    icon: 'mdi-puzzle',
+    // Only show the menu entry to users with this permission
+    permission: 'plugin.demoplugin.delete',
+  },
+});
+```
+
+::: warning Hiding menu entries is no access control
+Pages of hidden menu entries can still be opened via their URL. Enforce permissions in the API views of your plugin.
+:::
 
 
 #### Public Pages
