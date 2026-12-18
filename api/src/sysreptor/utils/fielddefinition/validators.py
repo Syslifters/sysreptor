@@ -8,7 +8,6 @@ from django.core.exceptions import ValidationError
 from django.utils.deconstruct import deconstructible
 from referencing import Registry
 
-from sysreptor.utils.decorators import recursive_unfreeze
 from sysreptor.utils.fielddefinition.json_schema import format_json_schema_error
 from sysreptor.utils.fielddefinition.types import (
     BaseField,
@@ -148,7 +147,7 @@ class JsonSchemaValidator:
 
         try:
             # Configuration settings only: schemas are defined in code and are trusted
-            jsonschema.validate(instance=value, schema=recursive_unfreeze(self.schema), registry=Registry())
+            jsonschema.validate(instance=value, schema=self.schema, registry=Registry())
         except jsonschema.ValidationError as ex:
             raise ValidationError(f'Invalid data: does not match JSON schema: {format_json_schema_error(ex)}') from ex
         except Exception as ex:

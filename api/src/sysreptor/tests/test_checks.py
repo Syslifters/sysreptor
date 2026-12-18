@@ -102,6 +102,16 @@ def test_check_todo():
     ])
 
 
+def test_check_todo_large_text():
+    p = create_project(findings_kwargs=[])
+    create_finding(project=p, data={'title': 'TODO' * 500_000})
+
+    start = time.monotonic()
+    msg = next(m for m in p.perform_checks() if m.message == 'Unresolved TODO')
+    assert time.monotonic() - start < 5
+    assert len(msg.details) < 200 * (10 + 1)
+
+
 def test_check_empty():
     empty_fields = {
         'field_string': '',

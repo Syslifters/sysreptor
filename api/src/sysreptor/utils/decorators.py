@@ -1,9 +1,7 @@
-import functools
 import itertools
 from collections.abc import Iterable
 
 from django.core.cache import caches
-from frozendict import frozendict
 
 
 def cache(key, cache_name='default', **cache_kwargs):
@@ -32,38 +30,6 @@ def acache(key, cache_name='default', **cache_kwargs):
             return val
         return wrapped
     return inner
-
-
-def recursive_freeze(value):
-    if isinstance(value, dict):
-        return frozendict({k: recursive_freeze(v) for k, v in value.items()})
-    elif isinstance(value, list):
-        return tuple([recursive_freeze(v) for v in value])
-    else:
-        return value
-
-
-def recursive_unfreeze(value):
-    if isinstance(value, frozendict):
-        return dict({k: recursive_unfreeze(v) for k, v in value.items()})
-    elif isinstance(value, tuple):
-        return [recursive_unfreeze(v) for v in value]
-    else:
-        return value
-
-
-def freeze_args(func):
-    """
-    Transform mutable dictionnary into immutable.
-    Useful to be compatible with cache
-    """
-
-    @functools.wraps(func)
-    def wrapped(*args, **kwargs):
-        args = tuple([recursive_freeze(arg) if isinstance(arg, dict|list) else arg for arg in args])
-        kwargs = {k: recursive_freeze(v) if isinstance(v, dict|list) else v for k, v in kwargs.items()}
-        return func(*args, **kwargs)
-    return wrapped
 
 
 def receiver_multiple(signals, senders, **kwargs):

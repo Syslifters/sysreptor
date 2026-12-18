@@ -38,13 +38,10 @@ def validate_json_schemas_in_subprocess(items: list[tuple[str, Any]], timeout: f
     Validate (JSON string, schema) pairs in a single child process.
     The timeout applies to all items in total, including process startup.
     """
-    from sysreptor.utils.decorators import recursive_unfreeze
-
     # Values often share the same schema object: transfer it only once
     schemas = {str(id(schema)): schema for _, schema in items}
     data = {
-        # Field definitions contain tuples instead of lists, which jsonschema does not accept as arrays
-        'schemas': {schema_id: recursive_unfreeze(schema) for schema_id, schema in schemas.items()},
+        'schemas': schemas,
         'items': [(value, str(id(schema))) for value, schema in items],
     }
     results = run_limited_subprocess(module=__name__, data=data, timeout=timeout)

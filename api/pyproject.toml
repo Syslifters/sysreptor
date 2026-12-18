@@ -37,7 +37,6 @@ dependencies = [
   "fido2 (~=2.0)",
   "authlib (~=1.3)",
   "python-gnupg (~=0.5)",
-  "frozendict (~=2.3)",
 
   "lorem-text (~=3.0)",
   "randomcolor (~=0.4)",
