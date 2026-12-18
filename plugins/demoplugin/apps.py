@@ -28,6 +28,12 @@ class DemoPluginConfig(PluginConfig):
                       'It is recommended to follow the nameing convention "PLUGIN_<PLUGIN_NAME>_<SETTING_NAME>".'),
     ])
 
+    # Define user permissions provided by the plugin.
+    # Permissions are prefixed with "plugin." and can be assigned to users via custom roles (setting CUSTOM_USER_ROLES).
+    permissions = [
+        'plugin.demoplugin.delete',
+    ]
+
     def ready(self) -> None:
         # Perform plugin initialization
         # e.g. register signal handlers, do some monkey patching, etc.

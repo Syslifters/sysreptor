@@ -229,6 +229,45 @@ Define your serializers in `serializers.py`.
 <<< @/../../plugins/demoplugin/serializers.py
 
 
+#### Permissions
+<BadgePro />
+
+Plugins can define their own user permissions in the `permissions` attribute of the plugin's `apps.py`.
+Permission names have to be prefixed with the name of the plugin: `plugin.<plugin_name>.<permission_name>`.
+
+```python title="apps.py example"
+class DemoPluginConfig(PluginConfig):
+    permissions = [
+        'plugin.demoplugin.delete',
+    ]
+```
+
+Plugin permissions are not included in any [predefined role](/users/user-permissions#predefined-roles).
+They have to be assigned to users via [custom roles](/users/user-permissions#custom-roles), either explicitly or via wildcards (`plugin.demoplugin.*`, `plugin.*`).
+Wildcards of core permissions (e.g. `project.*`) never grant plugin permissions.
+Superusers with enabled admin permissions have all plugin permissions.
+
+```json title="Example: Role for a plugin permission"
+CUSTOM_USER_ROLES='[
+  {
+    "id": "demoplugin_admin",
+    "name": "Demo Plugin Admin",
+    "permissions": ["plugin.demoplugin.delete"]
+  }
+]'
+```
+
+Plugins have to enforce their permissions in API views via `request.user.has_permission()`.
+In frontend pages of plugins, load the current user via `await useAuth().fetchUser()` and check permissions via `useAuth().hasPermission()`.
+
+Plugin permissions can be selected for restricted API tokens.
+API views of plugins reject restricted API tokens by default. Set `allow_restricted_api_token = True` on views that enforce permissions for every action.
+
+::: info Permissions are only available if the plugin is enabled.
+Roles referencing permissions of disabled or uninstalled plugins stay valid, but the permissions are ignored.
+:::
+
+
 #### Signals
 Plugins can listen to [Django signals](https://docs.djangoproject.com/en/stable/topics/signals/) to react to certain events in the SysReptor core.
 SysReptor provides additional signals that are not part of Django in the `sysreptor.signals` module.

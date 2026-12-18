@@ -119,7 +119,7 @@ class LLMAgentSerializer(serializers.Serializer):
         user = self.context['request'].user
         permissions_restriction = None
         if (restriction := getattr(user, '_permissions_restriction', None)) is not None:
-            permissions_restriction = sorted(p.value for p in restriction)
+            permissions_restriction = sorted(str(p) for p in restriction)
 
         run_id = await start_run(thread=thread)
         try:

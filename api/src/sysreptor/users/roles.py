@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 from django.core.exceptions import ValidationError
 
+from sysreptor.conf.plugins import PLUGIN_PERMISSION_PATTERN, PLUGIN_PERMISSION_WILDCARD_PATTERN
 from sysreptor.utils.fielddefinition.types import JsonField
 
 
@@ -44,18 +45,34 @@ class Permission(enum.StrEnum):
     ADMIN_ACCESS_ALL_PROJECTS = 'admin.access_all_projects'
 
 
-def expand_permissions(patterns: Iterable[str]) -> frozenset[Permission]:
+def get_plugin_permissions() -> frozenset[str]:
+    """
+    Permissions defined by enabled plugins.
+    """
+    from sysreptor.conf import plugins
+
+    return frozenset(p for plugin in plugins.enabled_plugins for p in plugin.permissions or [])
+
+
+def get_all_permissions() -> frozenset[Permission | str]:
+    return frozenset(Permission) | get_plugin_permissions()
+
+
+def expand_permissions(patterns: Iterable[str]) -> frozenset[Permission | str]:
     """
     Expand permission patterns (e.g. "template.*") to concrete permissions.
     Unknown permissions are ignored.
     """
+    all_permissions = get_all_permissions()
     out = set()
     for pattern in patterns or []:
         if pattern.endswith('.*'):
             prefix = pattern[:-1]
-            out |= {p for p in Permission if p.value.startswith(prefix)}
+            out |= {p for p in all_permissions if p.startswith(prefix)}
         elif pattern in Permission._value2member_map_:
             out.add(Permission(pattern))
+        elif pattern in all_permissions:
+            out.add(pattern)
     return frozenset(out)
 
 
@@ -68,7 +85,7 @@ class Role:
     is_predefined: bool = False
 
     @property
-    def permissions(self) -> frozenset[Permission]:
+    def permissions(self) -> frozenset[Permission | str]:
         """Expanded concrete permissions used for permission checks."""
         return expand_permissions(self.permission_patterns)
 
@@ -112,7 +129,12 @@ USER_ROLE_JSON_FIELD = JsonField(
                 'type': 'array',
                 'items': {
                     'type': 'string',
-                    'enum': [str(p) for p in list(Permission)] + ['project.*', 'template.*', 'design.global.*', 'user.*'],
+                    'anyOf': [
+                        {'enum': [str(p) for p in list(Permission)] + ['project.*', 'template.*', 'design.global.*', 'user.*']},
+                        # Permissions defined by plugins: not validated against enabled plugins to keep roles valid when plugins are disabled
+                        {'pattern': PLUGIN_PERMISSION_PATTERN},
+                        {'pattern': PLUGIN_PERMISSION_WILDCARD_PATTERN},
+                    ],
                 },
             },
         },
@@ -152,7 +174,7 @@ def get_all_roles() -> dict[str, Role]:
     return PREDEFINED_USER_ROLES | get_custom_roles()
 
 
-def get_role_permissions(role_ids: Iterable[str], all_roles: dict[str, Role] | None = None) -> frozenset[Permission]:
+def get_role_permissions(role_ids: Iterable[str], all_roles: dict[str, Role] | None = None) -> frozenset[Permission | str]:
     all_roles = all_roles if all_roles is not None else get_all_roles()
     out = set()
     for role_id in role_ids or []:

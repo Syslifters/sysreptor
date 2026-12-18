@@ -463,7 +463,7 @@ Each role object supports:
 | `id` | Unique role ID (`[a-zA-Z0-9_-]`, max 50 characters). Must not conflict with a predefined role ID. |
 | `name` | Display name (defaults to `id`) |
 | `description` | Shown in user management UI |
-| `permissions` | List of [permissions](/users/user-permissions#available-permissions) or wildcards (`project.*`, `template.*`, `design.global.*`, `user.*`) |
+| `permissions` | List of [permissions](/users/user-permissions#available-permissions) or wildcards (`project.*`, `template.*`, `design.global.*`, `user.*`, `plugin.*`, `plugin.<plugin_name>.*`) |
 
 ```json title="Example: Restricted guest role"
 CUSTOM_USER_ROLES='[

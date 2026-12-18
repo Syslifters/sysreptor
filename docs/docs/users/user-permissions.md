@@ -95,6 +95,9 @@ Wildcards (e.g. `project.*`) grant all permissions with the given prefix.
 | `archive.always_add_archiving_key_to_project` | Always added as key holder to archived projects (if a public key is configured), even if not a member |
 | `admin.access_all_projects` | Access all projects, even if not a member (additionally requires `project.read`) |
 
+Plugins can define additional permissions prefixed with `plugin.` (see [plugin permissions](/setup/plugins#permissions)).
+They are not included in predefined roles and have to be assigned via custom roles.
+
 
 ## Superuser
 Superusers can obtain the highest privileges available.

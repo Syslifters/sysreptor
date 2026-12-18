@@ -1,4 +1,5 @@
 import io
+import json
 import os
 from contextlib import contextmanager
 from pathlib import Path
@@ -8,22 +9,39 @@ import pytest
 from django.apps import apps
 from django.conf import settings
 from django.contrib.staticfiles import finders
+from django.core.exceptions import ImproperlyConfigured
 from django.core.management import call_command
 from django.db import ProgrammingError
 from django.middleware.csp import get_nonce
 from django.test import override_settings
 from django.urls import reverse
+from django.utils.crypto import get_random_string
 
 from sysreptor.api_utils.models import DbConfigurationEntry
-from sysreptor.conf.plugins import available_plugins, load_plugins, resolve_enabled_plugins
+from sysreptor.conf.plugins import (
+    PluginConfig,
+    available_plugins,
+    enabled_plugins,
+    load_plugins,
+    resolve_enabled_plugins,
+)
 from sysreptor.management.commands import restorebackup
-from sysreptor.tests.mock import api_client, create_user, override_configuration
+from sysreptor.tests.mock import api_client, create_project, create_user, override_configuration
+from sysreptor.users.roles import (
+    PREDEFINED_USER_ROLES,
+    Permission,
+    expand_permissions,
+    get_plugin_permissions,
+    get_roles_with_permission,
+)
 from sysreptor.utils.configuration import configuration
 from sysreptor.utils.utils import omit_keys
 
 DEMOPLUGIN_ID = 'db365aa0-ed36-4e90-93b6-a28effc4ed47'
 DEMOPLUGIN_APPLABEL = 'plugin_db365aa0ed364e9093b6a28effc4ed47'
+DEMOPLUGIN_PERMISSION = 'plugin.demoplugin.delete'
 DISABLED_PLUGIN_ID = '00000000-0000-0000-0000-000000000000'
+CUSTOM_USER_ROLES = [json.dumps({'id': 'plugin_role', 'permissions': ['plugin.*']})]
 
 
 @contextmanager
@@ -152,6 +170,142 @@ class TestPluginLoading:
         assert not apps.is_installed(DEMOPLUGIN_APPLABEL)
         config = next(filter(lambda p: p.plugin_id == DEMOPLUGIN_ID, available_plugins))
         assert configuration.PLUGIN_DEMOPLUGIN_SETTING == config.configuration_definition['PLUGIN_DEMOPLUGIN_SETTING'].default
+
+
+@pytest.mark.django_db()
+class TestPluginPermissions:
+    @pytest.fixture(autouse=True)
+    def setUp(self):
+        with enable_demoplugin():
+            yield
+
+    def test_expand_permissions(self):
+        assert DEMOPLUGIN_PERMISSION in get_plugin_permissions()
+        assert expand_permissions([DEMOPLUGIN_PERMISSION]) == {DEMOPLUGIN_PERMISSION}
+        assert expand_permissions(['plugin.demoplugin.*']) == {DEMOPLUGIN_PERMISSION}
+        assert DEMOPLUGIN_PERMISSION in expand_permissions(['plugin.*'])
+        assert expand_permissions(['plugin.demoplugin.unknown', 'plugin.unknown.*', 'plugin.demoplugin', 'plugin.demo.*', 'plugin.demoplugin.delete\n']) == set()
+
+    def test_not_granted_by_core_permissions(self):
+        assert DEMOPLUGIN_PERMISSION not in expand_permissions([p.value for p in Permission] + ['project.*', 'template.*', 'design.*', 'user.*', 'admin.*'])
+        for role in PREDEFINED_USER_ROLES.values():
+            assert DEMOPLUGIN_PERMISSION not in role.permissions
+        user = create_user(roles=list(PREDEFINED_USER_ROLES.keys()))
+        assert not user.has_permission(DEMOPLUGIN_PERMISSION)
+        assert DEMOPLUGIN_PERMISSION not in user.effective_permissions
+
+    @pytest.mark.parametrize(('permissions', 'expected'), [
+        ([DEMOPLUGIN_PERMISSION], True),
+        (['plugin.demoplugin.*'], True),
+        (['plugin.*'], True),
+        (['plugin.demoplugin.unknown'], False),
+        (['plugin.unknown.*'], False),
+        (['plugin.demo.*'], False),
+    ])
+    def test_custom_role(self, permissions, expected):
+        with override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': permissions})]):
+            # Roles referencing permissions of unknown or disabled plugins stay valid
+            assert [json.loads(r)['id'] for r in configuration.CUSTOM_USER_ROLES] == ['plugin_role']
+
+            user = create_user(roles=['plugin_role'])
+            assert user.has_permission(DEMOPLUGIN_PERMISSION) == expected
+            assert (DEMOPLUGIN_PERMISSION in user.effective_permissions) == expected
+            assert ('plugin_role' in get_roles_with_permission(DEMOPLUGIN_PERMISSION)) == expected
+
+            res = api_client(user).get(reverse('publicutils-settings'))
+            role = next(r for r in res.data['permissions']['roles'] if r['id'] == 'plugin_role')
+            assert role['permissions'] == ([DEMOPLUGIN_PERMISSION] if expected else [])
+
+    @pytest.mark.parametrize('permission', [
+        'plugin', 'plugin.', 'plugin.*.delete', 'plugin.demoplugin.Delete', 'plugin.demoplugin.*.*', 'project.plugin.*',
+        'plugin.demoplugin.delete\n', 'plugin.*\n',
+    ])
+    def test_custom_role_invalid_permission(self, permission):
+        with override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': [permission]})]):
+            assert 'plugin_role' not in [json.loads(r)['id'] for r in configuration.CUSTOM_USER_ROLES]
+
+    def test_admin(self):
+        user = create_user(roles=[], is_superuser=True)
+        assert not user.has_permission(DEMOPLUGIN_PERMISSION)
+        user.admin_permissions_enabled = True
+        assert user.has_permission(DEMOPLUGIN_PERMISSION)
+        assert DEMOPLUGIN_PERMISSION in user.effective_permissions
+
+    def test_disabled_plugin(self):
+        with override_configuration(CUSTOM_USER_ROLES=CUSTOM_USER_ROLES):
+            user = create_user(roles=['plugin_role'])
+            admin = create_user(roles=[], is_superuser=True, admin_permissions_enabled=True)
+            assert user.has_permission(DEMOPLUGIN_PERMISSION)
+            with mock.patch('sysreptor.conf.plugins.enabled_plugins', new=[]):
+                assert get_plugin_permissions() == set()
+                assert not user.has_permission(DEMOPLUGIN_PERMISSION)
+                assert user.effective_permissions == []
+                assert DEMOPLUGIN_PERMISSION not in admin.effective_permissions
+
+    @override_configuration(CUSTOM_USER_ROLES=CUSTOM_USER_ROLES)
+    def test_create_api_token(self):
+        def create_token(user, **kwargs):
+            client = api_client()
+            # Login and re-auth for sensitive operation
+            for _ in range(2):
+                client.post(reverse('auth-login'), data={'username': user.username, 'password': password})
+            return client.post(reverse('apitoken-list', kwargs={'pentestuser_pk': 'self'}), data={'name': 'Test Token'} | kwargs)
+
+        password = get_random_string(32)
+        user = create_user(roles=['regular_user', 'plugin_role'], password=password)
+        project = create_project(members=[user])
+
+        # Wildcards are expanded
+        res = create_token(user, permissions=['plugin.*'])
+        assert res.status_code == 201, res.data
+        assert res.data['permissions'] == [DEMOPLUGIN_PERMISSION]
+        # Unknown permissions
+        assert create_token(user, permissions=['plugin.unknown.*']).status_code == 400
+        assert create_token(user, permissions=['plugin.demoplugin.unknown']).status_code == 400
+        # Plugin permissions are not allowed for project-restricted tokens
+        assert create_token(user, permissions=[Permission.PROJECT_READ, DEMOPLUGIN_PERMISSION], projects=[project.id]).status_code == 400
+
+        # Tokens cannot exceed the permissions of the user
+        user_without_permission = create_user(roles=['regular_user'], is_superuser=True, password=password)
+        assert create_token(user_without_permission, permissions=[DEMOPLUGIN_PERMISSION]).status_code == 400
+        assert create_token(user_without_permission, permissions=['plugin.*']).status_code == 400
+
+    @pytest.mark.parametrize(('permission', 'expected'), [
+        ('plugin.testplugin.delete', True),
+        ('plugin.testplugin.sub_group.delete_all', True),
+        ('plugin.testplugin.' + 'a' * 237, True),
+        ('plugin.testplugin.' + 'a' * 238, False),
+        ('plugin.testplugin.delete\n', False),
+        ('plugin.testplugin.Delete', False),
+        ('plugin.testplugin.*', False),
+        ('plugin.testplugin..delete', False),
+        ('plugin.testplugin', False),
+        ('plugin.test plugin.delete', False),
+        # Permissions of other plugins and core
+        ('plugin.demoplugin.delete', False),
+        ('plugin.testplugin2.delete', False),
+        ('plugin.delete', False),
+        ('plugin.*', False),
+        ('plugin.', False),
+        ('plugin', False),
+        ('testplugin.delete', False),
+        ('project.read', False),
+        (None, False),
+        (1, False),
+    ])
+    def test_permission_definition(self, permission, expected):
+        class TestPluginConfig(PluginConfig):
+            plugin_id = DISABLED_PLUGIN_ID
+            path = settings.BASE_DIR
+            permissions = (permission,)
+
+        if expected:
+            config = TestPluginConfig('sysreptor_plugins.testplugin', None)
+            enabled_plugins.remove(config)
+        else:
+            with pytest.raises(ImproperlyConfigured, match='invalid permissions'):
+                TestPluginConfig('sysreptor_plugins.testplugin', None)
+            assert not any(isinstance(p, TestPluginConfig) for p in enabled_plugins)
 
 
 @pytest.mark.django_db(transaction=True)

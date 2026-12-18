@@ -23,7 +23,7 @@ from fido2.server import Fido2Server, _verify_origin_for_rp, reject_cross_origin
 from fido2.webauthn import PublicKeyCredentialRpEntity
 
 from sysreptor.users import querysets
-from sysreptor.users.roles import Permission, expand_permissions, get_role_permissions
+from sysreptor.users.roles import Permission, expand_permissions, get_plugin_permissions, get_role_permissions
 from sysreptor.utils.crypto.fields import EncryptedField
 from sysreptor.utils.models import BaseModel
 from sysreptor.utils.utils import get_random_color
@@ -64,7 +64,7 @@ class PentestUser(BaseModel, AbstractUser):
             (self.last_name or '') + \
             ((', ' + self.title_after) if self.title_after else '')
 
-    def restrict_permissions(self, permissions: Iterable[Permission]) -> None:
+    def restrict_permissions(self, permissions: Iterable[Permission | str]) -> None:
         """
         In-memory allowlist that can only reduce effective permissions (not persisted).
         Intersected with role permissions in effective_permissions. Ignored when is_admin.
@@ -76,11 +76,11 @@ class PentestUser(BaseModel, AbstractUser):
         if not self.is_active or self.is_system_user:
             return []
         elif self.is_admin:
-            return list(p.value for p in Permission)
+            return list(p.value for p in Permission) + sorted(get_plugin_permissions())
         perms = get_role_permissions(self.roles)
         if (restriction := getattr(self, '_permissions_restriction', None)) is not None:
             perms &= restriction
-        return list(p.value for p in perms)
+        return list(str(p) for p in perms)
 
     def has_permission(self, permission: str) -> bool:
         if not self.is_active or self.is_system_user:

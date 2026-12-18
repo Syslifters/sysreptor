@@ -1,5 +1,6 @@
 import io
 import itertools
+import json
 import re
 from datetime import datetime, timedelta
 from unittest import mock
@@ -36,6 +37,7 @@ from sysreptor.tests.mock import (
     override_configuration,
     update,
 )
+from sysreptor.tests.test_plugins import enable_demoplugin
 from sysreptor.tests.utils import assertKeysEqual
 from sysreptor.users.auth import APITokenAuthentication
 from sysreptor.users.models import APIToken, AuthIdentity, MFAMethod, MFAMethodType, PentestUser, Session
@@ -774,6 +776,21 @@ class TestRestrictedApiToken:
         assert not user.has_permission(Permission.TEMPLATE_EDIT)
         assert not user.has_permission(Permission.DESIGN_GLOBAL_EDIT)
         assert not user.has_permission(Permission.USER_EDIT)
+
+    def test_plugin_permissions(self):
+        plugin_permission = 'plugin.demoplugin.delete'
+        with enable_demoplugin(), override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': ['plugin.*']})]):
+            update(self.user, roles=['regular_user', 'plugin_role'])
+            user = self._authenticate_restricted_token(create_api_token(self.user, permissions=[plugin_permission]))
+            assert user.effective_permissions == [plugin_permission]
+            user = self._authenticate_restricted_token(create_api_token(self.user, permissions=[Permission.PROJECT_READ]))
+            assert not user.has_permission(plugin_permission)
+
+            # Tokens cannot exceed the permissions of the user
+            update(self.user, roles=['regular_user'], is_superuser=True)
+            user = self._authenticate_restricted_token(create_api_token(self.user, permissions=[Permission.PROJECT_READ, plugin_permission]))
+            assert user.effective_permissions == [Permission.PROJECT_READ]
+            assert not user.has_permission(plugin_permission)
 
     @pytest.mark.parametrize(('expected', 'data'), [
         (True, {}),

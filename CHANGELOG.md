@@ -5,6 +5,7 @@
 * Validate JSON schema and regex in subprocesses
 * Markdown editor: Improve search match highlighting of selected result
 * Fix exporting project comments
+* Allow plugins to define user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
 
 
 ## v2026.123 - 2026-12-16
