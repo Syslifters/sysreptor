@@ -26,6 +26,7 @@ Notifications are created for following events:
 * No backup created for more than 30 days
 * Remote notification e.g. SysReptor update available
 * Custom notifications created by superusers
+* Notifications created by [plugins](/setup/plugins#notifications)
 
 
 ## Custom Notifications

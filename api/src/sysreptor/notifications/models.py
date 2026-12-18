@@ -70,6 +70,7 @@ class NotificationType(models.TextChoices):
     COMMENTED = 'commented'
     ASSIGNED = 'assigned'
     BACKUP_MISSING = 'backup_missing'
+    PLUGIN = 'plugin'
 
 
 class UserNotification(BaseModel):
@@ -100,7 +101,8 @@ class UserNotification(BaseModel):
 
     @property
     def content(self) -> dict:
-        content = self.additional_content.copy()
+        additional_content = self.additional_content if isinstance(self.additional_content, dict) else {}
+        content = additional_content.copy()
 
         # Format username
         created_by_name = 'Someone'
@@ -187,6 +189,19 @@ class UserNotification(BaseModel):
                 'text': 'No backup was created in the last 30 days.',
                 'link_url': 'https://docs.sysreptor.com/setup/backups/',
             }
+        elif self.type == NotificationType.PLUGIN:
+            # Notifications created by plugins: only return known keys of additional_content
+            title, text, link_url = (additional_content.get(k) for k in ['title', 'text', 'link_url'])
+            if not isinstance(link_url, str) or not re.match(r'^(https?://|/(?![/\\]))', link_url):
+                # Only allow paths of the web UI and external http(s) URLs
+                link_url = None
+            content = {
+                'title': title if isinstance(title, str) else '',
+                'text': text if isinstance(text, str) else '',
+                'link_url': link_url,
+            }
+            if self.project_id:
+                content |= {'project_id': self.project_id, 'project_name': additional_content.get('project_name')}
 
         return content
 

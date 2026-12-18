@@ -61,3 +61,10 @@ class TestDemoPluginApi:
         res = api_client(user).delete(reverse(URL_NAMESPACE + ':demopluginmodel-detail', kwargs={'pk': self.demopluginmodel.id}))
         assert res.status_code == 204
         assert not DemoPluginModel.objects.filter(id=self.demopluginmodel.id).exists()
+
+    def test_remind(self):
+        res = self.client.post(reverse(URL_NAMESPACE + ':demopluginmodel-remind', kwargs={'pk': self.demopluginmodel.id}))
+        assert res.status_code == 204
+        notification = self.user.notifications.get()
+        assert notification.content['title'] == 'Demo Plugin reminder'
+        assert notification.content['link_url'] == f'/plugins/{PLUGIN_ID}/demopluginmodels/{self.demopluginmodel.id}/'

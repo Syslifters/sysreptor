@@ -284,6 +284,32 @@ class DemoPluginConfig(PluginConfig):
 <<< @/../../plugins/demoplugin/signals.py
 
 
+#### Notifications
+Plugins can create [in-app notifications](/users/notifications) for users.
+Create notifications of type `NotificationType.PLUGIN` and pass `title`, `text` and an optional `link_url` in `additional_content`.
+`title` and `text` are displayed as plain text. `link_url` can be a path of the SysReptor web UI (e.g. a page of your plugin) or an external `http(s)` URL. Links are opened in a new tab.
+Other keys of `additional_content` are not returned to users. Optionally pass `project` to group the notification by project.
+
+```python title="views.py example"
+from sysreptor.plugins.models import NotificationType, UserNotification
+
+UserNotification.objects.create_for_users(
+    users=[user],
+    type=NotificationType.PLUGIN,
+    additional_content={
+        'title': 'Demo Plugin reminder',
+        'text': 'Do not forget to take a look at this',
+        'link_url': f'/plugins/{DemoPluginConfig.plugin_id}/demopluginmodels/',
+    },
+)
+```
+
+`create_for_users()` does not create notifications while projects are imported or copied.
+Plugins are responsible for selecting the notified users: only notify users that are allowed to access the referenced data
+and do not include confidential information in `title` and `text` that the notified users are not allowed to see.
+Take care when using data provided by third parties (e.g. customers) in notifications, especially in `link_url`.
+
+
 #### Testing
 We highly recommend writing unit tests for your plugins.
 Unit tests ensure that

@@ -1,3 +1,4 @@
+from sysreptor.notifications.models import NotificationType, UserNotification
 from sysreptor.pentests.models import (
     ArchivedProject,
     FindingTemplate,
@@ -23,6 +24,7 @@ __all__ = [
     'FindingTemplate', 'FindingTemplateTranslation',
     'ReviewStatus', 'SourceEnum', 'Language',
     'PentestUser',
+    'UserNotification', 'NotificationType',
     # Helpers
     'BaseModel', 'BaseAdmin',
 ]

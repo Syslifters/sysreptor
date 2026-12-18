@@ -6,6 +6,7 @@
 * Markdown editor: Improve search match highlighting of selected result
 * Fix exporting project comments
 * Allow plugins to define user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
+* Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
 * Fix notification creator only set for the first notified user
 
 

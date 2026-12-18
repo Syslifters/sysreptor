@@ -26,6 +26,7 @@ from sysreptor.tests.test_import_export import archive_to_file
 from sysreptor.tests.utils import assertKeysEqual
 from sysreptor.users.models import PentestUser
 from sysreptor.utils import license
+from sysreptor.utils.history import history_context
 from sysreptor.utils.utils import copy_keys
 
 
@@ -369,6 +370,61 @@ class TestNotificationTriggers:
         )
         assert {n.user for n in notifications} == {self.user_other, user_third}
         assert all(n.created_by == self.user_self for n in notifications)
+
+    def test_plugin_notification(self):
+        content = {'title': 'Plugin title', 'text': 'Plugin text', 'link_url': '/plugins/00000000-0000-0000-0000-000000000000/'}
+        with assert_notifications_created([
+            {'type': NotificationType.PLUGIN, 'user': self.user_other, 'created_by': self.user_self},
+        ]):
+            UserNotification.objects.create_for_users(
+                users=[self.user_self, self.user_other],
+                type=NotificationType.PLUGIN,
+                additional_content=content | {'plugin_data': 'value'},
+                created_by=self.user_self,
+                skip_for_created_by=True,
+            )
+
+        # Content is returned via API to the notified user only
+        def plugin_notifications(user):
+            res = api_client(user).get(reverse('notification-list', kwargs={'pentestuser_pk': 'self'}))
+            return [n['content'] for n in res.data['results'] if n['content'].get('title') == content['title']]
+        assert plugin_notifications(self.user_other) == [content]
+        assert plugin_notifications(self.user_self) == []
+
+    @pytest.mark.parametrize(('additional_content', 'expected'), [
+        ({}, {'title': '', 'text': '', 'link_url': None}),
+        ({'title': None, 'text': None, 'link_url': ''}, {'title': '', 'text': '', 'link_url': None}),
+        ({'title': 1, 'text': ['text'], 'link_url': {'url': 'value'}}, {'title': '', 'text': '', 'link_url': None}),
+        ('invalid', {'title': '', 'text': '', 'link_url': None}),
+        (['invalid'], {'title': '', 'text': '', 'link_url': None}),
+        ({'title': 'Title', 'link_url': '/plugins/'}, {'title': 'Title', 'text': '', 'link_url': '/plugins/'}),
+        ({'link_url': 'https://example.com/'}, {'title': '', 'text': '', 'link_url': 'https://example.com/'}),
+        ({'link_url': 'javascript:alert(1)'}, {'title': '', 'text': '', 'link_url': None}),
+        ({'link_url': 'data:text/html,test'}, {'title': '', 'text': '', 'link_url': None}),
+        ({'link_url': '//example.com/'}, {'title': '', 'text': '', 'link_url': None}),
+        ({'link_url': '/\\example.com/'}, {'title': '', 'text': '', 'link_url': None}),
+        ({'link_url': ' /plugins/'}, {'title': '', 'text': '', 'link_url': None}),
+        # Only known keys are returned
+        ({'title': 'Title', 'plugin_data': 'value', 'project_id': 'spoofed', 'project_name': 'spoofed'}, {'title': 'Title', 'text': '', 'link_url': None}),
+    ])
+    def test_plugin_notification_content(self, additional_content, expected):
+        notification = UserNotification.objects.create(user=self.user_self, type=NotificationType.PLUGIN, created_by=None)
+        update(notification, additional_content=additional_content)
+        assert notification.content == expected
+        res = self.client.get(reverse('notification-detail', kwargs={'pentestuser_pk': 'self', 'pk': notification.id}))
+        assert res.status_code == 200
+        assert res.data['content'] == expected
+
+    def test_plugin_notification_project(self):
+        notification = UserNotification.objects.create(
+            user=self.user_self, type=NotificationType.PLUGIN, project=self.project, created_by=None,
+            additional_content={'title': 'Title', 'project_id': 'spoofed', 'project_name': 'spoofed', 'plugin_data': 'value'})
+        assert notification.content == {'title': 'Title', 'text': '', 'link_url': None, 'project_id': self.project.id, 'project_name': self.project.name}
+
+    def test_no_plugin_notifications_when_prevented(self):
+        with history_context(prevent_notifications=True):
+            UserNotification.objects.create_for_users(users=[self.user_other], type=NotificationType.PLUGIN, additional_content={'title': 'Test'})
+        assert not UserNotification.objects.filter(type=NotificationType.PLUGIN).exists()
 
     def test_custom_notification_created(self):
         with assert_notifications_created([
