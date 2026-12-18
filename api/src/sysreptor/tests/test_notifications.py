@@ -359,6 +359,17 @@ class TestNotificationTriggers:
             self.project.delete()
         assert UserNotification.objects.count() == len(notifications_delete)
 
+    def test_create_for_users_created_by(self):
+        user_third = create_user()
+        notifications = UserNotification.objects.create_for_users(
+            users=[self.user_other, self.user_self, user_third],
+            type=NotificationType.MEMBER,
+            created_by=self.user_self,
+            skip_for_created_by=True,
+        )
+        assert {n.user for n in notifications} == {self.user_other, user_third}
+        assert all(n.created_by == self.user_self for n in notifications)
+
     def test_custom_notification_created(self):
         with assert_notifications_created([
             {'type': NotificationType.CUSTOM, 'user': self.user_other},
