@@ -268,6 +268,36 @@ Roles referencing permissions of disabled or uninstalled plugins stay valid, but
 :::
 
 
+#### Public API Endpoints
+API views based on Django REST framework require authentication by default.
+Plain Django views and websocket consumers do not require authentication, unless you enforce it yourself.
+
+Plugins can provide public API endpoints that are accessible without authentication, e.g. for [public pages](#public-pages).
+Set `authentication_classes = []` and define the `permission_classes` of the view explicitly.
+
+```python title="views.py example"
+from sysreptor.utils.api import EnforceCsrfViewMixin
+
+class DemoPluginPublicThrottle(throttling.AnonRateThrottle):
+    scope = 'demoplugin_public'
+    rate = '60/m'
+
+class DemoPluginPublicEchoView(EnforceCsrfViewMixin, views.APIView):
+    authentication_classes = []
+    permission_classes = []
+    throttle_classes = [DemoPluginPublicThrottle]
+    parser_classes = [parsers.JSONParser]
+```
+
+::: warning Public API endpoints are accessible by everyone who can reach your SysReptor installation.
+* Never return or modify data that requires authorization. If visitors should access specific data, protect it with a secret that cannot be guessed (e.g. a random token in the URL) and consider adding an expiry date
+* Add `EnforceCsrfViewMixin` as first base class to reject cross-site requests that change state
+* Only accept JSON via `parser_classes`, validate all inputs and limit their size
+* Limit the request rate via `throttle_classes` with a rate defined by your plugin. `throttle_scope` only supports scopes defined by SysReptor core
+* Treat data submitted by visitors as untrusted, also when displaying it to logged-in users later
+:::
+
+
 #### Signals
 Plugins can listen to [Django signals](https://docs.djangoproject.com/en/stable/topics/signals/) to react to certain events in the SysReptor core.
 SysReptor provides additional signals that are not part of Django in the `sysreptor.signals` module.
@@ -352,6 +382,23 @@ HTML files loaded as `iframes` as well as any other assets (e.g. JS, CSS, images
 
 The SysReptor web application uses session cookies for authentication, so you are able to access the SysReptor API from within plugin `iframes`.
 
+Routes are registered in one of the following scopes:
+
+| Scope | URL | Description |
+| ----- | --- | ----------- |
+| `main` | `/plugins/<plugin_id>/...` | Pages for logged-in users. Menu entries are added to the main menu |
+| `project` | `/projects/<project_id>/plugins/<plugin_id>/...` | Pages of a project for logged-in users. Menu entries are added to the project menu |
+| `public` | `/public/plugins/<plugin_id>/...` | Pages accessible without authentication. Menu entries are not supported |
+
+
+#### Public Pages
+Pages registered in the `public` scope are accessible without authentication, e.g. to let customers without a SysReptor user account fill in a form.
+Public pages are not added to menus. Share the link to the page instead.
+
+Visitors of public pages are usually not logged in: the `user` passed to `iframeComponent()` can be `null` and only [public API endpoints](#public-api-endpoints) can be used.
+Public pages can also be opened by logged-in users. They are loaded in the origin of SysReptor like any other plugin page: treat URL parameters and data submitted by visitors as untrusted.
+Do not include confidential data in public pages, other static assets or the frontend settings of your plugin. They are accessible without authentication.
+
 
 #### Vue/Nuxt Pages
 SysReptor provides some Vue/Nuxt UI components to be reused in plugins to ensure a consistent look and feel.
@@ -378,7 +425,7 @@ Here are some notes to get you started:
 * See the [Nuxt documentation](https://nuxt.com/) for the basic setup and configuration
 * URLs to other SysReptor pages (also from the same plugin): 
   * use full paths with plugin ID
-  * e.g. `/plugins/${pluginId}/...` or `/projects/${projectId}/plugins/${pluginId}/...`
+  * e.g. `/plugins/${pluginId}/...`, `/projects/${projectId}/plugins/${pluginId}/...` or `/public/plugins/${pluginId}/...`
 * navigate to other SysReptor pages: 
   * from inside plugin `iframes` you need to perform a top-level navigation to not load the page inside the `iframe`
   * set `<a href="..." target="_top">` or use `await navigateTo(..., { open: { target: "_top" } })`

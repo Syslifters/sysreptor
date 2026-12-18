@@ -10,6 +10,7 @@ import json
 
 import pytest
 from django.urls import reverse
+from rest_framework.test import APIClient
 from sysreptor.tests.mock import (
     api_client,
     create_user,
@@ -68,3 +69,22 @@ class TestDemoPluginApi:
         notification = self.user.notifications.get()
         assert notification.content['title'] == 'Demo Plugin reminder'
         assert notification.content['link_url'] == f'/plugins/{PLUGIN_ID}/demopluginmodels/{self.demopluginmodel.id}/'
+
+    def test_public_echo(self):
+        # Public API endpoints are accessible without authentication
+        res = api_client().post(reverse(URL_NAMESPACE + ':public-echo'), data={'message': 'Hello'}, format='json')
+        assert res.status_code == 200
+        assert res.data == {'message': 'Hello'}
+        # Only JSON is accepted
+        assert api_client().post(reverse(URL_NAMESPACE + ':public-echo'), data={'message': 'Hello'}, format='multipart').status_code == 415
+
+        # Other API endpoints require authentication
+        res = api_client().get(reverse(URL_NAMESPACE + ':demopluginmodel-list'))
+        assert res.status_code in [401, 403]
+
+    def test_public_echo_csrf(self):
+        client = APIClient(enforce_csrf_checks=True)
+        url = reverse(URL_NAMESPACE + ':public-echo')
+        assert client.post(url, data={'message': 'Hello'}, format='json', headers={'Sec-Fetch-Site': 'same-origin'}).status_code == 200
+        assert client.post(url, data={'message': 'Hello'}, format='json', headers={'Sec-Fetch-Site': 'cross-site'}).status_code == 403
+        assert client.post(url, data={'message': 'Hello'}, format='json', headers={'Sec-Fetch-Site': 'same-site'}).status_code == 403

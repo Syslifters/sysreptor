@@ -146,6 +146,7 @@ export type PluginConfig = {
 export enum PluginRouteScope {
   MAIN = 'main',
   PROJECT = 'project',
+  PUBLIC = 'public',
 }
 
 export type PluginMenuEntry = {

@@ -7,6 +7,7 @@
 * Fix exporting project comments
 * Allow plugins to define user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
 * Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
+* Allow plugins to register public pages accessible without authentication (https://docs.sysreptor.com/setup/plugins#public-pages)
 * Fix notification creator only set for the first notified user
 
 

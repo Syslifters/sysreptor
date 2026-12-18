@@ -1,12 +1,13 @@
-from rest_framework import permissions, viewsets
+from rest_framework import parsers, permissions, throttling, views, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.settings import api_settings
 from sysreptor.plugins.models import NotificationType, UserNotification
+from sysreptor.utils.api import EnforceCsrfViewMixin
 
 from .apps import DemoPluginConfig
 from .models import DemoPluginModel
-from .serializers import DemoPluginModelSerializer
+from .serializers import DemoPluginModelSerializer, DemoPluginPublicEchoSerializer
 
 
 class DemoPluginModelPermissions(permissions.BasePermission):
@@ -47,3 +48,31 @@ class DemoPluginModelViewSet(viewsets.ModelViewSet):
             },
         )
         return Response(status=204)
+
+
+class DemoPluginPublicThrottle(throttling.AnonRateThrottle):
+    """
+    Limit the request rate of public API endpoints per client.
+    """
+    scope = 'demoplugin_public'
+    rate = '60/m'
+
+
+class DemoPluginPublicEchoView(EnforceCsrfViewMixin, views.APIView):
+    """
+    Public API endpoint that is accessible without authentication.
+    Used by the public page of the plugin (see frontend/public/plugin.js).
+
+    Everyone on the network can call this endpoint: never return or modify data that requires authorization
+    and validate all inputs. EnforceCsrfViewMixin rejects cross-site requests that change state.
+    """
+    authentication_classes = []
+    permission_classes = []
+    throttle_classes = [DemoPluginPublicThrottle]
+    parser_classes = [parsers.JSONParser]
+    serializer_class = DemoPluginPublicEchoSerializer
+
+    def post(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        return Response(serializer.data)
