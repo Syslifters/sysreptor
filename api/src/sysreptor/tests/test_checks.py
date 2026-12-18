@@ -1,4 +1,5 @@
 import json
+import time
 from datetime import timedelta
 from uuid import uuid4
 
@@ -21,6 +22,7 @@ from sysreptor.tests.mock import (
     create_user,
     update,
 )
+from sysreptor.utils.fielddefinition.json_schema import validate_json_schemas_in_subprocess
 from sysreptor.utils.fielddefinition.types import (
     CvssField,
     CvssVersion,
@@ -325,6 +327,8 @@ def test_check_number_range(kwargs, value, expected):
     ({'type': 'object', 'properties': 'invalid'}, {'key': 'value'}, 'Invalid JSON schema'),
     ({'$ref': 'https://example.invalid/schema.json'}, {'key': 'value'}, 'Invalid JSON schema'),
     ({'type': 'object', 'properties': {'key': {'type': 'string'}}}, {'key': None}, 'Data does not match JSON schema'),
+    ({'enum': ['a', 'b']}, '"a"', None),
+    ({'enum': ['a', 'b']}, '"c"', 'Data does not match JSON schema'),
 ])
 def test_check_json_field(schema, value, message):
     if isinstance(value, dict):
@@ -354,6 +358,17 @@ def test_json_schema_timeout():
         ErrorMessage(level=MessageLevel.ERROR, message='JSON schema timeout', location=MessageLocationInfo(
             type=MessageLocationType.FINDING, id=finding.finding_id, path='field_json')),
     ])
+
+
+@pytest.mark.parametrize(('schema', 'value'), [
+    ({'pattern': '^(a+)+$'}, 'a' * 40 + '!'),  # CPU time: regex backtracking
+    ({'anyOf': [False] * 5000}, 'a' * 1_000_000),  # Memory: each error contains a copy of the value
+])
+def test_json_schema_dos(schema, value):
+    start = time.monotonic()
+    res = validate_json_schemas_in_subprocess([('1', {'type': 'integer'}), (json.dumps(value), schema)], timeout=1)
+    assert [r.status for r in res] == ['ok', 'limit_exceeded']
+    assert time.monotonic() - start < 3
 
 
 @pytest.mark.parametrize(('username', 'expected'), [
