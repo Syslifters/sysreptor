@@ -303,7 +303,7 @@ def user_permissions(username) -> list[str]:
     if username == 'readonly':
         return list(READONLY_PERMISSIONS)
     elif username == 'all_permissions':
-        return list(Permission)
+        return Permission.all()
     elif username.startswith('perms:'):
         return username.removeprefix('perms:').split('+')
     return []

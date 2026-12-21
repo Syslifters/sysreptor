@@ -134,10 +134,10 @@ const pluginStore = usePluginStore();
 const route = useRoute();
 const display = useVDisplay();
 
-const pluginMenuEntries = computed(() => pluginStore.menuEntriesForScope(PluginRouteScope.MAIN));
+const pluginMenuEntries = computed(() => pluginStore.menuEntriesVisibleForScope(PluginRouteScope.MAIN));
 
 const navigationDrawerVisible = ref(false);
-const isToplevel = computed(() => route.meta.toplevel || pluginMenuEntries.value.some(e => route.name && route.name === e.to.name));
+const isToplevel = computed(() => route.meta.toplevel || pluginStore.menuEntriesForScope(PluginRouteScope.MAIN).some(e => route.name && route.name === e.to.name));
 const naviagtionDrawerProps = computed(() => ({
   absolute: true,
   ...(isToplevel.value && display.mdAndUp.value ? { 

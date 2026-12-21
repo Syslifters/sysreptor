@@ -48,4 +48,17 @@ export default function (options) {
       title: 'Demo Plugin',
     },
   });
+
+  // Register a public route that is accessible without authentication (e.g. for forms filled in by customers)
+  // Public routes are not added to menus
+  options.pluginHelpers.addRoute({
+    scope: 'public',
+    route: {
+      // Prefixed with /public/plugins/<plugin_id>/
+      path: 'echo',
+      component: () => options.pluginHelpers.iframeComponent({
+        src: 'index.html#/public/echo',
+      }),
+    },
+  });
 }

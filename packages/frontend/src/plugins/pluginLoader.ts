@@ -7,7 +7,7 @@ import { PluginIFrame } from '#components';
 
 export type PluginIframeSrc = string|((options: { 
   route: RouteLocationNormalizedLoadedGeneric;
-  user: User;
+  user: User|null;
   theme: ThemeInstance;
 }) => string);
 
@@ -21,7 +21,7 @@ export type PluginIFrameComponentProps =
   PluginIFrameAttrs | 
   ((options: {
     route: RouteLocationNormalizedLoadedGeneric;
-    user: User;
+    user: User|null;
     theme: ThemeInstance;
   }) => PluginIFrameAttrs);
 
@@ -34,7 +34,7 @@ export function usePluginHelpers(pluginHelperOptions: { pluginConfig: PluginConf
   function addRoute(options: {
     scope: PluginRouteScope;
     route: RouteRecordRaw;
-    menu?: Pick<PluginMenuEntry, 'title'|'icon'|'attrs'>;
+    menu?: Pick<PluginMenuEntry, 'title'|'icon'|'attrs'|'permission'>;
   }) {
     const routeOptions = {
       ...options.route,
@@ -46,6 +46,12 @@ export function usePluginHelpers(pluginHelperOptions: { pluginConfig: PluginConf
       router.addRoute('plugins-main', routeOptions);
     } else if (options.scope === PluginRouteScope.PROJECT) {
       router.addRoute('plugins-project', routeOptions);
+    } else if (options.scope === PluginRouteScope.PUBLIC) {
+      // Public pages are accessible without authentication and are not added to menus
+      if (options.menu) {
+        throw new Error('Menu entries are not supported for public routes');
+      }
+      router.addRoute('plugins-public', routeOptions);
     } else {
       throw new Error(`Invalid scope: ${options.scope}`);
     }
@@ -67,7 +73,7 @@ export function usePluginHelpers(pluginHelperOptions: { pluginConfig: PluginConf
         // Build dynamic src
         attrs = props({
           route: router.currentRoute.value,
-          user: auth.user.value!,
+          user: auth.user.value,
           theme: useVTheme(),
         });
       }

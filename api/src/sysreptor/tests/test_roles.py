@@ -52,7 +52,7 @@ class TestRolePermissions:
         ({'roles': ['template_reader', 'designer']}, ['template.read', 'design.global.*']),
         ({'roles': ['project_all']}, ['project.*']),
         ({'roles': ['unknown_role', 'template_editor']}, ['template.*']),
-        ({'roles': [], 'is_superuser': True, 'admin_permissions_enabled': True}, list(Permission)),
+        ({'roles': [], 'is_superuser': True, 'admin_permissions_enabled': True}, Permission.all()),
         ({'roles': [], 'is_superuser': True}, []),
         ({'roles': ['regular_user', 'project_admin'], 'is_system_user': True}, []),
         ({'roles': ['regular_user'], 'is_active': False}, []),
@@ -80,7 +80,7 @@ class TestRolePermissions:
     def test_restrict_permissions_admin_bypasses(self):
         user = create_user(roles=[], is_superuser=True, admin_permissions_enabled=True)
         user.restrict_permissions([Permission.PROJECT_READ])
-        assert set(user.effective_permissions) == {p.value for p in Permission}
+        assert set(user.effective_permissions) == set(Permission.all())
         assert user.has_permission(Permission.PROJECT_DELETE)
 
     def test_restrict_permissions_inactive_and_system_still_empty(self):

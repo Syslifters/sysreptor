@@ -569,10 +569,10 @@ class APITokenCreateSerializer(APITokenSerializer):
         # Compare against role permissions only. Ignore elevated admin permissions.
         user = self.context['request'].user
         user_perms = set(user.effective_permissions).intersection(get_role_permissions(user.roles))
-        missing = {p.value for p in expanded} - user_perms
+        missing = {str(p) for p in expanded} - user_perms
         if missing:
             raise serializers.ValidationError(f'Permissions exceed the current user permissions: {", ".join(sorted(missing))}')
-        return [p.value for p in expanded]
+        return [str(p) for p in expanded]
 
     def validate(self, attrs):
         attrs = super().validate(attrs)
@@ -593,7 +593,7 @@ class APITokenCreateSerializer(APITokenSerializer):
                     p for p in Permission
                     if p.value.startswith('project.') and p not in {Permission.PROJECT_CREATE, Permission.PROJECT_RESTORE, Permission.PROJECT_IMPORT}
                 }
-                if invalid := sorted(p.value for p in perm_set - allowed):
+                if invalid := sorted(str(p) for p in perm_set - allowed):
                     raise serializers.ValidationError({'permissions': f'Not allowed for project-restricted tokens: {", ".join(invalid)}.'})
                 if Permission.PROJECT_READ not in perm_set:
                     raise serializers.ValidationError({'permissions': f'Project-restricted tokens require {Permission.PROJECT_READ}.'})

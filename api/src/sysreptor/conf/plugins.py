@@ -75,6 +75,7 @@ class PluginConfig(AppConfig):
             raise ImproperlyConfigured('PluginConfig must have a plugin_id attribute')
 
         super().__init__(*args, **kwargs)
+
         enabled_plugins.append(self)
 
     @classproperty

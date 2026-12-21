@@ -5,6 +5,12 @@
 * Validate JSON schema and regex in subprocesses
 * Markdown editor: Improve search match highlighting of selected result
 * Fix exporting project comments
+* Fix notification creator only set for the first notified user
+* Fix deleting files of models with file fields not named `file`
+* Allow plugins to register user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
+* Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
+* Allow plugins to register public pages accessible without authentication (https://docs.sysreptor.com/setup/plugins#public-pages)
+* Allow plugins to hide menu entries for users without a permission (https://docs.sysreptor.com/setup/plugins#menu-entries)
 
 
 ## v2026.123 - 2026-12-16

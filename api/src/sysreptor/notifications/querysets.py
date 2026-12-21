@@ -171,13 +171,13 @@ class UserNotificationManager(models.Manager.from_queryset(UserNotificationQuery
         if self.get_prevent_notifications():
             return []
 
+        created_by = kwargs.pop('created_by', self.get_created_by())
         notifications = []
         for user in users:
             if isinstance(user, ProjectMemberInfo):
                 user = user.user
             if not user:
                 continue
-            created_by = kwargs.pop('created_by', self.get_created_by())
             if skip_for_created_by and user == created_by:
                 continue
             notifications.append(self.model(**self.get_create_kwargs(user=user, created_by=created_by, **kwargs)))

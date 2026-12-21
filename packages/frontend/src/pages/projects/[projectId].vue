@@ -75,7 +75,7 @@ watch(() => project.value?.project_type, async () => {
   projectType.value = await projectTypeStore.getById(project.value.project_type);
 });
 
-const pluginMenuEntries = computed(() => pluginStore.menuEntriesForScope(PluginRouteScope.PROJECT));
+const pluginMenuEntries = computed(() => pluginStore.menuEntriesVisibleForScope(PluginRouteScope.PROJECT));
 
 useHead({
   titleTemplate: title => projectTitleTemplate(project.value, title, route),

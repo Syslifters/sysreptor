@@ -1,11 +1,14 @@
 import enum
 import json
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 
 from django.core.exceptions import ValidationError
 
 from sysreptor.utils.fielddefinition.types import JsonField
+
+_extra_permissions: set[str] = set()
 
 
 class Permission(enum.StrEnum):
@@ -43,19 +46,45 @@ class Permission(enum.StrEnum):
     ARCHIVE_ALWAYS_ADD_ARCHIVING_KEY_TO_PROJECT = 'archive.always_add_archiving_key_to_project'
     ADMIN_ACCESS_ALL_PROJECTS = 'admin.access_all_projects'
 
+    @classmethod
+    def register(cls, *permissions: str) -> None:
+        """
+        Register additional user permissions, e.g. from a plugin's ready() method.
+        Re-registering an already registered name is a no-op.
+        Permission names should use a unique prefix (recommended: "plugin.<plugin_name>.<permission_name>").
+        """
+        for permission in permissions:
+            if not isinstance(permission, str) or \
+               not re.fullmatch(r'\A[a-z0-9_]+(\.[a-z0-9_]+)*\Z', permission) or \
+               len(permission) > 255:
+                raise ValueError(f'Invalid permission: {permission!r}. Permissions must be lowercase dotted names of at most 255 characters')
+            if permission not in cls._value2member_map_:
+                _extra_permissions.add(permission)
 
-def expand_permissions(patterns: Iterable[str]) -> frozenset[Permission]:
+    @classmethod
+    def all(cls) -> list[str]:
+        """
+        All currently available permission names, including permissions registered by plugins.
+        """
+        return [p.value for p in cls] + sorted(_extra_permissions)
+
+
+def expand_permissions(patterns: Iterable[str]) -> frozenset[Permission | str]:
     """
     Expand permission patterns (e.g. "template.*") to concrete permissions.
     Unknown permissions are ignored.
     """
+    all_permissions = set(Permission.all())
     out = set()
     for pattern in patterns or []:
         if pattern.endswith('.*'):
             prefix = pattern[:-1]
-            out |= {p for p in Permission if p.value.startswith(prefix)}
-        elif pattern in Permission._value2member_map_:
-            out.add(Permission(pattern))
+            matches = {p for p in all_permissions if p.startswith(prefix)}
+        elif pattern in all_permissions:
+            matches = {pattern}
+        else:
+            matches = set()
+        out |= {Permission(p) if p in Permission._value2member_map_ else p for p in matches}
     return frozenset(out)
 
 
@@ -68,7 +97,7 @@ class Role:
     is_predefined: bool = False
 
     @property
-    def permissions(self) -> frozenset[Permission]:
+    def permissions(self) -> frozenset[Permission | str]:
         """Expanded concrete permissions used for permission checks."""
         return expand_permissions(self.permission_patterns)
 
@@ -112,7 +141,6 @@ USER_ROLE_JSON_FIELD = JsonField(
                 'type': 'array',
                 'items': {
                     'type': 'string',
-                    'enum': [str(p) for p in list(Permission)] + ['project.*', 'template.*', 'design.global.*', 'user.*'],
                 },
             },
         },
@@ -152,7 +180,7 @@ def get_all_roles() -> dict[str, Role]:
     return PREDEFINED_USER_ROLES | get_custom_roles()
 
 
-def get_role_permissions(role_ids: Iterable[str], all_roles: dict[str, Role] | None = None) -> frozenset[Permission]:
+def get_role_permissions(role_ids: Iterable[str], all_roles: dict[str, Role] | None = None) -> frozenset[Permission | str]:
     all_roles = all_roles if all_roles is not None else get_all_roles()
     out = set()
     for role_id in role_ids or []:

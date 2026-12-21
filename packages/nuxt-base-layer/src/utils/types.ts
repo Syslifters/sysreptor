@@ -46,7 +46,7 @@ export type User = UserShortInfo & BaseModel & {
   is_system_user: boolean;
   roles: string[];
   readonly is_admin: boolean;
-  readonly effective_permissions: UserPermission[];
+  readonly effective_permissions: (UserPermission|string)[];
 };
 
 export enum UserPermission {
@@ -84,7 +84,7 @@ export type RoleDefinition = {
   readonly id: string;
   readonly name: string;
   readonly description?: string|null;
-  readonly permissions: UserPermission[];
+  readonly permissions: (UserPermission|string)[];
   readonly is_predefined: boolean;
 };
 
@@ -146,12 +146,14 @@ export type PluginConfig = {
 export enum PluginRouteScope {
   MAIN = 'main',
   PROJECT = 'project',
+  PUBLIC = 'public',
 }
 
 export type PluginMenuEntry = {
   title: string;
   icon?: string;
   attrs?: Record<string, any>;
+  permission?: UserPermission|string;
   scope: PluginRouteScope;
   to: { name: string };
   pluginConfig: PluginConfig;

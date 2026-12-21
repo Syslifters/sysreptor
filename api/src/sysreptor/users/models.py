@@ -64,7 +64,7 @@ class PentestUser(BaseModel, AbstractUser):
             (self.last_name or '') + \
             ((', ' + self.title_after) if self.title_after else '')
 
-    def restrict_permissions(self, permissions: Iterable[Permission]) -> None:
+    def restrict_permissions(self, permissions: Iterable[Permission | str]) -> None:
         """
         In-memory allowlist that can only reduce effective permissions (not persisted).
         Intersected with role permissions in effective_permissions. Ignored when is_admin.
@@ -76,11 +76,11 @@ class PentestUser(BaseModel, AbstractUser):
         if not self.is_active or self.is_system_user:
             return []
         elif self.is_admin:
-            return list(p.value for p in Permission)
+            return Permission.all()
         perms = get_role_permissions(self.roles)
         if (restriction := getattr(self, '_permissions_restriction', None)) is not None:
             perms &= restriction
-        return list(p.value for p in perms)
+        return list(str(p) for p in perms)
 
     def has_permission(self, permission: str) -> bool:
         if not self.is_active or self.is_system_user:

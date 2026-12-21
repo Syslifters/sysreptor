@@ -229,6 +229,77 @@ Define your serializers in `serializers.py`.
 <<< @/../../plugins/demoplugin/serializers.py
 
 
+#### Permissions
+<BadgePro />
+
+Plugins can register their own user permissions with `Permission.register()` in the plugin's `ready()` method.
+Use a unique prefix so the permission is not granted by wildcards of other permissions. The recommended convention is `plugin.<plugin_name>.<permission_name>`.
+
+```python title="apps.py example"
+from sysreptor.plugins import Permission, PluginConfig
+
+class DemoPluginConfig(PluginConfig):
+    def ready(self) -> None:
+        Permission.register('plugin.demoplugin.delete')
+```
+
+Permissions that use the recommended `plugin.<plugin_name>.` prefix are not included in any [predefined role](/users/user-permissions#predefined-roles).
+Assign them to users via [custom roles](/users/user-permissions#custom-roles), either explicitly or via wildcards (e.g. `plugin.demoplugin.*`, `plugin.*`).
+Wildcards of predefined roles also match plugin permissions with the same prefix: a permission named `project.jira` is granted to every regular user via `project.*`.
+Superusers with enabled admin permissions have all registered permissions.
+
+```json title="Example: Role for a plugin permission"
+CUSTOM_USER_ROLES='[
+  {
+    "id": "demoplugin_admin",
+    "name": "Demo Plugin Admin",
+    "permissions": ["plugin.demoplugin.delete"]
+  }
+]'
+```
+
+Plugins have to enforce their permissions in API views via `request.user.has_permission()`.
+In frontend pages of plugins, load the current user via `await useAuth().fetchUser()` and check permissions via `useAuth().hasPermission()`.
+Menu entries can be [hidden](#menu-entries) for users without a permission.
+
+Plugin permissions can be selected for restricted API tokens.
+API views of plugins reject restricted API tokens by default. Set `allow_restricted_api_token = True` on views that enforce permissions for every action.
+
+::: info Permissions are only available if the plugin is enabled.
+Roles referencing permissions of disabled or uninstalled plugins stay valid, but the permissions are ignored.
+:::
+
+
+#### Public API Endpoints
+API views based on Django REST framework require authentication by default.
+Plain Django views and websocket consumers do not require authentication, unless you enforce it yourself.
+
+Plugins can provide public API endpoints that are accessible without authentication, e.g. for [public pages](#public-pages).
+Set `authentication_classes = []` and define the `permission_classes` of the view explicitly.
+
+```python title="views.py example"
+from sysreptor.utils.api import EnforceCsrfViewMixin
+
+class DemoPluginPublicThrottle(throttling.AnonRateThrottle):
+    scope = 'demoplugin_public'
+    rate = '60/m'
+
+class DemoPluginPublicEchoView(EnforceCsrfViewMixin, views.APIView):
+    authentication_classes = []
+    permission_classes = []
+    throttle_classes = [DemoPluginPublicThrottle]
+    parser_classes = [parsers.JSONParser]
+```
+
+::: warning Public API endpoints are accessible by everyone who can reach your SysReptor installation.
+* Never return or modify data that requires authorization. If visitors should access specific data, protect it with a secret that cannot be guessed (e.g. a random token in the URL) and consider adding an expiry date
+* Add `EnforceCsrfViewMixin` as first base class to reject cross-site requests that change state
+* Only accept JSON via `parser_classes`, validate all inputs and limit their size
+* Limit the request rate via `throttle_classes` with a rate defined by your plugin. `throttle_scope` only supports scopes defined by SysReptor core
+* Treat data submitted by visitors as untrusted, also when displaying it to logged-in users later
+:::
+
+
 #### Signals
 Plugins can listen to [Django signals](https://docs.djangoproject.com/en/stable/topics/signals/) to react to certain events in the SysReptor core.
 SysReptor provides additional signals that are not part of Django in the `sysreptor.signals` module.
@@ -243,6 +314,32 @@ class DemoPluginConfig(PluginConfig):
 ```
 
 <<< @/../../plugins/demoplugin/signals.py
+
+
+#### Notifications
+Plugins can create [in-app notifications](/users/notifications) for users.
+Create notifications of type `NotificationType.PLUGIN` and pass `title`, `text` and an optional `link_url` in `additional_content`.
+`title` and `text` are displayed as plain text. `link_url` can be a path of the SysReptor web UI (e.g. a page of your plugin) or an external `http(s)` URL. Links are opened in a new tab.
+Other keys of `additional_content` are not returned to users. Optionally pass `project` to group the notification by project.
+
+```python title="views.py example"
+from sysreptor.plugins.models import NotificationType, UserNotification
+
+UserNotification.objects.create_for_users(
+    users=[user],
+    type=NotificationType.PLUGIN,
+    additional_content={
+        'title': 'Demo Plugin reminder',
+        'text': 'Do not forget to take a look at this',
+        'link_url': f'/plugins/{DemoPluginConfig.plugin_id}/demopluginmodels/',
+    },
+)
+```
+
+`create_for_users()` does not create notifications while projects are imported or copied.
+Plugins are responsible for selecting the notified users: only notify users that are allowed to access the referenced data
+and do not include confidential information in `title` and `text` that the notified users are not allowed to see.
+Take care when using data provided by third parties (e.g. customers) in notifications, especially in `link_url`.
 
 
 #### Testing
@@ -287,6 +384,45 @@ HTML files loaded as `iframes` as well as any other assets (e.g. JS, CSS, images
 
 The SysReptor web application uses session cookies for authentication, so you are able to access the SysReptor API from within plugin `iframes`.
 
+Routes are registered in one of the following scopes:
+
+| Scope | URL | Description |
+| ----- | --- | ----------- |
+| `main` | `/plugins/<plugin_id>/...` | Pages for logged-in users. Menu entries are added to the main menu |
+| `project` | `/projects/<project_id>/plugins/<plugin_id>/...` | Pages of a project for logged-in users. Menu entries are added to the project menu |
+| `public` | `/public/plugins/<plugin_id>/...` | Pages accessible without authentication. Menu entries are not supported |
+
+
+#### Menu Entries
+Routes with the `menu` option are added to the main menu or the project menu.
+Set `permission` to only show a menu entry to users that have a [permission](#permissions).
+
+```js title="plugin.js example"
+options.pluginHelpers.addRoute({
+  scope: 'main',
+  route: { /* ... */ },
+  menu: {
+    title: 'Demo Plugin',
+    icon: 'mdi-puzzle',
+    // Only show the menu entry to users with this permission
+    permission: 'plugin.demoplugin.delete',
+  },
+});
+```
+
+::: warning Hiding menu entries is no access control
+Pages of hidden menu entries can still be opened via their URL. Enforce permissions in the API views of your plugin.
+:::
+
+
+#### Public Pages
+Pages registered in the `public` scope are accessible without authentication, e.g. to let customers without a SysReptor user account fill in a form.
+Public pages are not added to menus. Share the link to the page instead.
+
+Visitors of public pages are usually not logged in: the `user` passed to `iframeComponent()` can be `null` and only [public API endpoints](#public-api-endpoints) can be used.
+Public pages can also be opened by logged-in users. They are loaded in the origin of SysReptor like any other plugin page: treat URL parameters and data submitted by visitors as untrusted.
+Do not include confidential data in public pages, other static assets or the frontend settings of your plugin. They are accessible without authentication.
+
 
 #### Vue/Nuxt Pages
 SysReptor provides some Vue/Nuxt UI components to be reused in plugins to ensure a consistent look and feel.
@@ -313,7 +449,7 @@ Here are some notes to get you started:
 * See the [Nuxt documentation](https://nuxt.com/) for the basic setup and configuration
 * URLs to other SysReptor pages (also from the same plugin): 
   * use full paths with plugin ID
-  * e.g. `/plugins/${pluginId}/...` or `/projects/${projectId}/plugins/${pluginId}/...`
+  * e.g. `/plugins/${pluginId}/...`, `/projects/${projectId}/plugins/${pluginId}/...` or `/public/plugins/${pluginId}/...`
 * navigate to other SysReptor pages: 
   * from inside plugin `iframes` you need to perform a top-level navigation to not load the page inside the `iframe`
   * set `<a href="..." target="_top">` or use `await navigateTo(..., { open: { target: "_top" } })`

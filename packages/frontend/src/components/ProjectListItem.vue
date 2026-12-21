@@ -4,6 +4,7 @@
     :value="props.item.id"
     lines="two"
     class="project-list-item"
+    :data-project-id="props.item.id"
   >
     <template #prepend="{ isSelected, select }">
       <v-list-item-action start>
@@ -75,6 +76,7 @@
         v-if="props.item.delete_date"
         :value="props.item.delete_date"
       />
+      <span class="project-list-item-chips" />
     </template>
   </v-list-item>
 </template>

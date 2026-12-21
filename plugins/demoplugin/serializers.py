@@ -14,3 +14,10 @@ class DemoPluginModelSerializer(serializers.ModelSerializer):
         model = DemoPluginModel
         fields = ['id', 'created', 'updated', 'name']
 
+
+class DemoPluginPublicEchoSerializer(serializers.Serializer):
+    """
+    Serializer for validating the input of the public API endpoint.
+    """
+
+    message = serializers.CharField(max_length=255)

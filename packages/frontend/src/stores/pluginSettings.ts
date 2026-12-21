@@ -16,6 +16,11 @@ export const usePluginStore = defineStore('pluginStore', {
     menuEntriesForScope() {
       return (scope: PluginRouteScope) => this.menuEntriesOrdered.filter(entry => entry.scope === scope);
     },
+    menuEntriesVisibleForScope() {
+      // Hide menu entries the current user is not permitted to access
+      const auth = useAuth();
+      return (scope: PluginRouteScope) => this.menuEntriesForScope(scope).filter(entry => !entry.permission || auth.hasPermission(entry.permission));
+    },
   }
 });
 

@@ -219,7 +219,7 @@ class PublicUtilsViewSet(viewsets.GenericViewSet):
                     'id': r.id,
                     'name': r.name,
                     'description': r.description,
-                    'permissions': sorted(p.value for p in r.permissions),
+                    'permissions': sorted(str(p) for p in r.permissions),
                     'is_predefined': r.is_predefined,
                 } for r in get_all_roles().values()],
                 'default_user_roles': list(configuration.DEFAULT_USER_ROLES or []),
