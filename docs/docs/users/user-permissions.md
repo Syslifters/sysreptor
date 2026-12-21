@@ -95,8 +95,9 @@ Wildcards (e.g. `project.*`) grant all permissions with the given prefix.
 | `archive.always_add_archiving_key_to_project` | Always added as key holder to archived projects (if a public key is configured), even if not a member |
 | `admin.access_all_projects` | Access all projects, even if not a member (additionally requires `project.read`) |
 
-Plugins can define additional permissions prefixed with `plugin.` (see [plugin permissions](/setup/plugins#permissions)).
-They are not included in predefined roles and have to be assigned via custom roles.
+Plugins can register additional permissions (see [plugin permissions](/setup/plugins#permissions)).
+Permissions that use the recommended `plugin.<plugin_name>.` prefix are not included in predefined roles and have to be assigned via custom roles.
+A plugin permission that matches a core wildcard is granted by every role that includes that wildcard, including predefined roles. For example, `project.jira` is granted to regular users via `project.*`.
 
 
 ## Superuser

@@ -33,11 +33,6 @@ enabled_plugins = []
 
 SYSREPTOR_PLUGINS_PACKAGE = 'sysreptor_plugins'
 
-# Permissions defined by plugins are prefixed with "plugin." to never be granted via wildcards of core permissions
-PLUGIN_PERMISSION_PATTERN = r'\Aplugin(\.[a-z0-9_]+)+\Z'
-PLUGIN_PERMISSION_WILDCARD_PATTERN = r'\Aplugin\.([a-z0-9_]+\.)*\*\Z'
-PLUGIN_PERMISSION_MAX_LENGTH = 255
-
 ENABLED_PLUGINS_FIELD = ListField(
     id='ENABLED_PLUGINS',
     items=StringField(),
@@ -75,26 +70,11 @@ class PluginConfig(AppConfig):
     Definition of the plugin's configurations. Settings are loaded from env variables or from the database and can be edited via the settings page in the UI.
     """
 
-    permissions: list[str]|None = None
-    """
-    User permissions defined by the plugin. Permissions can be assigned to users via custom roles (setting CUSTOM_USER_ROLES).
-    Permission names have to be prefixed with the name of the plugin: "plugin.<plugin_name>.<permission_name>".
-    Check permissions in API views via `request.user.has_permission('plugin.<plugin_name>.<permission_name>')`.
-    """
-
     def __init__(self, *args, **kwargs) -> None:
         if not self.plugin_id:
             raise ImproperlyConfigured('PluginConfig must have a plugin_id attribute')
 
         super().__init__(*args, **kwargs)
-
-        permission_prefix = f'plugin.{self.name.split(".")[-1]}.'
-        if invalid_permissions := [
-            p for p in self.permissions or []
-            if not isinstance(p, str) or not re.fullmatch(PLUGIN_PERMISSION_PATTERN, p) or
-               not p.startswith(permission_prefix) or len(p) > PLUGIN_PERMISSION_MAX_LENGTH
-        ]:
-            raise ImproperlyConfigured(f'PluginConfig has invalid permissions: {invalid_permissions}. Permissions must be prefixed with "{permission_prefix}" and match "{PLUGIN_PERMISSION_PATTERN}"')
 
         enabled_plugins.append(self)
 

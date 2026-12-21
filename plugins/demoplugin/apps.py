@@ -3,7 +3,13 @@ import logging
 # Import the necessary classes. 
 # Official plugin APIs are provided by the "sysreptor.plugins" module.
 # Other "sysreptor.*" modules are considered internal and might change any time. It is still possible to use them, though.
-from sysreptor.plugins import FieldDefinition, PluginConfig, StringField, configuration
+from sysreptor.plugins import (
+    FieldDefinition,
+    Permission,
+    PluginConfig,
+    StringField,
+    configuration,
+)
 
 log = logging.getLogger(__name__)
 
@@ -28,16 +34,14 @@ class DemoPluginConfig(PluginConfig):
                       'It is recommended to follow the nameing convention "PLUGIN_<PLUGIN_NAME>_<SETTING_NAME>".'),
     ])
 
-    # Define user permissions provided by the plugin.
-    # Permissions are prefixed with "plugin." and can be assigned to users via custom roles (setting CUSTOM_USER_ROLES).
-    permissions = [
-        'plugin.demoplugin.delete',
-    ]
-
     def ready(self) -> None:
         # Perform plugin initialization
         # e.g. register signal handlers, do some monkey patching, etc.
         log.info('Loading DemoPlugin...')
+
+        # Register user permissions provided by the plugin.
+        # Permissions can be assigned to users via custom roles (setting CUSTOM_USER_ROLES).
+        Permission.register('plugin.demoplugin.delete')
 
         from . import signals  # noqa
 

@@ -232,20 +232,21 @@ Define your serializers in `serializers.py`.
 #### Permissions
 <BadgePro />
 
-Plugins can define their own user permissions in the `permissions` attribute of the plugin's `apps.py`.
-Permission names have to be prefixed with the name of the plugin: `plugin.<plugin_name>.<permission_name>`.
+Plugins can register their own user permissions with `Permission.register()` in the plugin's `ready()` method.
+Use a unique prefix so the permission is not granted by wildcards of other permissions. The recommended convention is `plugin.<plugin_name>.<permission_name>`.
 
 ```python title="apps.py example"
+from sysreptor.plugins import Permission, PluginConfig
+
 class DemoPluginConfig(PluginConfig):
-    permissions = [
-        'plugin.demoplugin.delete',
-    ]
+    def ready(self) -> None:
+        Permission.register('plugin.demoplugin.delete')
 ```
 
-Plugin permissions are not included in any [predefined role](/users/user-permissions#predefined-roles).
-They have to be assigned to users via [custom roles](/users/user-permissions#custom-roles), either explicitly or via wildcards (`plugin.demoplugin.*`, `plugin.*`).
-Wildcards of core permissions (e.g. `project.*`) never grant plugin permissions.
-Superusers with enabled admin permissions have all plugin permissions.
+Permissions that use the recommended `plugin.<plugin_name>.` prefix are not included in any [predefined role](/users/user-permissions#predefined-roles).
+Assign them to users via [custom roles](/users/user-permissions#custom-roles), either explicitly or via wildcards (e.g. `plugin.demoplugin.*`, `plugin.*`).
+Wildcards of predefined roles also match plugin permissions with the same prefix: a permission named `project.jira` is granted to every regular user via `project.*`.
+Superusers with enabled admin permissions have all registered permissions.
 
 ```json title="Example: Role for a plugin permission"
 CUSTOM_USER_ROLES='[

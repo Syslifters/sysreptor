@@ -13,7 +13,7 @@ from .serializers import DemoPluginModelSerializer, DemoPluginPublicEchoSerializ
 class DemoPluginModelPermissions(permissions.BasePermission):
     """
     Permission checks for API requests.
-    Plugins can define their own user permissions in apps.py and check them via `user.has_permission()`.
+    Plugins can register their own user permissions in apps.py and check them via `user.has_permission()`.
     """
     def has_permission(self, request, view):
         if view.action == 'destroy':

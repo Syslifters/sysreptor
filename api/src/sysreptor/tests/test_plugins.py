@@ -9,7 +9,6 @@ import pytest
 from django.apps import apps
 from django.conf import settings
 from django.contrib.staticfiles import finders
-from django.core.exceptions import ImproperlyConfigured
 from django.core.management import call_command
 from django.db import ProgrammingError
 from django.middleware.csp import get_nonce
@@ -19,9 +18,7 @@ from django.utils.crypto import get_random_string
 
 from sysreptor.api_utils.models import DbConfigurationEntry
 from sysreptor.conf.plugins import (
-    PluginConfig,
     available_plugins,
-    enabled_plugins,
     load_plugins,
     resolve_enabled_plugins,
 )
@@ -30,8 +27,8 @@ from sysreptor.tests.mock import api_client, create_project, create_user, overri
 from sysreptor.users.roles import (
     PREDEFINED_USER_ROLES,
     Permission,
+    _extra_permissions,
     expand_permissions,
-    get_plugin_permissions,
     get_roles_with_permission,
 )
 from sysreptor.utils.configuration import configuration
@@ -40,8 +37,17 @@ from sysreptor.utils.utils import omit_keys
 DEMOPLUGIN_ID = 'db365aa0-ed36-4e90-93b6-a28effc4ed47'
 DEMOPLUGIN_APPLABEL = 'plugin_db365aa0ed364e9093b6a28effc4ed47'
 DEMOPLUGIN_PERMISSION = 'plugin.demoplugin.delete'
-DISABLED_PLUGIN_ID = '00000000-0000-0000-0000-000000000000'
 CUSTOM_USER_ROLES = [json.dumps({'id': 'plugin_role', 'permissions': ['plugin.*']})]
+
+
+@contextmanager
+def register_permissions(*permissions):
+    added = [p for p in permissions if isinstance(p, str) and p not in Permission.all()]
+    Permission.register(*permissions)
+    try:
+        yield
+    finally:
+        _extra_permissions.difference_update(added)
 
 
 @contextmanager
@@ -180,7 +186,7 @@ class TestPluginPermissions:
             yield
 
     def test_expand_permissions(self):
-        assert DEMOPLUGIN_PERMISSION in get_plugin_permissions()
+        assert DEMOPLUGIN_PERMISSION in Permission.all()
         assert expand_permissions([DEMOPLUGIN_PERMISSION]) == {DEMOPLUGIN_PERMISSION}
         assert expand_permissions(['plugin.demoplugin.*']) == {DEMOPLUGIN_PERMISSION}
         assert DEMOPLUGIN_PERMISSION in expand_permissions(['plugin.*'])
@@ -204,7 +210,7 @@ class TestPluginPermissions:
     ])
     def test_custom_role(self, permissions, expected):
         with override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': permissions})]):
-            # Roles referencing permissions of unknown or disabled plugins stay valid
+            # Roles referencing unknown permissions stay valid
             assert [json.loads(r)['id'] for r in configuration.CUSTOM_USER_ROLES] == ['plugin_role']
 
             user = create_user(roles=['plugin_role'])
@@ -217,12 +223,16 @@ class TestPluginPermissions:
             assert role['permissions'] == ([DEMOPLUGIN_PERMISSION] if expected else [])
 
     @pytest.mark.parametrize('permission', [
-        'plugin', 'plugin.', 'plugin.*.delete', 'plugin.demoplugin.Delete', 'plugin.demoplugin.*.*', 'project.plugin.*',
-        'plugin.demoplugin.delete\n', 'plugin.*\n',
+        'plugin', 'project.plugin.*', 'demoplugin.delete', 'plugin.unknown.permission',
+        'plugin.', 'plugin.*.delete', 'plugin.demoplugin.Delete', 'plugin.demoplugin.*.*',
+        'plugin.demoplugin.delete\n', 'plugin.*\n', '.plugin.delete', 'plugin test.delete',
     ])
-    def test_custom_role_invalid_permission(self, permission):
+    def test_custom_role_unknown_permission(self, permission):
         with override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': [permission]})]):
-            assert 'plugin_role' not in [json.loads(r)['id'] for r in configuration.CUSTOM_USER_ROLES]
+            # Roles referencing unknown permissions stay valid
+            assert [json.loads(r)['id'] for r in configuration.CUSTOM_USER_ROLES] == ['plugin_role']
+            user = create_user(roles=['plugin_role'])
+            assert not user.has_permission(DEMOPLUGIN_PERMISSION)
 
     def test_admin(self):
         user = create_user(roles=[], is_superuser=True)
@@ -230,17 +240,6 @@ class TestPluginPermissions:
         user.admin_permissions_enabled = True
         assert user.has_permission(DEMOPLUGIN_PERMISSION)
         assert DEMOPLUGIN_PERMISSION in user.effective_permissions
-
-    def test_disabled_plugin(self):
-        with override_configuration(CUSTOM_USER_ROLES=CUSTOM_USER_ROLES):
-            user = create_user(roles=['plugin_role'])
-            admin = create_user(roles=[], is_superuser=True, admin_permissions_enabled=True)
-            assert user.has_permission(DEMOPLUGIN_PERMISSION)
-            with mock.patch('sysreptor.conf.plugins.enabled_plugins', new=[]):
-                assert get_plugin_permissions() == set()
-                assert not user.has_permission(DEMOPLUGIN_PERMISSION)
-                assert user.effective_permissions == []
-                assert DEMOPLUGIN_PERMISSION not in admin.effective_permissions
 
     @override_configuration(CUSTOM_USER_ROLES=CUSTOM_USER_ROLES)
     def test_create_api_token(self):
@@ -270,42 +269,46 @@ class TestPluginPermissions:
         assert create_token(user_without_permission, permissions=[DEMOPLUGIN_PERMISSION]).status_code == 400
         assert create_token(user_without_permission, permissions=['plugin.*']).status_code == 400
 
+    def test_register_duplicate_is_noop(self):
+        Permission.register(DEMOPLUGIN_PERMISSION, Permission.PROJECT_READ)
+        assert Permission.all().count(DEMOPLUGIN_PERMISSION) == 1
+        assert Permission.PROJECT_READ in Permission.all()
+
+    def test_register_permission_without_plugin_prefix(self):
+        permission = 'demoplugin.delete'
+        with register_permissions(permission), override_configuration(CUSTOM_USER_ROLES=[json.dumps({'id': 'plugin_role', 'permissions': [permission]})]):
+            assert permission in Permission.all()
+            user = create_user(roles=['plugin_role'])
+            assert user.has_permission(permission)
+            assert permission in user.effective_permissions
+
     @pytest.mark.parametrize(('permission', 'expected'), [
         ('plugin.testplugin.delete', True),
         ('plugin.testplugin.sub_group.delete_all', True),
-        ('plugin.testplugin.' + 'a' * 237, True),
-        ('plugin.testplugin.' + 'a' * 238, False),
+        ('demoplugin.delete', True),
+        ('jira.export', True),
+        ('a' * 255, True),
+        ('a' * 256, False),
         ('plugin.testplugin.delete\n', False),
         ('plugin.testplugin.Delete', False),
         ('plugin.testplugin.*', False),
         ('plugin.testplugin..delete', False),
-        ('plugin.testplugin', False),
         ('plugin.test plugin.delete', False),
-        # Permissions of other plugins and core
-        ('plugin.demoplugin.delete', False),
-        ('plugin.testplugin2.delete', False),
-        ('plugin.delete', False),
         ('plugin.*', False),
         ('plugin.', False),
-        ('plugin', False),
-        ('testplugin.delete', False),
-        ('project.read', False),
+        ('.plugin.delete', False),
+        ('', False),
         (None, False),
         (1, False),
     ])
-    def test_permission_definition(self, permission, expected):
-        class TestPluginConfig(PluginConfig):
-            plugin_id = DISABLED_PLUGIN_ID
-            path = settings.BASE_DIR
-            permissions = (permission,)
-
+    def test_register_permission(self, permission, expected):
         if expected:
-            config = TestPluginConfig('sysreptor_plugins.testplugin', None)
-            enabled_plugins.remove(config)
+            with register_permissions(permission):
+                assert permission in Permission.all()
         else:
-            with pytest.raises(ImproperlyConfigured, match='invalid permissions'):
-                TestPluginConfig('sysreptor_plugins.testplugin', None)
-            assert not any(isinstance(p, TestPluginConfig) for p in enabled_plugins)
+            with pytest.raises(ValueError, match='Invalid permission'):
+                Permission.register(permission)
+            assert permission not in Permission.all()
 
 
 @pytest.mark.django_db(transaction=True)
