@@ -1,17 +1,20 @@
+import copy
 import io
 import json
 import tarfile
 
 import pytest
-from django.db.models import ProtectedError, QuerySet, RestrictedError
+from django.db.models import Max, ProtectedError, QuerySet, RestrictedError
 from rest_framework.exceptions import ValidationError
 
 from sysreptor.pentests.collab.text_transformations import SelectionRange
 from sysreptor.pentests.import_export import (
+    export_findings,
     export_notes,
     export_project_types,
     export_projects,
     export_templates,
+    import_findings,
     import_notes,
     import_project_types,
     import_projects,
@@ -149,7 +152,7 @@ class TestImportExport:
         assert set(t.tags) == set(self.template.tags)
         assert t.source == SourceEnum.IMPORTED
 
-        for i, o in zip(t.translations.all(), self.template.translations.all(), strict=False):
+        for i, o in zip(t.translations.all(), self.template.translations.all(), strict=True):
             assertKeysEqual(i, o, ['created', 'is_main', 'language', 'status', 'data', 'data_all', 'title', 'custom_fields'])
         assert t.main_translation in set(t.translations.all())
 
@@ -294,10 +297,10 @@ class TestImportExport:
         assert notes['33333333-3333-3333-3333-333333333333']['checked'] is False
 
     def assert_export_import_comments(self, obj_original, obj_imported):
-        for i_c, o_c in zip(obj_imported.comments.order_by('created'), obj_original.comments.order_by('created'), strict=False):
+        for i_c, o_c in zip(obj_imported.comments.order_by('created'), obj_original.comments.order_by('created'), strict=True):
             assertKeysEqual(i_c, o_c, ['created', 'user', 'text', 'path', 'text_range', 'text_original'])
 
-            for i_ca, o_ca in zip(i_c.answers.order_by('created'), o_c.answers.order_by('created'), strict=False):
+            for i_ca, o_ca in zip(i_c.answers.order_by('created'), o_c.answers.order_by('created'), strict=True):
                 assertKeysEqual(i_ca, o_ca, ['created', 'user', 'text'])
 
     def assert_export_import_project(self, project, p):
@@ -307,11 +310,11 @@ class TestImportExport:
 
         for i, s in zip(p.sections.order_by('section_id'), project.sections.order_by('section_id'), strict=True):
             assertKeysEqual(i, s, ['section_id', 'created', 'assignee', 'status', 'data'])
-            self.assert_export_import_comments(i, s)
+            self.assert_export_import_comments(s, i)
 
         for i, f in zip(p.findings.order_by('finding_id'), project.findings.order_by('finding_id'), strict=True):
             assertKeysEqual(i, f, ['finding_id', 'created', 'assignee', 'status', 'order', 'template', 'data'])
-            self.assert_export_import_comments(i, f)
+            self.assert_export_import_comments(f, i)
 
         assertKeysEqual(p.project_type, project.project_type, [
             'created', 'name', 'language',
@@ -411,7 +414,7 @@ class TestImportExport:
         # Import notes
         imported = import_notes(archive, context={'project': self.project})
         assert len(imported) == len(notes)
-        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['note_id', 'created', 'title', 'text', 'checked', 'icon_emoji', 'order'])
             assert (i.parent.note_id if i.parent else None) == (n.parent.note_id if n.parent else None)
         assert {(i.name, i.file.read()) for i in self.project.images.all()} == images
@@ -422,7 +425,7 @@ class TestImportExport:
         archive.seek(0)
         imported2 = import_notes(archive, context={'project': self.project})
         assert len(imported2) == len(notes)
-        for i, n in zip(sorted(imported2, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported2, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['type', 'title', 'checked', 'icon_emoji'])
             assert i.text == self.update_references(n.text, images.union(files), list(self.project.images.all()) + list(self.project.files.all()))
             assert i.note_id != n.note_id
@@ -446,7 +449,7 @@ class TestImportExport:
         # Import notes
         imported = import_notes(archive, context={'user': self.user})
         assert len(imported) == len(notes)
-        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['note_id', 'created', 'type', 'title', 'text', 'checked', 'icon_emoji', 'order'])
             assert (i.parent.note_id if i.parent else None) == (n.parent.note_id if n.parent else None)
         assert {(i.name, i.file.read()) for i in self.user.images.all()} == images
@@ -457,7 +460,7 @@ class TestImportExport:
         archive.seek(0)
         imported2 = import_notes(archive, context={'user': self.user})
         assert len(imported2) == len(notes)
-        for i, n in zip(sorted(imported2, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported2, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['title', 'checked', 'icon_emoji'])
             assert i.text == self.update_references(n.text, images.union(files), list(self.user.images.all()) + list(self.user.files.all()))
             assert i.note_id != n.note_id
@@ -479,7 +482,7 @@ class TestImportExport:
         # Import notes
         imported = import_notes(archive, context={'project_type': self.project_type})
         assert len(imported) == len(notes)
-        for i, n in zip(sorted(imported, key=lambda n: n['title']), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported, key=lambda n: n['title']), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['type', 'title', 'checked', 'icon_emoji', 'order'])
             assert i['id'] == str(n.note_id)
             assert i['parent'] == (str(n.parent.note_id) if n.parent else None)
@@ -490,7 +493,7 @@ class TestImportExport:
         archive.seek(0)
         imported2 = import_notes(archive, context={'project_type': self.project_type})
         assert len(imported2) == len(notes)
-        for i, n in zip(sorted(imported2, key=lambda n: n['title']), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported2, key=lambda n: n['title']), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['title', 'checked', 'icon_emoji'])
             text_expected = self.update_references(n.text, images.union(files), list(self.project_type.assets.all())) \
                 .replace('/files/name/', '/assets/name/') \
@@ -517,7 +520,7 @@ class TestImportExport:
         # Import notes
         imported = import_notes(archive, context={'project': self.project})
         assert len(imported) == len(notes)
-        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=False):
+        for i, n in zip(sorted(imported, key=lambda n: n.title), sorted(notes, key=lambda n: n.title), strict=True):
             assertKeysEqual(i, n, ['note_id', 'created', 'title', 'text', 'checked', 'icon_emoji', 'order'])
             assert (i.parent.note_id if i.parent else None) == (n.parent.note_id if n.parent else None)
         assert {(i.name, i.file.read()) for i in self.project.images.all()} == images
@@ -558,6 +561,111 @@ class TestImportExport:
         assert imported[1].excalidraw_data == self.p_note2.excalidraw_data
         assert {(i.name, i.file.read()) for i in self.project.images.all()} == set()
         assert {(f.name, f.file.read()) for f in self.project.files.all()} == files
+
+    def test_export_import_findings(self):
+        commented = 'highlighted'
+        prefix = '![](/images/name/image.png) [](/files/name/file.txt) '
+        finding1 = self.project.findings.order_by('order').first()
+        update(finding1, data=finding1.data | {
+            'description': prefix + commented,
+        })
+        create_comment(
+            finding=finding1,
+            path='data.description',
+            text_range=SelectionRange(anchor=len(prefix), head=len(prefix) + len(commented)),
+            user=self.user,
+            answers_kwargs=[],
+        )
+        findings = list(self.project.findings.order_by('order'))
+        images = {(i.name, i.file.read()) for i in self.project.images.all() if self.project.is_file_referenced(i, findings=True, sections=False, notes=False)}
+        files = {(f.name, f.file.read()) for f in self.project.files.all() if self.project.is_file_referenced(f, findings=True, sections=False, notes=False)}
+        assert images == {(i.name, i.file.read()) for i in [self.project.images.filter_name('image.png').get()]}
+        assert files == {(f.name, f.file.read()) for f in [self.project.files.filter_name('file.txt').get()]}
+
+        archive = archive_to_file(export_findings(self.project))
+        target = create_project(project_type=self.project_type, members=[self.user], findings_kwargs=[{}], images_kwargs=[], files_kwargs=[])
+        existing_max_order = target.findings.aggregate(max_order=Max('order'))['max_order'] or 0
+        existing_section_comments = sum(s.comments.count() for s in target.sections.all())
+
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == len(findings)
+        for idx, (i, f) in enumerate(zip(sorted(imported, key=lambda x: x.order), findings, strict=True), start=1):
+            assertKeysEqual(i, f, ['finding_id', 'created', 'status', 'template_id', 'assignee_id'])
+            assert i.data == f.data
+            assert i.order == existing_max_order + idx
+            self.assert_export_import_comments(f, i)
+        assert {(i.name, i.file.read()) for i in target.images.all()} == images
+        assert {(f.name, f.file.read()) for f in target.files.all()} == files
+        assert sum(s.comments.count() for s in target.sections.all()) == existing_section_comments
+
+        # Import again: ID and file name collision prevention
+        archive.seek(0)
+        imported2 = import_findings(archive, context={'project': target})
+        assert len(imported2) == len(findings)
+        for i, f in zip(sorted(imported2, key=lambda x: x.order), findings, strict=True):
+            assertKeysEqual(i, f, ['status', 'template_id', 'assignee_id'])
+            assert i.finding_id != f.finding_id
+            assert i.order > existing_max_order + len(findings)
+            assert i.data['description'] == self.update_references(
+                f.data['description'], images.union(files), list(target.images.all()) + list(target.files.all()),
+            )
+            for i_c, o_c in zip(i.comments.order_by('created'), f.comments.order_by('created'), strict=True):
+                assertKeysEqual(i_c, o_c, ['created', 'user', 'text', 'path', 'text_original'])
+                assert i_c.path_absolute == f'findings.{i.finding_id}.{i_c.path}'
+                assert str(f.finding_id) not in i_c.path_absolute
+                if i_c.path == 'data.description' and i_c.text_range:
+                    # File rename shifts offsets; selection must still cover the commented text
+                    assert i_c.text_original == commented
+                    assert i.data['description'][i_c.text_range.from_:i_c.text_range.to] == commented
+                    assert i_c.text_range != o_c.text_range
+                else:
+                    assertKeysEqual(i_c, o_c, ['text_range'])
+                for i_ca, o_ca in zip(i_c.answers.order_by('created'), o_c.answers.order_by('created'), strict=True):
+                    assertKeysEqual(i_ca, o_ca, ['created', 'user', 'text'])
+        assert target.images.count() == len(images) * 2
+        assert target.files.count() == len(files) * 2
+
+    def test_export_import_findings_partial(self):
+        finding = self.project.findings.order_by('order').first()
+        update(finding, data=finding.data | {
+            'description': '![](/images/name/image.png)',
+        })
+        archive = archive_to_file(export_findings(self.project, findings=[finding]))
+        images = {(i.name, i.file.read()) for i in [self.project.images.filter_name('image.png').get()]}
+
+        target = create_project(project_type=self.project_type, findings_kwargs=[], images_kwargs=[], files_kwargs=[])
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == 1
+        assertKeysEqual(imported[0], finding, ['finding_id', 'created', 'status', 'template_id'])
+        assert imported[0].data == finding.data
+        assert {(i.name, i.file.read()) for i in target.images.all()} == images
+        assert target.files.count() == 0
+        self.assert_export_import_comments(finding, imported[0])
+
+    def test_export_import_findings_incompatible_design(self):
+        finding = create_finding(self.project, data={
+            'title': 'Incompatible finding',
+            'field_markdown': '# markdown',
+            'field_enum': 'enum1',
+            'field_string': 'keep me',
+        })
+        archive = archive_to_file(export_findings(self.project, findings=[finding]))
+
+        # Target design: type change, removed enum choice, removed field
+        finding_fields = copy.deepcopy(self.project_type.finding_fields)
+        next(f for f in finding_fields if f['id'] == 'field_markdown').update({'type': 'number', 'default': 1})
+        next(f for f in finding_fields if f['id'] == 'field_enum')['choices'] = [{'value': 'enum2', 'label': 'Enum Value 2'}]
+        finding_fields = [f for f in finding_fields if f['id'] != 'field_string']
+        target = create_project(
+            project_type=create_project_type(finding_fields=finding_fields),
+            findings_kwargs=[], images_kwargs=[], files_kwargs=[],
+        )
+        imported = import_findings(archive, context={'project': target})
+        assert len(imported) == 1
+        data = imported[0].data_all
+        assert data.get('field_markdown') is None
+        assert data.get('field_enum') is None
+        assert data.get('field_string') == 'keep me'
 
 
 @pytest.mark.django_db()
@@ -630,11 +738,11 @@ class TestCopyModel:
                 assert cp_a.original is None
 
     def assert_comments_copy_equal(self, p, cp):
-        for p_c, cp_c in zip(p.comments.order_by('created'), cp.comments.order_by('created'), strict=False):
+        for p_c, cp_c in zip(p.comments.order_by('created'), cp.comments.order_by('created'), strict=True):
             assert p_c != cp_c
             assertKeysEqual(p_c, cp_c, ['user', 'text', 'path', 'text_range', 'text_original'])
 
-            for p_ca, cp_ca in zip(p_c.answers.order_by('created'), cp_c.answers.order_by('created'), strict=False):
+            for p_ca, cp_ca in zip(p_c.answers.order_by('created'), cp_c.answers.order_by('created'), strict=True):
                 assert p_ca != cp_ca
                 assertKeysEqual(p_ca, cp_ca, ['user', 'text'])
 
@@ -748,7 +856,7 @@ class TestCopyModel:
             else:
                 assert cp_i.original is None
 
-        for t_tr, cp_tr in zip(t.translations.order_by('language'), cp.translations.order_by('language'), strict=False):
+        for t_tr, cp_tr in zip(t.translations.order_by('language'), cp.translations.order_by('language'), strict=True):
             assert t_tr != cp_tr
             assertKeysEqual(t_tr, cp_tr, ['language', 'status', 'is_main', 'risk_score', 'risk_level', 'title', 'data_all'])
 

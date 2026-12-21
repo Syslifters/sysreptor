@@ -1,4 +1,10 @@
 <template>
+  <file-drop-area
+    multiple
+    @drop="importBtnRef?.performImport($event)"
+    :disabled="props.readonly || !props.performFindingsImport"
+    class="h-100"
+  >
   <v-list 
     select-strategy="single-leaf"
     density="compact" 
@@ -39,7 +45,6 @@
           class="ml-2"
         />
         <s-btn-icon
-          :disabled="props.readonly"
           size="small"
           density="compact"
           class="ml-2"
@@ -69,6 +74,21 @@
                   </v-list>
                 </v-menu>
               </v-list-item>
+              <btn-import
+                v-if="props.performFindingsImport"
+                ref="importBtnRef"
+                :import="props.performFindingsImport"
+                :disabled="props.readonly"
+                button-variant="list-item"
+              />
+              <btn-export
+                v-if="props.findingsExportUrl"
+                button-text="Export Selected"
+                :export-url="props.findingsExportUrl"
+                :options="{ids: selectedFindings.map(f => f.id)}"
+                :name="props.findingsExportName"
+                :disabled="!canExportFindings || selectedFindings.length === 0"
+              />
               <btn-delete
                 :delete="deleteSelectedFindings"
                 :disabled="props.readonly || selectedFindings.length === 0"
@@ -284,6 +304,7 @@
       </v-list-item>
     </div>
   </v-list>
+  </file-drop-area>
 </template>
 
 <script setup lang="ts">
@@ -301,6 +322,10 @@ const props = defineProps<{
   readonly?: boolean;
   toPrefix?: string;
   collab?: CollabPropType;
+  findingsExportUrl?: string;
+  findingsExportName?: string;
+  canExportFindings?: boolean;
+  performFindingsImport?: (files: File[]) => Promise<void>;
 }>();
 const emit = defineEmits<{
   'update:findings': [value: PentestFinding[]];
@@ -312,6 +337,8 @@ const emit = defineEmits<{
 const router = useRouter();
 const auth = useAuth();
 const apiSettings = useApiSettings();
+const importBtnRef = useTemplateRef('importBtnRef');
+const canExportFindings = computed(() => props.findingsExportUrl && props.canExportFindings !== false);
 
 function sectionUrl(section: ReportSection, trailingSlash = true) {
   return props.toPrefix ? `${props.toPrefix}sections/${section.id}${trailingSlash ? '/' : ''}` : undefined;

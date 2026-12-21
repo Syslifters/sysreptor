@@ -15,6 +15,7 @@ from rest_framework.test import APIClient
 
 from sysreptor.notifications.models import RemoteNotificationSpec, UserNotification
 from sysreptor.pentests.import_export import (
+    export_findings,
     export_notes,
     export_project_types,
     export_projects,
@@ -64,6 +65,10 @@ def export_archive(obj):
 
 def export_notes_archive(obj):
     return ContentFile(content=b''.join(export_notes(obj)) if obj else b'', name='export.tar.gz')
+
+
+def export_findings_archive(obj):
+    return ContentFile(content=b''.join(export_findings(obj)) if obj else b'', name='export.tar.gz')
 
 
 def viewset_urls(basename, get_kwargs, create_data=None, list=False, retrieve=False, create=False, update=False, update_partial=False, destroy=False, lock=False, unlock=False, history_timeline=False):
@@ -184,6 +189,8 @@ def project_viewset_urls(get_obj, read=False, write=False, create=False, import_
         out.extend([
             ('pentestproject export', lambda s, c: c.post(reverse('pentestproject-export', kwargs={'pk': get_obj(s).pk}))),
             ('pentestproject export-bulk', lambda s, c: c.post(reverse('pentestproject-export-bulk'), data={'ids': [get_obj(s).pk]})),
+            ('finding export', lambda s, c: c.post(reverse('finding-export', kwargs={'project_pk': get_obj(s).pk, 'id': get_obj(s).findings.first().finding_id}))),
+            ('finding export-bulk', lambda s, c: c.post(reverse('finding-export-bulk', kwargs={'project_pk': get_obj(s).pk}), data={'ids': [get_obj(s).findings.first().finding_id]})),
             ('projectnotebookpage export', lambda s, c: c.post(reverse('projectnotebookpage-export', kwargs={'project_pk': get_obj(s).pk, 'id': get_obj(s).notes.first().note_id}))),
             ('projectnotebookpage export-bulk', lambda s, c: c.post(reverse('projectnotebookpage-export-bulk', kwargs={'project_pk': get_obj(s).pk}), data={'ids': [get_obj(s).notes.first().note_id]})),
             ('projectnotebookpage export-pdf', lambda s, c: c.post(reverse('projectnotebookpage-export-pdf', kwargs={'project_pk': get_obj(s).pk, 'id': get_obj(s).notes.first().note_id}))),
@@ -192,6 +199,7 @@ def project_viewset_urls(get_obj, read=False, write=False, create=False, import_
     if write:
         out.extend([
             ('finding sort', lambda s, c: c.post(reverse('finding-sort', kwargs={'project_pk': get_obj(s).pk}), data=[{'id': get_obj(s).findings.first().finding_id, 'order': 1}])),
+            ('finding import', lambda s, c: c.post(reverse('finding-import', kwargs={'project_pk': get_obj(s).pk}), data={'file': export_findings_archive(get_obj(s))}, format='multipart')),
             ('projectnotebookpage sort', lambda s, c: c.post(reverse('projectnotebookpage-sort', kwargs={'project_pk': get_obj(s).pk}), data=[{'id': get_obj(s).notes.first().note_id, 'parent': None, 'order': 1}])),
             ('projectnotebookpage import', lambda s, c: c.post(reverse('projectnotebookpage-import', kwargs={'project_pk': get_obj(s).pk}), data={'file': export_notes_archive(get_obj(s))}, format='multipart')),
             ('projectnotebookpage copy', lambda s, c: c.post(reverse('projectnotebookpage-copy', kwargs={'project_pk': get_obj(s).pk, 'id': get_obj(s).notes.first().note_id}), data={})),

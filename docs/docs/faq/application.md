@@ -186,7 +186,7 @@ Open the pentest project’s **publish** page, preview the PDF, then use **Downl
 ::: details How do I export or import a SysReptor pentest project?
 On the **Projects** list, select one or more projects and export a `.tar.gz` archive (with or without notes). Import uses the import button on the same list.
 
-Project export does **not** include the [version history](/reporting/version-history) and [comments](/reporting/comments-and-review#comments).
+Project export does **not** include the [version history](/reporting/version-history).
 :::
 
 </div>
