@@ -1,4 +1,5 @@
 import json
+import time
 from datetime import timedelta
 from uuid import uuid4
 
@@ -21,6 +22,8 @@ from sysreptor.tests.mock import (
     create_user,
     update,
 )
+from sysreptor.utils.fielddefinition.json_schema import validate_json_schemas_in_subprocess
+from sysreptor.utils.fielddefinition.regex_pattern import match_regex_in_subprocess
 from sysreptor.utils.fielddefinition.types import (
     CvssField,
     CvssVersion,
@@ -97,6 +100,16 @@ def test_check_todo():
             type=MessageLocationType.FINDING, id=finding.finding_id, path=p))
         for p in todo_field_paths
     ])
+
+
+def test_check_todo_large_text():
+    p = create_project(findings_kwargs=[])
+    create_finding(project=p, data={'title': 'TODO' * 500_000})
+
+    start = time.monotonic()
+    msg = next(m for m in p.perform_checks() if m.message == 'Unresolved TODO')
+    assert time.monotonic() - start < 5
+    assert len(msg.details) < 200 * (10 + 1)
 
 
 def test_check_empty():
@@ -263,6 +276,7 @@ def test_review_status():
     (r'^[a-z]+$', 'abc', True),
     (r'^[a-z]+$', 'abc123', False),
     (r'^([a-$', 'abc', 'error'),
+    (r'(?=.*\d).{8,}$', 'abcdefg1', True),
 ])
 def test_regex_check(pattern, value, expected):
     p = create_project(project_type=create_project_type(finding_fields=serialize_field_definition(FINDING_FIELDS_CORE | FieldDefinition(fields=[
@@ -291,6 +305,17 @@ def test_regex_timeout():
         ErrorMessage(level=MessageLevel.ERROR, message='Regex timeout', location=MessageLocationInfo(
             type=MessageLocationType.FINDING, id=f.finding_id, path='field_regex')),
     ])
+
+
+@pytest.mark.parametrize(('pattern', 'value'), [
+    (r'^(a+)+$', 'a' * 40 + '!'),  # Slow matching: backtracking
+    ('a?' * 1_000_000, 'a'),  # Slow compilation
+])
+def test_regex_dos(pattern, value):
+    start = time.monotonic()
+    res = match_regex_in_subprocess([('a', 'a'), (value, pattern)], timeout=0.5)
+    assert [r.status for r in res] == ['match', 'limit_exceeded']
+    assert time.monotonic() - start < 2
 
 
 @pytest.mark.parametrize(('kwargs', 'value', 'expected'), [
@@ -325,6 +350,8 @@ def test_check_number_range(kwargs, value, expected):
     ({'type': 'object', 'properties': 'invalid'}, {'key': 'value'}, 'Invalid JSON schema'),
     ({'$ref': 'https://example.invalid/schema.json'}, {'key': 'value'}, 'Invalid JSON schema'),
     ({'type': 'object', 'properties': {'key': {'type': 'string'}}}, {'key': None}, 'Data does not match JSON schema'),
+    ({'enum': ['a', 'b']}, '"a"', None),
+    ({'enum': ['a', 'b']}, '"c"', 'Data does not match JSON schema'),
 ])
 def test_check_json_field(schema, value, message):
     if isinstance(value, dict):
@@ -354,6 +381,17 @@ def test_json_schema_timeout():
         ErrorMessage(level=MessageLevel.ERROR, message='JSON schema timeout', location=MessageLocationInfo(
             type=MessageLocationType.FINDING, id=finding.finding_id, path='field_json')),
     ])
+
+
+@pytest.mark.parametrize(('schema', 'value'), [
+    ({'pattern': '^(a+)+$'}, 'a' * 40 + '!'),  # CPU time: regex backtracking
+    ({'anyOf': [False] * 5000}, 'a' * 1_000_000),  # Memory: each error contains a copy of the value
+])
+def test_json_schema_dos(schema, value):
+    start = time.monotonic()
+    res = validate_json_schemas_in_subprocess([('1', {'type': 'integer'}), (json.dumps(value), schema)], timeout=1)
+    assert [r.status for r in res] == ['ok', 'limit_exceeded']
+    assert time.monotonic() - start < 3
 
 
 @pytest.mark.parametrize(('username', 'expected'), [

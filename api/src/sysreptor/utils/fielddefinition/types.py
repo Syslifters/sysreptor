@@ -2,6 +2,7 @@ import dataclasses
 import enum
 import functools
 import json
+from collections.abc import Iterable
 from datetime import date
 from inspect import isclass
 from pathlib import Path
@@ -9,9 +10,7 @@ from types import GenericAlias
 from typing import Any
 
 from django.utils.deconstruct import deconstructible
-from frozendict import frozendict
 
-from sysreptor.utils.decorators import freeze_args, recursive_unfreeze
 from sysreptor.utils.utils import copy_keys, is_date_string
 
 
@@ -182,9 +181,13 @@ class CweField(BaseStringField):
         return json.loads((Path(__file__).parent / 'cwe.json').read_text())
 
     @staticmethod
+    @functools.cache
+    def cwe_ids() -> set[str]:
+        return {f"CWE-{c['id']}" for c in CweField.cwe_definitions()}
+
+    @staticmethod
     def is_valid_cwe(cwe):
-        return cwe is None or \
-            cwe in set(map(lambda c: f"CWE-{c['id']}", CweField.cwe_definitions()))
+        return cwe is None or cwe in CweField.cwe_ids()
 
     def __post_init__(self):
         if not CweField.is_valid_cwe(self.default):
@@ -309,9 +312,9 @@ class FieldDefinition(FieldLookupMixin):
 def _field_from_dict(t: type, v: dict|str|Any, additional_dataclass_args=None):
     additional_dataclass_args = additional_dataclass_args or {}
     if isinstance(t, GenericAlias):
-        if t.__origin__ is list and isinstance(v, list|tuple):
+        if t.__origin__ is list and isinstance(v, list):
             return [_field_from_dict(t.__args__[0], e) for e in v]
-        elif t.__origin__ is dict and isinstance(v, dict|frozendict):
+        elif t.__origin__ is dict and isinstance(v, dict):
             return {_field_from_dict(t.__args__[0], k): _field_from_dict(t.__args__[1], e) for k, e in v.items()}
     elif isinstance(v, t):
         return v
@@ -319,15 +322,15 @@ def _field_from_dict(t: type, v: dict|str|Any, additional_dataclass_args=None):
         return t(v)
     elif isinstance(t, date) and isinstance(v, str):
         return date.fromisoformat(v)
-    elif dataclasses.is_dataclass(t) and isinstance(v, dict|frozendict):
+    elif dataclasses.is_dataclass(t) and isinstance(v, dict):
         field_types = {f.name: f.type for f in dataclasses.fields(t)}
         dataclass_args = {f: _field_from_dict(field_types[f], v[f]) for f in field_types if f in v} | additional_dataclass_args
         try:
             return t(**dataclass_args)
         except TypeError:
             pass
-    elif (t is list or t == list|None) and isinstance(v, list|tuple):
-        return recursive_unfreeze(v)
+    elif (t is list or t == list|None) and isinstance(v, list):
+        return v
 
     raise ValueError('Could not decode field definition', v)
 
@@ -348,14 +351,18 @@ def _parse_field_definition_entry(definition: dict) -> BaseField:
     return _field_from_dict(type_class, definition, additional_dataclass_args=additional_dataclass_args)
 
 
-@freeze_args
 @functools.lru_cache
-def parse_field_definition(definition: list[dict]) -> FieldDefinition:
-    return FieldDefinition(fields=[_parse_field_definition_entry(d) for d in definition])
+def _parse_field_definition_json(definition: str) -> FieldDefinition:
+    return FieldDefinition(fields=[_parse_field_definition_entry(d) for d in json.loads(definition)])
+
+
+def parse_field_definition(definition: Iterable[dict]) -> FieldDefinition:
+    # JSON strings are much faster to create, hash and compare as cache key than nested data structures
+    return _parse_field_definition_json(json.dumps(list(definition)))
 
 
 def _serialize_field_definition_entry(definition: list[BaseField]|Any, extra_info: bool|list[str] = False, only_fields: list[str]|None = None) -> Any:
-    if isinstance(definition, dict|frozendict):
+    if isinstance(definition, dict):
         return {k: _serialize_field_definition_entry(v, extra_info=extra_info, only_fields=only_fields) for k, v in definition.items()}
     elif isinstance(definition, list|tuple):
         return [_serialize_field_definition_entry(e, extra_info=extra_info, only_fields=only_fields) for e in definition]

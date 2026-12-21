@@ -15,6 +15,7 @@ export { createEditorExtensionToggler, createEditorCompartment } from './utils';
 export { spellcheck, spellcheckTheme } from './spellcheck';
 export { highlightTodos } from './todos';
 export { jsonSchemaLinter } from './jsonSchemaLinter';
+export { validateJsonSchema, type JsonSchemaValidationResult } from './jsonSchemaValidation';
 export { 
   toggleStrong, toggleEmphasis, toggleStrikethrough, toggleFootnote, toggleCodeText,
   toggleListUnordered, toggleListOrdered, toggleTaskList, toggleBlockQuote,

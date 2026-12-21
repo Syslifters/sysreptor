@@ -38,8 +38,8 @@
 
 <script setup lang="ts">
 import { debounce } from 'lodash-es';
-import ZSchema from 'z-schema';
 import type { MarkdownProps } from '@/composables/markdown';
+import { useJsonSchemaValidation } from '@/composables/jsonSchema';
 
 defineOptions({
   inheritAttrs: false,
@@ -59,36 +59,47 @@ const markdownProps = computed(() => {
   return rest;
 });
 
-const validator = ZSchema.create({ safe: true });
+const { validate: validateJsonSchema } = useJsonSchemaValidation();
 const validationResult = ref<true|string>(true);
 
-function computeValidation(value: string|null|undefined): true|string {
+async function computeValidation(value: string|null|undefined): Promise<true|string> {
   if (!value) {
     return true;
   }
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(value);
-  } catch (e: any) {
-    return `Invalid JSON: ${e.message}`;
+  if (!props.schema) {
+    try {
+      JSON.parse(value);
+      return true;
+    } catch (e: any) {
+      return `Invalid JSON: ${e.message}`;
+    }
   }
 
-  if (props.schema) {
-    const result = validator.validate(parsed, props.schema);
-    if (!result.valid) {
-      const msg = result.err?.details?.[0]?.message;
+  try {
+    const result = await validateJsonSchema(value, props.schema);
+    if (result.parseError !== undefined) {
+      return `Invalid JSON: ${result.parseError}`;
+    } else if (!result.valid) {
+      const msg = result.details[0]?.message;
       return msg ? 
         `Invalid data: JSON schema: ${msg}` : 
         'Invalid data: JSON schema';
     }
+  } catch (e: any) {
+    return e.message;
   }
-
   return true;
 }
 
-const runValidation = debounce((value: string|null|undefined) => {
-  validationResult.value = computeValidation(value);
+let validationCounter = 0;
+const runValidation = debounce(async (value: string|null|undefined) => {
+  const validationId = ++validationCounter;
+  const result = await computeValidation(value);
+  if (validationId !== validationCounter) {
+    // A newer validation was started in the meantime
+    return;
+  }
+  validationResult.value = result;
   inputRef.value?.validate();
 }, 1000);
 
