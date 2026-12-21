@@ -20,8 +20,6 @@ Java_Xmx=${Java_Xmx:-2g}
 cat >> config.properties <<'EOF'
 lang-sq=Albanian
 lang-sq-dictPath=/LanguageTool/org/languagetool/resource/sq_AL/hunspell/sq_AL.dic
-lang-bg=Bulgarian
-lang-bg-dictPath=/LanguageTool/org/languagetool/resource/bg_BG/hunspell/bg_BG.dic
 lang-cs=Czech
 lang-cs-dictPath=/LanguageTool/org/languagetool/resource/cs_CZ/hunspell/cs_CZ.dic
 lang-hr=Croatian
@@ -36,8 +34,6 @@ lang-lt=Lithuanian
 lang-lt-dictPath=/LanguageTool/org/languagetool/resource/lt_LT/hunspell/lt.dic
 lang-nb=Norwegian
 lang-nb-dictPath=/LanguageTool/org/languagetool/resource/no/hunspell/nb_NO.dic
-lang-sr=Serbian
-lang-sr-dictPath=/LanguageTool/org/languagetool/resource/sr/hunspell/sr.dic
 lang-tr=Turkish
 lang-tr-dictPath=/LanguageTool/org/languagetool/resource/tr_TR/hunspell/tr_TR.dic
 EOF

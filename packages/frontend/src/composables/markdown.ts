@@ -268,6 +268,7 @@ export function useMarkdownEditorBase(options: {
       doc: valueNotNull.value,
       extensions: [
         ...options.extensions,
+        EditorView.contentAttributes.of(() => (options.props.value.lang && options.props.value.lang !== 'auto') ? { lang: options.props.value.lang } : null),
         history(),
         searchGlobalExtensions,
         keymap.of([
@@ -465,6 +466,8 @@ export function useMarkdownEditorBase(options: {
     if (spellcheckLanguageToolEnabled.value && options.editorView.value) {
       forceLinting(options.editorView.value);
     }
+    // Re-evaluate contentAttributes lang
+    options.editorView.value?.dispatch({});
   });
   watch(spellcheckLanguageToolEnabled, (val) => {
     editorActions.value.spellcheckLanguageTool?.(val);
@@ -599,6 +602,7 @@ export function useMarkdownEditorBase(options: {
   }));
   const markdownPreviewAttrs = computed(() => ({
     value: editorState.value?.doc.toString() ?? options.props.value.modelValue,
+    lang: options.props.value.lang,
     readonly: options.props.value.disabled || options.props.value.readonly,
     referenceItems: options.props.value.referenceItems,
     rewriteFileUrlMap: options.props.value.rewriteFileUrlMap,

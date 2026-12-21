@@ -25,7 +25,7 @@ RUN sed -i '/^\s*<\/dataSource>/i<property name="driver.prepareThreshold" value=
     && mv /dist/LanguageTool-${LANGUAGETOOL_VERSION} /dist/LanguageTool
 
 # Additional hunspell dictionaries
-ARG HUNSPELL_LANGUAGE_DIRS="sq_AL bg_BG cs_CZ et_EE hr_HR hu_HU lt_LT lv_LV no sr tr_TR"
+ARG HUNSPELL_LANGUAGE_DIRS="sq_AL cs_CZ et_EE hr_HR hu_HU lt_LT lv_LV no tr_TR"
 RUN git clone https://github.com/LibreOffice/dictionaries.git -b libreoffice-26.2.4.2 --depth 1 --no-checkout --filter=tree:0 /hunspell-dictionaries \
     && cd /hunspell-dictionaries \
     && git sparse-checkout set --no-cone ${HUNSPELL_LANGUAGE_DIRS} \

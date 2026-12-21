@@ -18,7 +18,7 @@
       }"
       @load="onIframeLoad"
     />
-    <div v-show="!isRendered" class="preview preview-placeholder">
+    <div v-show="!isRendered" class="preview preview-placeholder" :lang="props.lang || undefined">
       <!-- Placeholder of raw text while markdown is initially rendered -->
       <p>{{ props.value }}</p>
     </div>
@@ -72,6 +72,7 @@ const IFRAME_SRCDOC = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><
 <script setup lang="ts">
 const props = defineProps<{
   value?: string|null;
+  lang?: string|null;
   readonly?: boolean;
   rewriteFileUrlMap?: Record<string, string>;
   referenceItems?: ReferenceItem[];
@@ -140,6 +141,7 @@ function syncIframeStyles() {
   }
 
   doc.documentElement.className = theme.themeClasses.value || '';
+  doc.documentElement.lang = (props.lang && props.lang !== 'auto') ? props.lang : '';
   doc.body.classList.add('preview');
 }
 
@@ -211,7 +213,7 @@ watchThrottled(() => props.value, async () => {
   }
 }, { throttle: throttleMs, leading: true, immediate: true });
 
-watch([theme.styles, theme.themeClasses], syncIframeStyles);
+watch([theme.styles, theme.themeClasses, () => props.lang], syncIframeStyles);
 
 useResizeObserver(hostRef, () => {
   syncIframeStyles();
