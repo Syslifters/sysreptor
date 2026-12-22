@@ -13,6 +13,8 @@
 * Allow plugins to create in-app notifications (https://docs.sysreptor.com/setup/plugins#notifications)
 * Allow plugins to register public pages accessible without authentication (https://docs.sysreptor.com/setup/plugins#public-pages)
 * Allow plugins to hide menu entries for users without a permission (https://docs.sysreptor.com/setup/plugins#menu-entries)
+* Backup: reduce memory usage of database dumps
+* Backup: create database dumps from a consistent database snapshot
 
 
 ## v2026.123 - 2026-12-16
