@@ -168,6 +168,18 @@
   }
 }
 
+/* Single centered report with a wider caption */
+.vp-doc .grid-reports.grid-reports-single {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+  text-align: center;
+
+  figure img {
+    width: 240px;
+    margin: 0 auto;
+  }
+}
+
 
 /**
  * Component: Algolia
