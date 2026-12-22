@@ -22,11 +22,19 @@
             />
 
             <div v-for="field in group.fields" :key="field.id">
+              <agent-skills-field
+                v-if="field.id === 'AI_AGENT_SKILLS'"
+                v-model="configurationValues[field.id]"
+                :help-text="field.help_text"
+                :disabled="isFieldDisabled(field)"
+                :error-messages="errorMessages?.[field.id]"
+              />
               <dynamic-input-field 
+                v-else
                 v-model="configurationValues[field.id]"
                 :definition="field"
-                :disabled="field.read_only || field.set_in_env || (field.professional_only && !apiSettings.isProfessionalLicense)"
-                :error-message="errorMessages?.[field.id]"
+                :disabled="isFieldDisabled(field)"
+                :error-messages="errorMessages?.[field.id]"
                 v-bind="{...fieldAttrs, ...((field.read_only || field.set_in_env) ? { rules: [] } : {}) }"
               >
                 <template #label>
@@ -288,6 +296,9 @@ async function performSave(data: Record<string, any>) {
   }
 }
 
+function isFieldDisabled(field: ConfigurationFieldDefinition) {
+  return !!(field.read_only || field.set_in_env || (field.professional_only && !apiSettings.isProfessionalLicense));
+}
 
 function configurationFieldDefault(field: FieldDefinition) {
   if ([FieldDataType.BOOLEAN, FieldDataType.NUMBER].includes(field.type) || (field.type === FieldDataType.STRING && field.default === null)) {

@@ -29,6 +29,7 @@ from sysreptor.ai.agents.base import (
 )
 from sysreptor.ai.agents.checkpointer import DjangoModelCheckpointer
 from sysreptor.ai.agents.filesystem import (
+    GlobalSkillsBackend,
     NotesAgentsDirBackend,
     ProjectFilesystemBackend,
 )
@@ -1724,6 +1725,24 @@ def create_skills_note_tree(project, skills: dict | None = None):
     return skills_root
 
 
+def format_global_skills(tree: dict) -> str:
+    """Format a nested dict of notes as value of the AI_AGENT_SKILLS setting."""
+    notes = []
+
+    def build(parent_id, tree):
+        for order, (title, value) in enumerate(tree.items(), start=1):
+            note = {
+                'id': str(uuid4()), 'parent': parent_id, 'order': order, 'type': 'text', 'title': title,
+                'text': value if isinstance(value, str) else '', 'checked': None, 'icon_emoji': None,
+            }
+            notes.append(note)
+            if isinstance(value, dict):
+                build(note['id'], value)
+
+    build(None, tree)
+    return json.dumps(notes)
+
+
 def create_nested_agents_skill(project):
     parent = create_projectnotebookpage(project=project, title='Other', parent=None, order=1, text='', checked=None)
     agents = create_projectnotebookpage(project=project, title='.agents', parent=parent, order=1, text='', checked=None)
@@ -2369,3 +2388,66 @@ class TestBackgroundAgentRuns:
         else:
             thread.refresh_from_db()
             assert thread.run_status == expected_status
+
+
+@pytest.mark.django_db(transaction=True)
+class TestGlobalSkills:
+    GLOBAL_SKILL_MD = DEMO_SKILL_MD.replace('writing demo finding summaries', 'global skill marker')
+    GLOBAL_SKILLS = format_global_skills({'demo-skill': {'SKILL.md': GLOBAL_SKILL_MD}})
+
+    @pytest.fixture(autouse=True)
+    def setUp(self):
+        self.user = create_user()
+        self.project = create_project(members=[self.user], notes_kwargs=[])
+        self.backend = CompositeBackend(default=StateBackend(), routes={GlobalSkillsBackend.GLOBAL_ROOT: GlobalSkillsBackend()})
+
+    @pytest.mark.parametrize('value', ['', 'invalid'])
+    def test_no_skills(self, value):
+        with override_configuration(AI_AGENT_SKILLS=value):
+            assert self.backend.ls('/global/skills/').entries == []
+            assert 'skill_load_warnings' not in get_agent_system_prompt(self.project, self.user)
+
+    def test_filesystem(self):
+        with override_configuration(AI_AGENT_SKILLS=format_global_skills({
+            'demo-skill': {'SKILL.md': self.GLOBAL_SKILL_MD, 'references': {'api.md': 'Nested docs.'}},
+        })):
+            assert [e['path'] for e in self.backend.ls('/global/skills/').entries] == ['/global/skills/demo-skill/']
+            assert self.backend.read('/global/skills/demo-skill/SKILL.md').file_data['content'] == self.GLOBAL_SKILL_MD
+            assert self.backend.read('/global/skills/demo-skill/references/api.md').file_data['content'] == 'Nested docs.'
+
+    @pytest.mark.parametrize('agent', ['project_ask', 'project_agent'])
+    @pytest.mark.parametrize(('project_skill', 'expected', 'unexpected'), [
+        (None, ['global skill marker', '/global/skills/demo-skill/SKILL.md'], []),
+        ('project-skill', ['global skill marker', '/global/skills/demo-skill/SKILL.md', 'project skill marker', '/.agents/skills/project-skill/SKILL.md'], []),
+        ('demo-skill', ['project skill marker', '/.agents/skills/demo-skill/SKILL.md'], ['global skill marker', '/global/skills/demo-skill/SKILL.md']),
+    ])
+    def test_system_prompt(self, agent, project_skill, expected, unexpected):
+        if project_skill:
+            create_skills_note_tree(self.project, {project_skill: {
+                'SKILL.md': f'---\nname: {project_skill}\ndescription: project skill marker\n---\n',
+            }})
+        with override_configuration(AI_AGENT_SKILLS=self.GLOBAL_SKILLS):
+            prompt = get_agent_system_prompt(self.project, self.user, agent=agent)
+        assert all(m in prompt for m in expected)
+        assert not any(m in prompt for m in unexpected)
+        assert 'skill_load_warnings' not in prompt
+
+    @pytest.mark.parametrize('agent', ['project_ask', 'project_agent'])
+    @pytest.mark.parametrize(('tool', 'args', 'expected_status'), [
+        ('read_file', {'file_path': '/global/skills/demo-skill/SKILL.md'}, 'success'),
+        ('write_file', {'file_path': '/global/skills/new/SKILL.md', 'content': 'new'}, 'error'),
+    ])
+    def test_agent_tools(self, agent, tool, args, expected_status):
+        with override_configuration(AI_AGENT_SKILLS=self.GLOBAL_SKILLS), mock_llm_response(messages=[
+            AIMessage(content='', tool_calls=[ToolCall(id='tool_call_1', name=tool, args=args)]),
+            AIMessage(content='done'),
+        ]):
+            res, events = post_chat(api_client(user=self.user), {
+                'agent': agent,
+                'project': self.project.id,
+                'messages': ['Hello'],
+                'context': {},
+            })
+            assert res.status_code == 200
+            assert next(e for e in events if e['type'] == 'tool_call_status')['content']['status'] == expected_status
+

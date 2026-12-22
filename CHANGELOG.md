@@ -1,6 +1,7 @@
 # Changelog
 
 ## Upcoming
+* AI agent: Allow configuring global skills (https://docs.sysreptor.com/reporting/ai-agent/#global-skills)
 * Allow exporting and importing findings
 * Validate JSON schema and regex in subprocesses
 * Markdown editor: Improve search match highlighting of selected result

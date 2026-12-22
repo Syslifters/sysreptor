@@ -8,6 +8,7 @@ from django.db.models import Max, ProtectedError, QuerySet, RestrictedError
 from rest_framework.exceptions import ValidationError
 
 from sysreptor.pentests.collab.text_transformations import SelectionRange
+from sysreptor.pentests.fielddefinition.validators import validate_agent_skills
 from sysreptor.pentests.import_export import (
     export_findings,
     export_notes,
@@ -19,16 +20,19 @@ from sysreptor.pentests.import_export import (
     import_project_types,
     import_projects,
     import_templates,
+    parse_agent_skills,
 )
 from sysreptor.pentests.import_export.import_export import build_tarinfo
 from sysreptor.pentests.models import (
     Language,
     NoteType,
     PentestProject,
+    ProjectNotebookPage,
     ProjectType,
     SourceEnum,
     UploadedAsset,
     UploadedImage,
+    UploadedProjectFile,
 )
 from sysreptor.pentests.models.files import ProjectNotebookExcalidrawFile, UploadedTemplateImage
 from sysreptor.tests.mock import (
@@ -506,6 +510,40 @@ class TestImportExport:
         self.project_type.refresh_from_db()
         assert len(self.project_type.default_notes) == len(notes) * 2
         assert len(self.project_type.assets.all()) == (len(images) + len(files)) * 2
+
+    @pytest.mark.parametrize('agents_dir', [False, True])
+    def test_parse_agent_skills(self, agents_dir):
+        # Tree: [unrelated,.agents/skills/]{my-skill/{SKILL.md,diagram(excalidraw)},other-skill}
+        # If .agents/skills exists, only notes below it are imported
+        self.project.notes.all().delete()
+        parent = None
+        if agents_dir:
+            create_projectnotebookpage(project=self.project, title='unrelated', order=1)
+            agents = create_projectnotebookpage(project=self.project, title='.agents', order=2)
+            parent = create_projectnotebookpage(project=self.project, title='skills', parent=agents, order=1)
+        skill = create_projectnotebookpage(project=self.project, title='my-skill', parent=parent, order=1)
+        create_projectnotebookpage(project=self.project, title='SKILL.md', parent=skill, order=1, text='![](/images/name/image.png)')
+        create_projectnotebookpage(project=self.project, title='diagram', parent=skill, order=2, type=NoteType.EXCALIDRAW)
+        create_projectnotebookpage(project=self.project, title='other-skill', parent=parent, order=2)
+
+        models = [ProjectNotebookPage, UploadedImage, UploadedProjectFile, UploadedAsset]
+        counts_before = [m.objects.count() for m in models]
+        res = parse_agent_skills(archive_to_file(export_notes(self.project)))
+        assert [m.objects.count() for m in models] == counts_before, 'Nothing is saved'
+
+        assert res['warnings'] == [
+            '1 file(s) skipped, because files are not supported in agent skills.',
+            '1 Excalidraw drawing(s) skipped, because Excalidraw is not supported in agent skills.',
+        ]
+        notes = {n['title']: n for n in res['notes']}
+        assert {t: (n['parent'], n['order']) for t, n in notes.items()} == {
+            'my-skill': (None, 1),
+            'SKILL.md': (notes['my-skill']['id'], 1),
+            'other-skill': (None, 2),
+        }
+        assert all(set(n) == {'id', 'type', 'parent', 'order', 'checked', 'icon_emoji', 'title', 'text'} for n in res['notes'])
+        validate_agent_skills(json.dumps(res['notes']))
+        assert not ({n['id'] for n in res['notes']} & {str(n.note_id) for n in self.project.notes.all()}), 'IDs are always new'
 
     def test_export_import_notes_project_partial_toplevel(self):
         archive = archive_to_file(export_notes(self.project, notes=[self.p_note1]))
