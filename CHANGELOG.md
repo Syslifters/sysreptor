@@ -5,6 +5,7 @@
 * Allow exporting and importing findings
 * Validate JSON schema and regex in subprocesses
 * Markdown editor: Improve search match highlighting of selected result
+* Reject archive restore if another restore is already in progress
 * Fix exporting project comments
 * Fix notification creator only set for the first notified user
 * Fix deleting files of models with file fields not named `file`

@@ -11,6 +11,7 @@ from uuid import UUID
 import pytest
 from django.conf import settings
 from django.core import management
+from django.core.cache import cache
 from django.core.files.storage import FileSystemStorage, storages
 from django.db import connection
 from django.db.models.fields.files import FieldFile
@@ -536,6 +537,23 @@ class TestProjectArchivingEncryption:
             'data': base64.b64encode(random.randbytes(32)).decode(),  # noqa: S311
         })
         assert res.status_code == 400
+
+    @override_settings(CACHES=settings.CACHES | {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}})
+    @override_configuration(ARCHIVING_THRESHOLD=1)
+    def test_restore_already_in_progress(self):
+        user = self.create_user_with_private_key()
+        archive = ArchivedProject.objects.create_from_project(create_project(members=[user], readonly=True))
+        lock_key = f'archivedproject:restore:{archive.id}'
+        cache.add(lock_key, True, timeout=60)
+
+        keypart = archive.key_parts.get(user=user)
+        res = api_client(user).post(reverse('archivedprojectkeypart-decrypt', kwargs={'archivedproject_pk': archive.id, 'pk': keypart.id}), data={
+            'data': self.gpg.decrypt(keypart.public_key_encrypted_parts.first().encrypted_data).data.decode().split('\n')[1],
+        })
+        assert res.status_code == 409
+        assert res.data == ['Another restore of this archive is currently in progress.']
+        assert ArchivedProject.objects.filter(id=archive.id).exists()
+        assert not PentestProject.objects.filter(name=archive.name).exists()
 
     @override_configuration(ARCHIVING_THRESHOLD=1, AUTOMATICALLY_DELETE_PROJECTS_AFTER=30)
     def test_archive_delete_date(self):
