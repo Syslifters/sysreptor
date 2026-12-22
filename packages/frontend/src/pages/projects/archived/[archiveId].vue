@@ -167,6 +167,8 @@ async function decryptKeyPart() {
   } catch (error: any) {
     if (error?.status === 400 && error?.data?.[0]) {
       restoreWizard.value.error = error.data;
+    } else {
+      throw error;
     }
   }
 }
