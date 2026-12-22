@@ -26,7 +26,9 @@ from sysreptor.api_utils.serializers import (
     LanguageToolSerializer,
 )
 from sysreptor.conf import plugins
+from sysreptor.pentests.import_export import parse_agent_skills
 from sysreptor.pentests.models import Language, ProjectMemberRole, ReviewStatus
+from sysreptor.pentests.serializers.common import ImportSerializer
 from sysreptor.tasks.models import PeriodicTask
 from sysreptor.users.models import AuthIdentity
 from sysreptor.users.roles import get_all_roles
@@ -305,6 +307,14 @@ class ConfigurationViewSet(viewsets.ViewSet):
         reload_server()
 
         return self.list(request, *args, **kwargs)
+
+    @extend_schema(request=ImportSerializer, responses=OpenApiTypes.OBJECT)
+    @action(detail=False, url_path='parse-agent-skills', methods=['post'])
+    def parse_agent_skills(self, request, *args, **kwargs):
+        serializer = ImportSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        with serializer.validated_data['file'].open('rb') as f:
+            return Response(data=parse_agent_skills(f))
 
     @action(detail=False, methods=['get'])
     def definition(self, request, *args, **kwargs):

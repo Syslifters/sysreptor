@@ -417,6 +417,7 @@ def admin_urls():
         ('configuration-definition', lambda s, c: c.get(reverse('configuration-definition'))),
         ('configuration-list', lambda s, c: c.get(reverse('configuration-list'))),
         ('configuration-list', lambda s, c: c.patch(reverse('configuration-list'), data=c.get(reverse('configuration-list')).data)),
+        ('configuration-parse-agent-skills', lambda s, c: c.post(reverse('configuration-parse-agent-skills'), data={'file': export_notes_archive(s.project)}, format='multipart')),
     ]
 
 

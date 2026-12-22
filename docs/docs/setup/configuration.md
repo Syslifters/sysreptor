@@ -504,6 +504,27 @@ Provide a custom system prompt to prime the AI Agent with specific instructions 
 AI_AGENT_SYSTEM_PROMPT='Customized system prompt.'
 ```
 
+Define global agent skills that are available to the AI Agent in all projects (see [global skills](/reporting/ai-agent#global-skills)). The value is a JSON list of notes. Top-level notes are skill folders. They contain a note titled `SKILL.md` and optional supporting notes. We recommend editing skills in the web UI.
+
+```json title="Example:"
+AI_AGENT_SKILLS='[
+  {
+    "id": "9f0f1a5e-6a53-4a3c-9f0e-0d8f5a0b7c11",
+    "parent": null,
+    "order": 1,
+    "title": "my-skill",
+    "text": ""
+  },
+  {
+    "id": "c1c0b6a2-3f0d-4d0e-8a43-5b1f6f0e2d22",
+    "parent": "9f0f1a5e-6a53-4a3c-9f0e-0d8f5a0b7c11",
+    "order": 1,
+    "title": "SKILL.md",
+    "text": "---\nname: my-skill\ndescription: Tells the agent when to use this skill.\n---\n\nInstructions"
+  }
+]'
+```
+
 
 #### LLM models {#llm-models}
 Configure LLM models for AI-assisted report writing and analysis.

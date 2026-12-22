@@ -24,7 +24,11 @@ from sysreptor.ai.agents.base import (
     to_inline_context,
     to_yaml,
 )
-from sysreptor.ai.agents.filesystem import NotesAgentsDirBackend, ProjectFilesystemBackend
+from sysreptor.ai.agents.filesystem import (
+    GlobalSkillsBackend,
+    NotesAgentsDirBackend,
+    ProjectFilesystemBackend,
+)
 from sysreptor.pentests.fielddefinition.sort import group_findings
 from sysreptor.pentests.models import (
     FindingTemplate,
@@ -441,6 +445,7 @@ def init_agent_project_base(
         routes={
             ProjectFilesystemBackend.PROJECT_ROOT: ProjectFilesystemBackend(),
             NotesAgentsDirBackend.AGENTS_ROOT: NotesAgentsDirBackend(),
+            GlobalSkillsBackend.GLOBAL_ROOT: GlobalSkillsBackend(),
         },
         artifacts_root='/scratch/',
     )
@@ -458,7 +463,10 @@ def init_agent_project_base(
             FilesystemMiddleware(backend=filesystem_backend, permissions=permissions),
             SkillsMiddleware(
                 backend=filesystem_backend,
-                sources=[NotesAgentsDirBackend.SKILLS_ROOT],
+                sources=[
+                    (GlobalSkillsBackend.SKILLS_ROOT, 'Global'),
+                    (NotesAgentsDirBackend.SKILLS_ROOT, 'Project'),
+                ],
             ),
             MemoryMiddleware(
                 backend=filesystem_backend,

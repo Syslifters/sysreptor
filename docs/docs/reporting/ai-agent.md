@@ -56,13 +56,13 @@ The full contents of `AGENTS.md` are loaded into the agent's system message at t
 
 ## Skills
 
-For specialized, on-demand workflows you can add [Agent Skills](https://agentskills.io/specification) under the same `.agents` tree. Skills differ from `AGENTS.md`: only a short catalog is always visible; full instructions are loaded later, and only if the model decides a skill fits the task. See the agentskills.io guides on [writing skills](https://agentskills.io/skill-creation/best-practices) and [optimizing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) for how to structure effective skills.
+For specialized, on-demand workflows you can add [Agent Skills](https://agentskills.io/specification). Project skills are defined under the same `.agents` tree and are available in this project only. [Global skills](#global-skills) are available in all projects. Skills differ from `AGENTS.md`: only a short catalog is always visible; full instructions are loaded later, and only if the model decides a skill fits the task. See the agentskills.io guides on [writing skills](https://agentskills.io/skill-creation/best-practices) and [optimizing descriptions](https://agentskills.io/skill-creation/optimizing-descriptions) for how to structure effective skills.
 
 You can import the [report-writing skill](/assets/agent-skills.tar.gz) into project notes as a starting point.
 
 ![Agent skills](/images/agent-skills.png)
 
-Each skill is a folder note under `skills` with a child note titled exactly `SKILL.md`. Put the skill frontmatter and instructions in the `SKILL.md` note body (markdown), for example:
+Each project skill is a folder note under `skills` with a child note titled exactly `SKILL.md`. Put the skill frontmatter and instructions in the `SKILL.md` note body (markdown), for example:
 
 ````md
 ---
@@ -85,7 +85,14 @@ See [Optimizing skill descriptions](https://agentskills.io/skill-creation/optimi
 
 Optional sibling notes and nested notes under the skill folder are available as markdown files the agent can read (for example `references.md` or `references/api.md`). Scripts, binaries, and other non-note resources are not supported.
 
-The skill catalog is loaded when the thread starts; new or changed skills may not appear until you start a new chat. Skill notes are normal notes: edit them in the notes UI.
+The skill catalog is loaded when the thread starts; new or changed skills may not appear until you start a new chat. Project skill notes are normal notes: edit them in the notes UI.
+
+### Global skills {#global-skills}
+
+Superusers can define global skills in `AI_AGENT_SKILLS` setting (see [configuration](/setup/configuration#ai-agent)). Global skills are available in every project alongside project skills.
+
+Click `Edit skills` in settings to open the skill editor. Skills have the same structure as in project notes, but without the `.agents/skills` folders: top-level notes are the skill folders, with `SKILL.md` and supporting notes below them.
+Images, files and Excalidraw drawings are not supported in global skills and are skipped when importing.
 
 
 ## Example Use Cases

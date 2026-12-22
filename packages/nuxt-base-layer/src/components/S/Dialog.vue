@@ -15,7 +15,7 @@
 
             <s-btn-icon @click="emit('update:modelValue', false)">
               <v-icon size="x-large" icon="mdi-close" />
-              <v-tooltip activator="parent" text="Cancel" />
+              <v-tooltip activator="parent" :text="props.closeText" />
             </s-btn-icon>
           </v-toolbar>
         </v-card-title>
@@ -34,11 +34,13 @@ const props = withDefaults(defineProps<{
   maxWidth?: string
   density?: VCard['density'],
   cardProps?: any,
+  closeText?: string,
 }>(), {
   modelValue: undefined,
   maxWidth: '50%',
   density: 'default',
   cardProps: undefined,
+  closeText: 'Cancel',
 });
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void,

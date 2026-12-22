@@ -22,6 +22,7 @@ from django.core.exceptions import ValidationError
 from django.utils.csp import CSP
 
 from sysreptor.conf.plugins import ENABLED_PLUGINS_FIELD, load_plugins
+from sysreptor.pentests.fielddefinition.validators import validate_agent_skills
 from sysreptor.users.roles import (
     PREDEFINED_USER_ROLES,
     USER_ROLE_JSON_FIELD,
@@ -1022,6 +1023,14 @@ CONFIGURATION_DEFINITION_CORE = FieldDefinition(fields=[
         required=False,
         extra_info={'group': 'ai_agent', 'professional_only': False},
         help_text='System prompt used to prime the AI Agent.'),
+    JsonField(
+        id='AI_AGENT_SKILLS',
+        default='[]',
+        required=False,
+        extra_info={'group': 'ai_agent', 'professional_only': False, 'validate': validate_agent_skills},
+        help_text='Global agent skills available to the AI Agent in all projects. '
+                  'Project skills override global skills with the same name. '
+                  'See https://docs.sysreptor.com/reporting/ai-agent/#global-skills for details.'),
 
 
     StringField(
