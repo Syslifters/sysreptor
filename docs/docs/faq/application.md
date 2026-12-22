@@ -192,6 +192,16 @@ Project export does **not** include the [version history](/reporting/version-his
 </div>
 
 
+<div class="faq-item" id="pentested">
+
+::: details Has SysReptor been pentested?
+Yes. Since most SysReptor users are pentesters, it has been heavily tested and challenged. We also have very active bug bounty hunters reporting findings. We also pentest SysReptor internally and continuously, both manually and with AI.
+We published one full AI-driven pentest report (tested with [syslifters.ai](https://syslifters.ai) in December 2026). See [Security Assessments](/insights/security-assessments).
+:::
+
+</div>
+
+
 ::: info <DocBadge icon="mdi:help-circle" class="lg middle" label="Further questions?" />
 Need help or have questions? Get support and [connect with us and the SysReptor community](https://github.com/Syslifters/sysreptor/discussions/).
 :::

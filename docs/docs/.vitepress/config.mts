@@ -247,6 +247,7 @@ export default defineConfig({
           { text: 'Archiving', link: '/insights/archiving' },
           { text: 'Project Search', link: '/insights/project-search' },
           { text: 'Security Considerations', link: '/insights/security-considerations' },
+          { text: 'Security Assessments', link: '/insights/security-assessments' },
           {
             text: 'Vulnerabilities',
             link: 'https://github.com/Syslifters/sysreptor/security/advisories',
