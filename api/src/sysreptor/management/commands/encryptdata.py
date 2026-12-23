@@ -1,3 +1,4 @@
+import itertools
 import logging
 import warnings
 
@@ -11,6 +12,19 @@ from sysreptor.utils.crypto.fields import EncryptedField
 from sysreptor.utils.crypto.storage import EncryptedStorageMixin
 from sysreptor.utils.files import get_all_file_fields
 from sysreptor.utils.utils import groupby_to_dict
+
+
+def queryset_iterator(queryset, chunk_size):
+    last_pk = None
+    queryset = queryset.order_by('pk')
+    while True:
+        page = queryset if last_pk is None else queryset.filter(pk__gt=last_pk)
+        rows = list(page[:chunk_size])
+        if not rows:
+            return
+        yield from rows
+        last_row = rows[-1]
+        last_pk = last_row['pk'] if isinstance(last_row, dict) else last_row.pk
 
 
 class Command(BaseCommand):
@@ -29,7 +43,8 @@ class Command(BaseCommand):
                     encrypted_fields.append(field.name)
             if encrypted_fields:
                 logging.info(f'  Encrypting DB fields for model {model._meta.label}: {", ".join(encrypted_fields)}')
-                model.objects.bulk_update(model.objects.all().iterator(), encrypted_fields)
+                for batch in itertools.batched(queryset_iterator(model.objects.all(), 500), 500):
+                    model.objects.bulk_update(batch, encrypted_fields)
 
         # Rebuild project search index: rebuilt via scheduled tasks in background
         BlindTrigramToken.objects.all().delete()
@@ -45,21 +60,40 @@ class Command(BaseCommand):
                 model = field_info['model']
                 field_name = field_info['field_name']
                 logging.info(f'  Encrypting file field {model._meta.label}.{field_name} in storage {storage_name}')
-                data_list = list(model.objects.all().values('pk', field_name))
-                history_list = list(model.history.all().values('pk', field_name)) if hasattr(model, 'history') else []
-                for data in data_list + history_list:
-                    if data[field_name] not in file_name_map:
-                        try:
-                            with storage.open(data[field_name], mode='rb') as old_file:
-                                file_name_map[data[field_name]] = storage.save(name='new', content=old_file)
-                                storage.delete(name=data[field_name])
-                        except (FileNotFoundError, OSError):
-                            file_name_map[data[field_name]] = data[field_name]
-                            logging.warning(f'    File "{data[field_name]}" not found in storage "{storage_name}". Skipping.')
-                    data[field_name] = file_name_map[data[field_name]]
-                model.objects.bulk_update(map(lambda d: model(**d), data_list), [field_name])
+                self.encrypt_file_rows(
+                    row_model=model,
+                    queryset=model.objects.all(),
+                    field_name=field_name,
+                    storage=storage,
+                    storage_name=storage_name,
+                    file_name_map=file_name_map,
+                )
                 if hasattr(model, 'history'):
-                    model.history.model.objects.bulk_update(map(lambda d: model.history.model(**d), history_list), [field_name])
+                    self.encrypt_file_rows(
+                        row_model=model.history.model,
+                        queryset=model.history.all(),
+                        field_name=field_name,
+                        storage=storage,
+                        storage_name=storage_name,
+                        file_name_map=file_name_map,
+                    )
+
+    def encrypt_file_rows(self, row_model, queryset, field_name, storage, storage_name, file_name_map):
+        def encrypted_rows():
+            for data in queryset_iterator(queryset.values('pk', field_name), 2000):
+                if data[field_name] not in file_name_map:
+                    try:
+                        with storage.open(data[field_name], mode='rb') as old_file:
+                            file_name_map[data[field_name]] = storage.save(name='new', content=old_file)
+                            storage.delete(name=data[field_name])
+                    except (FileNotFoundError, OSError):
+                        file_name_map[data[field_name]] = data[field_name]
+                        logging.warning(f'    File "{data[field_name]}" not found in storage "{storage_name}". Skipping.')
+                data[field_name] = file_name_map[data[field_name]]
+                yield row_model(**data)
+
+        for batch in itertools.batched(encrypted_rows(), 2000):
+            row_model.objects.bulk_update(batch, [field_name])
 
     def handle(self, decrypt, *args, **options):
         if not settings.ENCRYPTION_KEYS:
@@ -78,5 +112,3 @@ class Command(BaseCommand):
                 raise CommandError('Invalid DEFAULT_ENCRYPTION_KEY_ID')
             with override_settings(ENCRYPTION_PLAINTEXT_FALLBACK=True):
                 self.encrypt_data()
-
-
