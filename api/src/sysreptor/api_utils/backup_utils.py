@@ -32,6 +32,15 @@ from sysreptor.pentests.models.project import ProjectMemberRole
 from sysreptor.utils import crypto
 from sysreptor.utils.configuration import configuration
 
+# The DB dump reads each model page by page. A page has at most DB_DUMP_PAGE_SIZE rows
+# and, once the row size of the model is known, about DB_DUMP_PAGE_BYTES of dumped data.
+# Small pages bound the memory use and the time between two queries of the dump: the dump
+# is only read as fast as the backup is uploaded, and connection poolers close
+# transactions that stay idle for too long (pgbouncer: idle_transaction_timeout).
+DB_DUMP_PAGE_SIZE = 2000
+DB_DUMP_FIRST_PAGE_SIZE = 100
+DB_DUMP_PAGE_BYTES = 8 * 1024 * 1024
+
 
 class DbJsonlDeserializer(JsonlDeserializer):
     def __init__(self, *args, migration_apps=None, **kwargs):
@@ -90,6 +99,24 @@ def create_configurations_backup():
     return out
 
 
+@contextlib.contextmanager
+def database_snapshot():
+    """
+    Run all queries of the block on one snapshot of the database (REPEATABLE READ transaction).
+    Without it, every query sees the data of its own point in time and rows written in between
+    can reference rows that were not read: such a dump fails the foreign key checks on restore.
+    Other sessions can read and write as usual; schema changes of tables that were read wait.
+    """
+    if connection.in_atomic_block:
+        # The isolation level can only be set at the start of a transaction.
+        yield
+        return
+    with transaction.atomic():
+        with connection.cursor() as cursor:
+            cursor.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
+        yield
+
+
 def create_database_dump():
     """
     Return a database dump of django models. It uses the same format as "manage.py dumpdata --format=jsonl".
@@ -100,26 +127,42 @@ def create_database_dump():
     try:
         app_list = [app_config for app_config in apps.get_app_configs() if app_config.models_module is not None]
         models = list(itertools.chain(*map(lambda a: a.get_models(), app_list)))
-        for model in models:
-            if model._meta.label in exclude_models:
-                continue
+        with database_snapshot():
+            for model in models:
+                if model._meta.label in exclude_models:
+                    continue
 
-            qs = model._default_manager.order_by(model._meta.pk.name)
-            m2m_field_names = [
-                f.name for f in model._meta.local_many_to_many
-                if f.serialize and f.remote_field.through._meta.auto_created
-            ]
-            if m2m_field_names:
-                qs = qs.prefetch_related(*m2m_field_names)
+                qs = model._default_manager.order_by(model._meta.pk.name)
+                m2m_field_names = [
+                    f.name for f in model._meta.local_many_to_many
+                    if f.serialize and f.remote_field.through._meta.auto_created
+                ]
+                if m2m_field_names:
+                    qs = qs.prefetch_related(*m2m_field_names)
 
-            for e in qs.iterator(chunk_size=2000):
-                yield json.dumps(
-                    serializers.serialize(
-                        'python',
-                        [e],
-                        use_natural_foreign_keys=False,
-                        use_natural_primary_keys=False,
-                    )[0], cls=DjangoJSONEncoder, ensure_ascii=True).encode() + b'\n'
+                # Read the table page by page in primary key order (keyset pagination).
+                # Server-side cursors are disabled (DISABLE_SERVER_SIDE_CURSORS), so
+                # qs.iterator() would load all rows of the model into memory at once.
+                page_size = min(DB_DUMP_PAGE_SIZE, DB_DUMP_FIRST_PAGE_SIZE)
+                last_pk = None
+                while True:
+                    page = list((qs if last_pk is None else qs.filter(pk__gt=last_pk))[:page_size])
+                    page_bytes = 0
+                    for e in page:
+                        line = json.dumps(
+                            serializers.serialize(
+                                'python',
+                                [e],
+                                use_natural_foreign_keys=False,
+                                use_natural_primary_keys=False,
+                            )[0], cls=DjangoJSONEncoder, ensure_ascii=True).encode() + b'\n'
+                        page_bytes += len(line)
+                        yield line
+                    if len(page) < page_size:
+                        break
+                    last_pk = page[-1].pk
+                    # Rows of the next page are expected to be as large as the rows of this page
+                    page_size = max(1, min(DB_DUMP_PAGE_SIZE, DB_DUMP_PAGE_BYTES * len(page) // page_bytes))
     except Exception as ex:
         logging.exception('Error creating database dump')
         raise ex
@@ -194,7 +237,7 @@ class BackupFilePrefetcher:
         self.storage = storage
         self.files = list(files)
         self.prefetch_size = max(1, int(prefetch_size))
-        self.chunk_size = chunk_size or settings.FILE_UPLOAD_MAX_MEMORY_SIZE
+        self.chunk_size = chunk_size or settings.BACKUP_FILE_CHUNK_SIZE or settings.FILE_UPLOAD_MAX_MEMORY_SIZE
         self.backup_stats = backup_stats
         self._in_flight: deque[tuple[str, ChunkPipe]] = deque()
         self._next_submit_idx = 0

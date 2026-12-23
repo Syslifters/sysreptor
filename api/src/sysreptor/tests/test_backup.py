@@ -1,6 +1,7 @@
 import base64
 import io
 import json
+import threading
 import zipfile
 from datetime import datetime
 from unittest import mock
@@ -11,17 +12,19 @@ from django.core import serializers
 from django.core.files.storage import storages
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import CommandError, call_command
+from django.db import connections
 from django.forms import model_to_dict
 from django.http import StreamingHttpResponse
 from django.test import override_settings
 from django.urls import reverse
 
+from sysreptor.api_utils import backup_utils
 from sysreptor.api_utils.backup_utils import destroy_database
 from sysreptor.api_utils.models import BackupLog, BackupLogType, DbConfigurationEntry
 from sysreptor.audit.models import AuditLogEntry
 from sysreptor.management.commands import restorebackup
 from sysreptor.notifications.models import RemoteNotificationSpec
-from sysreptor.pentests.models import NoteType, UploadedImage
+from sysreptor.pentests.models import NoteType, PentestFinding, PentestProject, UploadedImage
 from sysreptor.pentests.models.collab import CollabClientInfo, CollabEvent
 from sysreptor.pentests.models.common import LockInfo
 from sysreptor.tests.mock import (
@@ -309,3 +312,47 @@ class TestBackupRestore:
         with pytest.raises(CommandError):
             call_command(restorebackup.Command(), file=io.BytesIO(backup), key=EncryptionKey(id=None, key=self.backup_encryption_key), keepfiles=True)
 
+
+class TestBackupDatabaseDump:
+    def dump(self):
+        return [json.loads(line) for line in backup_utils.create_database_dump()]
+
+    @pytest.mark.django_db()
+    @pytest.mark.parametrize(('page_size', 'page_bytes'), [(1, 8 * 1024 * 1024), (3, 8 * 1024 * 1024), (2000, 1)])
+    def test_paging(self, page_size, page_bytes):
+        create_user()
+        create_template()
+        for _ in range(3):
+            create_project()
+        expected = self.dump()
+
+        with mock.patch.object(backup_utils, 'DB_DUMP_PAGE_SIZE', page_size), \
+             mock.patch.object(backup_utils, 'DB_DUMP_PAGE_BYTES', page_bytes):
+            actual = self.dump()
+        assert actual == expected
+
+        for model in [PentestProject, PentestFinding, UploadedImage]:
+            assert [e['pk'] for e in actual if e['model'] == model._meta.label_lower] == \
+                [str(pk) for pk in model.objects.order_by('pk').values_list('pk', flat=True)]
+
+    @pytest.mark.django_db(transaction=True)
+    def test_snapshot(self):
+        project = create_project()
+        dump = backup_utils.create_database_dump()
+        actual = [json.loads(next(dump))]
+
+        # Data written by other sessions while the dump is running is not part of the dump
+        def create_data():
+            try:
+                create_project()
+            finally:
+                connections.close_all()
+        thread = threading.Thread(target=create_data)
+        thread.start()
+        thread.join()
+
+        actual += [json.loads(line) for line in dump]
+        assert PentestProject.objects.count() == 2
+        assert [e['pk'] for e in actual if e['model'] == 'pentests.pentestproject'] == [str(project.id)]
+        dumped_projects = {e['fields']['project'] for e in actual if e['model'] in ['pentests.pentestfinding', 'pentests.reportsection']}
+        assert dumped_projects == {str(project.id)}
