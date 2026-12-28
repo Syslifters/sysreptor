@@ -14,7 +14,7 @@ from django.utils import timezone
 from sysreptor.pentests import storages as pentest_storages
 from sysreptor.pentests.file_references import extract_canonical_filenames, get_new_canonical_filenames
 from sysreptor.pentests.import_export import export_notes
-from sysreptor.pentests.models import UploadedAsset, UploadedImage
+from sysreptor.pentests.models import NoteType, UploadedAsset, UploadedImage
 from sysreptor.tests.mock import create_project, create_project_type, create_projectnotebookpage, mock_time, update
 
 
@@ -265,6 +265,28 @@ class TestExactFileReferenceDetection:
         assert not note.is_file_referenced(file)
         assert not project.is_file_referenced(image)
         assert not project.is_file_referenced(file)
+
+    @pytest.mark.parametrize(('elements', 'expected'), [
+        ([{'id': 'e1', 'type': 'image', 'fileId': 'image.png'}], {'image.png'}),
+        ([{'id': 'e1', 'type': 'image', 'fileId': ['x']}], set()),
+        ([{'id': 'e1', 'type': 'image', 'fileId': {'name': 'image.png'}}], set()),
+        ([{'id': 'e1', 'type': 'image', 'fileId': 123}], set()),
+        ([{'id': 'e1', 'type': 'image', 'fileId': ''}], set()),
+        ([{'id': 'e1', 'type': 'image', 'fileId': None}], set()),
+        ([
+            {'id': 'e1', 'type': 'image', 'fileId': ['x']},
+            {'id': 'e2', 'type': 'image', 'fileId': 'image.png'},
+        ], {'image.png'}),
+    ])
+    def test_excalidraw_fileid_only_strings(self, elements, expected):
+        note = create_projectnotebookpage(
+            project=create_project(notes_kwargs=[], images_kwargs=[], files_kwargs=[]),
+            type=NoteType.EXCALIDRAW,
+            title='drawing',
+            text='',
+            excalidraw_data={'elements': elements},
+        )
+        assert note.referenced_filenames == expected
 
     def test_note_exact_ref_matches(self):
         project = create_project(
