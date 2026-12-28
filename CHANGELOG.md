@@ -7,6 +7,7 @@
 * Markdown editor: Improve search match highlighting of selected result
 * Reject archive restore if another restore is already in progress
 * Fix exporting project comments
+* Fix crash when an Excalidraw note contains a non-string `fileId`
 * Fix notification creator only set for the first notified user
 * Fix deleting files of models with file fields not named `file`
 * Allow plugins to register user permissions assignable via custom roles (https://docs.sysreptor.com/setup/plugins#permissions)
