@@ -187,7 +187,7 @@ def test_legacy_definition_format(definition_old, definition_new):
     (True, [{'id': 'f', 'type': 'list', 'items': {'type': 'string'}}], {'f': []}),
     (False, [{'id': 'f', 'type': 'list', 'items': {'type': 'string'}}], {'f': None}),
     (True, [{'id': 'f', 'type': 'combobox', 'suggestions': ['a', 'b']}], {'f': 'other'}),
-    # (False, {'f': {'type': 'user'}}, {'f': str(uuid4())}),
+    (True, [{'id': 'f', 'type': 'user'}], {'f': str(uuid4())}),
 ])
 def test_field_values(valid, definition, value):
     res_valid = True
@@ -248,15 +248,30 @@ def test_api_serializer_user():
     project = create_project(members=[user], imported_members=[user_imported])
     client = api_client(user)
 
-    def assert_valid_user_field_value(user_id, expected):
-        res = client.patch(reverse('section-detail', kwargs={'project_pk': project.id, 'id': 'other'}), data={
-            'data': {'field_user': user_id},
-        })
-        assert (res.status_code == 200) is expected
+    user_deleted = create_user()
+    user_deleted_id = str(user_deleted.id)
+    user_deleted.delete()
 
-    assert_valid_user_field_value(str(user.id), True)  # Project member
-    assert_valid_user_field_value(user_imported['id'], True)  # Imported member
-    assert_valid_user_field_value(str(uuid4()), False)  # Nonexistent user
+    def update_user_field(value):
+        return client.patch(reverse('section-detail', kwargs={'project_pk': project.id, 'id': 'other'}), data={
+            'data': {'field_user': value},
+        })
+
+    for user_id in [
+        str(user.id),  # Project member
+        user_imported['id'],  # Imported member
+        str(create_user().id),  # Not a project member
+        user_deleted_id,  # Deleted user
+        str(uuid4()),  # Nonexistent user
+        None,
+    ]:
+        res = update_user_field(user_id)
+        assert res.status_code == 200, res.data
+        assert res.data['data']['field_user'] == (user_id or None)
+        assert project.sections.get(section_id='other').data['field_user'] == (user_id or None)
+
+    for invalid in ['invalid', 1, True, {'id': str(user.id)}]:
+        assert update_user_field(invalid).status_code == 400
 
 
 @pytest.mark.parametrize(('definition', 'value', 'expected'), [

@@ -1,7 +1,6 @@
 import datetime
 from uuid import UUID
 
-from django.db.models.query import Prefetch, prefetch_related_objects
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
@@ -45,32 +44,12 @@ class CweFieldSerializer(serializers.CharField):
         return out
 
 
-class UserField(serializers.PrimaryKeyRelatedField):
-    def get_queryset(self):
-        from sysreptor.users.models import PentestUser
-        return PentestUser.objects.all()
-
+class UserField(serializers.UUIDField):
     def to_internal_value(self, data):
-        from sysreptor.pentests.models import ProjectMemberInfo
-        from sysreptor.users.models import PentestUser
-
-        if isinstance(data, str|UUID) and (project := self.context.get('project')):
-            if not getattr(project, '_prefetched_objects_cache', {}).get('members'):
-                # Prefetch members to avoid N+1 queries
-                prefetch_related_objects([project], Prefetch('members', ProjectMemberInfo.objects.select_related('user')))
-
-            if member := next(filter(lambda u: str(data) == str(u.user.id), project.members.all()), None):
-                return str(member.user.id)
-            elif imported_user := next(filter(lambda u: data == u.get('id'), project.imported_members), None):
-                return imported_user.get('id')
-
-        user = super().to_internal_value(data)
-        return str(user.id) if isinstance(user, PentestUser) else user
-
-    def to_representation(self, value):
-        if isinstance(value, str|UUID):
-            return value
-        return super().to_representation(value)
+        if not isinstance(data, str|UUID):
+            self.fail('invalid', value=data)
+        # Field data is stored as JSON
+        return str(super().to_internal_value(data))
 
 
 def serializer_from_definition(definition: FieldDefinition|ObjectField, validate_values=False, **kwargs):
