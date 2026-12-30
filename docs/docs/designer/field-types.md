@@ -152,9 +152,9 @@ In the Vue template the whole user object is available with the user's ID, name,
 ![User field form](/images/fields_user2.png)
 
 ```html title="Usage in Vue templates"
-ID: {{ report.field_user.id }}
-Name: {{ report.field_user.name }}
-Email: {{ report.field_user.email }}
+ID: {{ report.field_user?.id }}
+Name: {{ report.field_user?.name }}
+Email: {{ report.field_user?.email }}
 Full Data: <pre><code>{{ report.field_user }}</code></pre> <!-- 
 {
   "id": "27a04015-353f-4237-8c71-f297c8395ad5",
